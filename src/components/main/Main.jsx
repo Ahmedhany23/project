@@ -1,8 +1,105 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import "./main.css";
 import { AnimatePresence, motion } from "framer-motion";
+import { FaDesktop, FaTabletAlt, FaMobileAlt, FaTimes, FaExternalLinkAlt } from "react-icons/fa";
+import { useSmoothScroller } from "../../contexts/ScrollContext";
+
+const CARD_DESCRIPTION_MAX_LENGTH = 118;
+const cardDescriptionOverrides = {
+  "Amira Shaltout":
+    "A full migration from React to Next.js, rebuilt as a dynamic CMS-driven learning platform with Blue Book exams.",
+  "Sami Mellah":
+    "A Next.js education platform with exam workflows, custom video tracking, and flexible payment flows.",
+  Excluvio:
+    "An e-commerce experience built for smooth browsing, search, cart flow, and secure checkout.",
+  Moviepick:
+    "A movie discovery app that helps users explore films through search, filtering, and live data.",
+  Rebelrover:
+    "A responsive landing page with bold motion, clean structure, and polished Tailwind implementation.",
+  Jobstack:
+    "A job platform UI with responsive layouts, animated transitions, and clear browsing flows.",
+  Vivadecor:
+    "A responsive interior design showcase built with clean HTML, CSS, and vanilla JavaScript."
+};
 
 const myProjects = [
+  // ── Priority 1: Hardest to build — best for interviews ──
+  {
+    ProjectName: "Skola",
+    natlix: true,
+
+    category: ["next", "react"],
+    imgPath: "/skola.png",
+    images: ["/skola.png"],
+    WURL: "https://skolaeg.com/",
+    text: "A full LMS with four user roles, Zoom tracking, secure auth, and fast handling for large student datasets.",
+    stack: ["Next.js", "React Query", "Redux Toolkit", "Zoom Web SDK", "React"],
+    details: [
+      "Engineered an advanced, multi-role LMS infrastructure supporting four distinct account types (Admin, Teacher, Student, and Assistant).",
+      "Built custom client-side streaming telemetry on top of Zoom Web SDK to track hardware states (Mic/Video toggles) in real-time without backend webhooks.",
+      "Leveraged Server-Side Fetching (Next.js) to pre-render dynamic dashboards, optimizing critical metrics for large student bodies.",
+      "Integrated Redux Toolkit for secure role-based authorization, JWT decoding, and granular permission management across 4 account tiers.",
+      "Enforced linear Blue Book progression logic to dynamically lock/unlock platform resources based on exact quiz, assignment, and video completion.",
+      "Optimized rendering of heavy tabular student datasets of 3,000+ items using client-side virtualization and pagination.",
+      "Designed WCAG-compliant accessible interfaces with dynamic Dark Mode and real-time primary brand color overrides."
+    ]
+  },
+  // ── Priority 2: Advanced 3D + animation engineering ──
+  {
+    ProjectName: "Dr. Ahmed Marzouk",
+    natlix: true,
+
+    category: ["next", "react"],
+    imgPath: "/ahmed-marzouk.png",
+    images: ["/ahmed-marzouk.png"],
+    WURL: "https://drahmedmarzouk.com/",
+    text: "An immersive biology platform with 3D science models, smooth motion, and a complete online exam system.",
+    stack: ["Next.js 15", "React Three Fiber", "Three.js", "GSAP", "Lenis", "Tailwind CSS"],
+    details: [
+      "Integrated Three.js and React Three Fiber (R3F) to render high-performance, interactive 3D biology and science models directly in the browser.",
+      "Orchestrated complex scroll-triggered animations using GSAP ScrollTrigger, syncing user viewport progress with physics-based visual feedback.",
+      "Implemented Lenis Smooth Scroll to achieve standardized, fluid scrolling physics across all device types.",
+      "Engineered an interactive online exam and assessment system for secondary school students.",
+      "Developed modular and fully reusable UI primitives using CVA (Class Variance Authority) and Tailwind Merge."
+    ]
+  },
+  // ── Priority 3: Framework migration + CMS-driven architecture ──
+  {
+    ProjectName: "Amira Shaltout",
+    natlix: true,
+    category: ["next", "react"],
+    imgPath: "/amira-shaltout.png",
+    images: ["/amira-shaltout.png"],
+    WURL: "https://amirashaltout.com/",
+    text: "A full architectural overhaul — migrating a legacy React 18 app to Next.js 16, rebuilding it as a dynamic CMS-driven platform with the Blue Book exam system.",
+    stack: ["Next.js 16", "React 18", "CVA", "Tailwind CSS", "API Integrations"],
+    details: [
+      "Executed a complete framework migration from legacy React 18 to Next.js 16, dramatically improving page load speeds and SEO metrics.",
+      "Engineered a fully dynamic, CMS-driven UI allowing courses, playlists, and resources to update live based on backend payloads.",
+      "Designed and implemented immersive viewport-driven animations across all landing and dashboard views.",
+      "Rebuilt the student Blue Book Exam system to optimize state transitions and ensure smooth client-side quiz execution.",
+      "Architected centralized shared primitives using CVA (Class Variance Authority) and Tailwind Merge.",
+      "Redesigned the entire UI to create a modern, premium learning ecosystem for secondary school students."
+    ]
+  },
+  // ── Priority 4: Video tracking + payment flows + exam system ──
+  {
+    ProjectName: "Sami Mellah",
+    natlix: true,
+    category: ["next", "react"],
+    imgPath: "/sami-mellah.png",
+    images: ["/sami-mellah.png"],
+    WURL: "https://samielmallah.com/",
+    text: "A specialized educational platform frontend built with Next.js featuring a comprehensive exam system, custom video-tracking logic, and multi-method payment flows.",
+    stack: ["Next.js", "React", "TypeScript", "State Management", "API Integrations"],
+    details: [
+      "Engineered a comprehensive online exam system supporting MCQ and Essay question types with real-time state handling.",
+      "Developed a lecture delivery interface with custom video-tracking logic to monitor student progress and completion rates.",
+      "Architected a centralized shared component library using strict TypeScript interfaces and advanced composition patterns.",
+      "Implemented seamless purchase flows for lectures with support for multiple payment and access methods.",
+      "Built interactive assessment workflows including quizzes, homework, and training exercises for continuous evaluation."
+    ]
+  },
   {
     ProjectName: "Excluvio",
     category: ["next", "react"],
@@ -82,21 +179,97 @@ const myProjects = [
 ];
 
 const Main = () => {
-  const [Active, setActive] = useState("all");
-  const [arr, setArr] = useState(myProjects);
+  const lenis = useSmoothScroller();
   const [selectedProject, setSelectedProject] = useState(null);
   const [previewImage, setPreviewImage] = useState(null);
+  const [previewProject, setPreviewProject] = useState(null);
+  const [resolution, setResolution] = useState("desktop");
+  const [expandedCards, setExpandedCards] = useState({});
+
+  // Infinite Scroll Observer Setup
+  const [visibleCount, setVisibleCount] = useState(3);
+  const observerRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const first = entries[0];
+        if (first.isIntersecting) {
+          // Simulate a tiny loading window for nice premium visual pacing
+          setTimeout(() => {
+            setVisibleCount((prev) => Math.min(prev + 3, myProjects.length));
+          }, 300);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    const currentTrigger = observerRef.current;
+    if (currentTrigger) {
+      observer.observe(currentTrigger);
+    }
+
+    return () => {
+      if (currentTrigger) {
+        observer.unobserve(currentTrigger);
+      }
+    };
+  }, [visibleCount]); // Re-bind observer when visibleCount changes to observe new trigger instances
 
   const openModal = (project) => {
     setSelectedProject(project);
     setPreviewImage(project.imgPath);
     document.body.style.overflow = "hidden";
+    if (lenis) {
+      lenis.stop();
+    }
   };
 
   const closeModal = () => {
     setSelectedProject(null);
     setPreviewImage(null);
     document.body.style.overflow = "auto";
+    if (lenis) {
+      lenis.start();
+    }
+  };
+
+  const openPreview = (project) => {
+    setPreviewProject(project);
+    setResolution("desktop");
+    document.body.style.overflow = "hidden";
+    if (lenis) {
+      lenis.stop();
+    }
+  };
+
+  const closePreview = () => {
+    setPreviewProject(null);
+    document.body.style.overflow = "auto";
+    if (lenis) {
+      lenis.start();
+    }
+  };
+
+  const getProjectCardText = (project) =>
+    cardDescriptionOverrides[project.ProjectName] || project.text;
+
+  const toggleCardDescription = (projectName) => {
+    setExpandedCards((current) => ({
+      ...current,
+      [projectName]: !current[projectName]
+    }));
+  };
+
+  const getCardDescription = (project) => {
+    const cardText = getProjectCardText(project);
+    const isExpanded = expandedCards[project.ProjectName];
+
+    if (isExpanded || cardText.length <= CARD_DESCRIPTION_MAX_LENGTH) {
+      return cardText;
+    }
+
+    return `${cardText.slice(0, CARD_DESCRIPTION_MAX_LENGTH).trim()}...`;
   };
 
   return (
@@ -106,47 +279,48 @@ const Main = () => {
         <h2 className="section-title">Featured Projects</h2>
       </div>
 
-      <section className="flex left-section">
-        {["all", "css", "js", "react", "next"].map((cat) => (
-          <button
-            key={cat}
-            onClick={() => {
-              setActive(cat);
-              if (cat === "all") {
-                setArr(myProjects);
-              } else {
-                const newArr = myProjects.filter((item) => {
-                  if (Array.isArray(item.category)) {
-                    return item.category.includes(cat);
-                  }
-                  return item.category === cat;
-                });
-                setArr(newArr);
-              }
-            }}
-            className={Active === cat ? "active" : null}
-          >
-            {cat === "all" ? "All Projects" : cat === "css" ? "HTML & CSS" : cat}
-          </button>
-        ))}
-      </section>
-
       <section className="right-section flex">
-        <AnimatePresence>
-          {arr.map((project) => (
+        <AnimatePresence mode="popLayout">
+          {myProjects.slice(0, visibleCount).map((project) => (
             <motion.article
               layout
-              initial={{ transform: "scale(0)" }}
-              animate={{ transform: "scale(1)" }}
-              transition={{ type: "spring", damping: 20, stiffness: 80 }}
+              initial={{ transform: "scale(0.8)", opacity: 0 }}
+              animate={{ transform: "scale(1)", opacity: 1 }}
+              exit={{ transform: "scale(0.8)", opacity: 0 }}
+              transition={{ type: "spring", damping: 20, stiffness: 100 }}
               key={project.ProjectName}
               className="card"
               onClick={() => openModal(project)}
             >
               <img src={project.imgPath} alt={project.ProjectName} />
               <div className="box">
+                {/* Natlix + Type Badges */}
+                {(project.natlix || project.type) && (
+                  <div className="card-badges">
+                    {project.natlix && (
+                      <span className="badge badge-natlix">@ Natlix</span>
+                    )}
+                    {project.type && (
+                      <span className="badge badge-type">{project.type}</span>
+                    )}
+                  </div>
+                )}
                 <h1 className="title">{project.ProjectName}</h1>
-                <p className="sub-title">{project.text}</p>
+                <div className="card-description">
+                  <p className="sub-title">{getCardDescription(project)}</p>
+                  {getProjectCardText(project).length > CARD_DESCRIPTION_MAX_LENGTH && (
+                    <button
+                      type="button"
+                      className="read-more-btn"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        toggleCardDescription(project.ProjectName);
+                      }}
+                    >
+                      {expandedCards[project.ProjectName] ? "Show less" : "Read more"}
+                    </button>
+                  )}
+                </div>
                 
                 {project.stack && (
                   <div className="card-stack">
@@ -159,8 +333,19 @@ const Main = () => {
 
                 <div className="flex icons">
                   <div className="flex icon" onClick={(e) => e.stopPropagation()}>
-                    <a className="icon-link" href={project.WURL} target="_blank" rel="noreferrer"></a>
-                    <a className="icon-github" href={project.GURL} target="_blank" rel="noreferrer"></a>
+                    {project.WURL && (
+                      <a
+                        className="icon-link"
+                        href={project.WURL}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          openPreview(project);
+                        }}
+                      ></a>
+                    )}
+                    {project.GURL && (
+                      <a className="icon-github" href={project.GURL} target="_blank" rel="noreferrer"></a>
+                    )}
                   </div>
                 </div>
               </div>
@@ -169,10 +354,21 @@ const Main = () => {
         </AnimatePresence>
       </section>
 
+      {/* Intersection Observer Trigger */}
+      {visibleCount < myProjects.length && (
+        <div ref={observerRef} className="observer-trigger">
+          <div className="loader-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      )}
+
       {/* Project Details Modal */}
       <AnimatePresence>
         {selectedProject && (
-          <div className="modal-overlay">
+          <div className="modal-overlay" onWheel={(e) => e.stopPropagation()}>
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -226,18 +422,111 @@ const Main = () => {
                   )}
 
                   <div className="modal-actions">
-                    <a href={selectedProject.GURL} target="_blank" rel="noreferrer" className="modal-btn secondary">
-                      <span className="icon-github"></span> GitHub
-                    </a>
-                    <a href={selectedProject.WURL} target="_blank" rel="noreferrer" className="modal-btn primary">
-                      <span className="icon-link"></span> Live Demo
-                    </a>
+                    {selectedProject.GURL && (
+                      <a href={selectedProject.GURL} target="_blank" rel="noreferrer" className="modal-btn secondary">
+                        <span className="icon-github"></span> GitHub
+                      </a>
+                    )}
+                    {selectedProject.WURL && (
+                      <button
+                        onClick={() => {
+                          closeModal();
+                          openPreview(selectedProject);
+                        }}
+                        className="modal-btn primary"
+                      >
+                        <span className="icon-link"></span> Live Demo
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>
             </motion.div>
             <div className="modal-overlay" onClick={closeModal}></div>
           </div>
+        )}
+      </AnimatePresence>
+
+      {/* Fullscreen Resolution Previewer Overlay */}
+      <AnimatePresence>
+        {previewProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="previewer-overlay"
+          >
+            {/* Top Navigation Bar */}
+            <div className="previewer-topbar">
+              <div className="topbar-left">
+                <button
+                  className="topbar-btn back-btn"
+                  onClick={closePreview}
+                >
+                  <FaTimes /> <span>Close Preview</span>
+                </button>
+                <div className="divider-vr" />
+                <span className="topbar-project-name">{previewProject.ProjectName}</span>
+              </div>
+
+              {/* Resolution Toggles */}
+              <div className="topbar-center">
+                <button
+                  className={`topbar-btn res-btn ${resolution === "desktop" ? "active" : ""}`}
+                  onClick={() => setResolution("desktop")}
+                >
+                  <FaDesktop /> <span>Desktop</span>
+                </button>
+                <button
+                  className={`topbar-btn res-btn ${resolution === "tablet" ? "active" : ""}`}
+                  onClick={() => setResolution("tablet")}
+                >
+                  <FaTabletAlt /> <span>Tablet</span>
+                </button>
+                <button
+                  className={`topbar-btn res-btn ${resolution === "mobile" ? "active" : ""}`}
+                  onClick={() => setResolution("mobile")}
+                >
+                  <FaMobileAlt /> <span>Mobile</span>
+                </button>
+              </div>
+
+              {/* External Link */}
+              <div className="topbar-right">
+                <a
+                  href={previewProject.WURL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="topbar-btn live-btn"
+                >
+                  Open Live <FaExternalLinkAlt />
+                </a>
+              </div>
+            </div>
+
+            {/* Viewport Frame */}
+            <div className="previewer-viewport-container">
+              <div className={`device-frame ${resolution}`}>
+                {/* Physical Notch/Controls decoration */}
+                {resolution === "mobile" && (
+                  <div className="device-notch">
+                    <div className="camera"></div>
+                    <div className="speaker"></div>
+                  </div>
+                )}
+                {resolution === "tablet" && (
+                  <div className="device-camera-tablet"></div>
+                )}
+
+                <iframe
+                  src={previewProject.WURL}
+                  title={`${previewProject.ProjectName} Live Demo`}
+                  className="previewer-iframe"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </motion.div>
         )}
       </AnimatePresence>
     </main>

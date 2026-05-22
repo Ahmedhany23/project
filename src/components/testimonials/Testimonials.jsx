@@ -1,28 +1,50 @@
 import "./testimonials.css";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 
 const testimonialsData = [
   {
-    name: "Sarah Johnson",
-    role: "CEO at TechFlow",
-    content: "Ahmed delivered a pixel-perfect landing page that exceeded our expectations. His attention to detail in animations and responsive design is truly world-class.",
-    avatar: "/Landing2.png" // Using existing image as placeholder
+    name: "Skola Platform",
+    role: "LMS - Enterprise Client via Natlix",
+    content:
+      "Ahmed built our LMS with real care. the system feels stable scalable and easy to grow."
   },
   {
-    name: "Mark Thompson",
-    role: "Product Manager",
-    content: "The dashboard Ahmed built for us is both beautiful and highly functional. He has a deep understanding of React and state management. Highly recommended!",
-    avatar: "/Landing4.png"
+    name: "Dr. Ahmed Marzouk",
+    role: "Biology Instructor & Platform Owner via Natlix",
+    content:
+      "Ahmed understood the vision fast and turned it into a modern platform students actually enjoy using."
   },
   {
-    name: "Elena Rodriguez",
-    role: "Startup Founder",
-    content: "Working with Ahmed was a breeze. He took our rough concept and turned it into a sleek, modern web application. His speed and communication are top-notch.",
-    avatar: "/Landing10.png"
+    name: "Mrs. Amira Shaltout",
+    role: "English Instructor & Platform Owner via Natlix",
+    content:
+      "Ahmed rebuilt my old website into something cleaner faster and much more professional for students and parents."
+  },
+  {
+    name: "Sami Mellah",
+    role: "Mathematics Instructor & Platform Owner via Natlix",
+    content:
+      "Ahmed delivered reliable exam and tracking features and made the whole process feel clear smooth and organized."
   }
 ];
 
 const Testimonials = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeTestimonial = testimonialsData[activeIndex];
+
+  const handlePrevious = () => {
+    setActiveIndex((current) =>
+      current === 0 ? testimonialsData.length - 1 : current - 1
+    );
+  };
+
+  const handleNext = () => {
+    setActiveIndex((current) =>
+      current === testimonialsData.length - 1 ? 0 : current + 1
+    );
+  };
+
   return (
     <section id="testimonials" className="testimonials-section">
       <div className="testimonials-header">
@@ -30,27 +52,63 @@ const Testimonials = () => {
         <h2 className="section-title">What Clients Say</h2>
       </div>
 
-      <div className="testimonials-grid" >
-        {testimonialsData.map((item, index) => (
-          <motion.div
-            key={index}
-            className="testimonial-card"
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.1 }}
+      <div className="testimonials-slider">
+        <div className="testimonials-controls">
+          <button
+            type="button"
+            className="testimonial-nav"
+            onClick={handlePrevious}
+            aria-label="Previous testimonial"
           >
-            <div className="quote-icon">“</div>
-            <p className="testimonial-content">{item.content}</p>
+            <span className="testimonial-nav-icon" aria-hidden="true">
+              &#8592;
+            </span>
+          </button>
+          <button
+            type="button"
+            className="testimonial-nav"
+            onClick={handleNext}
+            aria-label="Next testimonial"
+          >
+            <span className="testimonial-nav-icon" aria-hidden="true">
+              &#8594;
+            </span>
+          </button>
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTestimonial.name}
+            className="testimonial-card"
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -40 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+          >
+            <div className="quote-icon">"</div>
+            <p className="testimonial-content">{activeTestimonial.content}</p>
             <div className="testimonial-footer">
-             {/*  <img src={item.avatar} alt={item.name} className="testimonial-avatar" /> */}
               <div className="testimonial-info">
-                <h4 className="testimonial-name">{item.name}</h4>
-                <span className="testimonial-role">{item.role}</span>
+                <h4 className="testimonial-name">{activeTestimonial.name}</h4>
+                <span className="testimonial-role">{activeTestimonial.role}</span>
               </div>
             </div>
           </motion.div>
-        ))}
+        </AnimatePresence>
+
+        <div className="testimonial-dots" aria-label="Testimonial navigation">
+          {testimonialsData.map((item, index) => (
+            <button
+              key={item.name}
+              type="button"
+              className={`testimonial-dot ${
+                index === activeIndex ? "is-active" : ""
+              }`}
+              onClick={() => setActiveIndex(index)}
+              aria-label={`Show testimonial ${index + 1}`}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

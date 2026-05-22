@@ -83,8 +83,8 @@ main#project {
 
 .card img {
   width: 100%;
-  height: 200px;
-  object-fit: cover;
+  height: 300px;
+  object-fit: contain;
   border-bottom: 1px solid var(--card-border);
 }
 
@@ -105,9 +105,38 @@ main#project {
 .card .sub-title {
   font-size: var(--text-bm-size);
   color: var(--text-secondary);
-  margin-bottom: var(--sp-sm);
   line-height: 1.5;
+}
+
+.card-description {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: var(--sp-sm);
   flex: 1;
+}
+
+.read-more-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--text-ll-size);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.read-more-btn:hover {
+  color: var(--text-primary);
+}
+
+.read-more-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 /* ── Card Stack Tags ── */
@@ -438,5 +467,304 @@ main#project {
   
   .modal-actions {
     flex-direction: column;
+  }
+}
+
+/* ============================================
+   LIVE PREVIEWER OVERLAY & FRAMES
+   ============================================ */
+
+.previewer-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: #0b0c10;
+  background-image: 
+    radial-gradient(circle at center, rgba(110, 224, 0, 0.05) 0%, transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* ── Top Bar ── */
+.previewer-topbar {
+  height: 70px;
+  background: rgba(18, 18, 18, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--sp-md);
+  z-index: 2010;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.topbar-left, .topbar-center, .topbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+}
+
+.topbar-left {
+  flex: 1;
+}
+
+.topbar-center {
+  flex: 2;
+  justify-content: center;
+}
+
+.topbar-right {
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.topbar-project-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 250px;
+}
+
+.divider-vr {
+  width: 1px;
+  height: 24px;
+  background: var(--card-border);
+  margin: 0 var(--sp-xs);
+}
+
+/* Buttons inside topbar */
+.topbar-btn {
+  background: var(--surface-container-high);
+  border: 1px solid var(--card-border);
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 8px 16px;
+  border-radius: var(--r-base);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.topbar-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+  background: var(--surface-bright);
+}
+
+.topbar-btn.back-btn {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+
+.topbar-btn.back-btn:hover {
+  color: var(--error);
+  background: rgba(255, 0, 0, 0.05);
+}
+
+.topbar-btn.res-btn.active {
+  background: var(--accent);
+  color: var(--on-primary);
+  border-color: var(--accent);
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.topbar-btn.live-btn {
+  background: var(--accent);
+  color: var(--on-primary);
+  border-color: var(--accent);
+}
+
+.topbar-btn.live-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+/* ── Viewport Area ── */
+.previewer-viewport-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-lg);
+  overflow: auto;
+  position: relative;
+}
+
+/* ── Device Frames ── */
+.device-frame {
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  background: #000;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  position: relative;
+  border-radius: var(--r-lg);
+}
+
+.device-frame.desktop {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.device-frame.tablet {
+  width: 768px;
+  height: 95%;
+  max-height: 1024px;
+  border: 14px solid #282828;
+  border-radius: 32px;
+}
+
+.device-frame.mobile {
+  width: 375px;
+  height: 95%;
+  max-height: 812px;
+  border: 14px solid #282828;
+  border-radius: 40px;
+}
+
+/* Notches & Cameras */
+.device-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 28px;
+  background: #282828;
+  border-bottom-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.device-notch .camera {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #111;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.2);
+}
+
+.device-notch .speaker {
+  width: 50px;
+  height: 4px;
+  border-radius: 2px;
+  background: #151515;
+}
+
+.device-camera-tablet {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #151515;
+  z-index: 100;
+}
+
+/* ── The Iframe ── */
+.previewer-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #fff;
+  border-radius: inherit;
+}
+
+/* Handle overflow & custom scrollbar inside viewport container */
+.previewer-viewport-container::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.previewer-viewport-container::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 4px;
+}
+
+.previewer-viewport-container::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Responsive Overrides for topbar on mobile */
+@media (max-width: 768px) {
+  .topbar-project-name {
+    display: none;
+  }
+  .topbar-btn span {
+    display: none;
+  }
+  .topbar-btn {
+    padding: 8px 12px;
+  }
+}
+
+/* ============================================
+   OBSERVER INFINITE SCROLL STYLES
+   ============================================ */
+
+.observer-trigger {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: var(--sp-lg) 0;
+  margin-top: var(--sp-md);
+}
+
+.loader-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.loader-dots span {
+  width: 10px;
+  height: 10px;
+  background-color: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent-glow);
+  display: inline-block;
+  animation: loaderDotPulse 1.2s infinite ease-in-out both;
+}
+
+.loader-dots span:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.loader-dots span:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes loaderDotPulse {
+  0%, 80%, 100% { 
+    transform: scale(0.6);
+    opacity: 0.4;
+  } 
+  40% { 
+    transform: scale(1.2);
+    opacity: 1;
   }
 }

@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import "./App.css";
 import About from "./components/about/about";
 import Contact from "./components/contact/Contact";
@@ -10,26 +9,14 @@ import Main from "./components/main/Main";
 import Plan from "./components/plan/Plan";
 import Skills from "./components/skills/Skills";
 import Testimonials from "./components/testimonials/Testimonials";
-import Lenis from "lenis";
 
 function App() {
-  useEffect(() => {
-    const lenis = new Lenis();
-
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
-  });
-
   return (
-    <div className="app">
+    <div className="app overflow-x-clip">
       {/* Header is position:fixed — lives outside the container */}
       <Header />
 
-      <main className="page-content">
+      <main className="page-content ">
         {/* Hero: full-bleed section with container inside */}
         <section className="section-full">
           <div className="container">
