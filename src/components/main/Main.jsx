@@ -185,6 +185,7 @@ const Main = () => {
   const [previewProject, setPreviewProject] = useState(null);
   const [resolution, setResolution] = useState("desktop");
   const [expandedCards, setExpandedCards] = useState({});
+  const [isCompactPreview, setIsCompactPreview] = useState(false);
 
   // Infinite Scroll Observer Setup
   const [visibleCount, setVisibleCount] = useState(3);
@@ -215,6 +216,24 @@ const Main = () => {
       }
     };
   }, [visibleCount]); // Re-bind observer when visibleCount changes to observe new trigger instances
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 1024px)");
+
+    const syncPreviewMode = (event) => {
+      const shouldUseDesktopOnly = event.matches;
+      setIsCompactPreview(shouldUseDesktopOnly);
+
+      if (shouldUseDesktopOnly) {
+        setResolution("desktop");
+      }
+    };
+
+    syncPreviewMode(mediaQuery);
+    mediaQuery.addEventListener("change", syncPreviewMode);
+
+    return () => mediaQuery.removeEventListener("change", syncPreviewMode);
+  }, []);
 
   const openModal = (project) => {
     setSelectedProject(project);
@@ -470,26 +489,28 @@ const Main = () => {
               </div>
 
               {/* Resolution Toggles */}
-              <div className="topbar-center">
-                <button
-                  className={`topbar-btn res-btn ${resolution === "desktop" ? "active" : ""}`}
-                  onClick={() => setResolution("desktop")}
-                >
-                  <FaDesktop /> <span>Desktop</span>
-                </button>
-                <button
-                  className={`topbar-btn res-btn ${resolution === "tablet" ? "active" : ""}`}
-                  onClick={() => setResolution("tablet")}
-                >
-                  <FaTabletAlt /> <span>Tablet</span>
-                </button>
-                <button
-                  className={`topbar-btn res-btn ${resolution === "mobile" ? "active" : ""}`}
-                  onClick={() => setResolution("mobile")}
-                >
-                  <FaMobileAlt /> <span>Mobile</span>
-                </button>
-              </div>
+              {!isCompactPreview && (
+                <div className="topbar-center">
+                  <button
+                    className={`topbar-btn res-btn ${resolution === "desktop" ? "active" : ""}`}
+                    onClick={() => setResolution("desktop")}
+                  >
+                    <FaDesktop /> <span>Desktop</span>
+                  </button>
+                  <button
+                    className={`topbar-btn res-btn ${resolution === "tablet" ? "active" : ""}`}
+                    onClick={() => setResolution("tablet")}
+                  >
+                    <FaTabletAlt /> <span>Tablet</span>
+                  </button>
+                  <button
+                    className={`topbar-btn res-btn ${resolution === "mobile" ? "active" : ""}`}
+                    onClick={() => setResolution("mobile")}
+                  >
+                    <FaMobileAlt /> <span>Mobile</span>
+                  </button>
+                </div>
+              )}
 
               {/* External Link */}
               <div className="topbar-right">

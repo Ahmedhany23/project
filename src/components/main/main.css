@@ -711,12 +711,27 @@ main#project {
 
 /* Responsive Overrides for topbar on mobile */
 @media (max-width: 768px) {
+  .previewer-topbar {
+    justify-content: space-between;
+  }
+
+  .topbar-left,
+  .topbar-right {
+    flex: 0 1 auto;
+  }
+
   .topbar-project-name {
     display: none;
   }
+
+  .topbar-center {
+    display: none;
+  }
+
   .topbar-btn span {
     display: none;
   }
+
   .topbar-btn {
     padding: 8px 12px;
   }
