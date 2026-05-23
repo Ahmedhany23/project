@@ -9,8 +9,12 @@ import Main from "./components/main/Main";
 import Plan from "./components/plan/Plan";
 import Skills from "./components/skills/Skills";
 import Testimonials from "./components/testimonials/Testimonials";
+import { useVisitorNotification } from "./hooks/useVisitorNotification";
 
 function App() {
+  // Send a visitor notification email when someone opens the portfolio
+  useVisitorNotification();
+
   return (
     <div className="app overflow-x-clip">
       {/* Header is position:fixed — lives outside the container */}
