@@ -1,24 +1,23 @@
 import { useEffect } from "react";
 import emailjs from "@emailjs/browser";
 
-// ─── EmailJS Configuration ──────────────────────────────────────────────────
-// Replace these with your actual EmailJS credentials
-// See setup guide in the README or follow instructions from Antigravity
-const EMAILJS_SERVICE_ID = "service_hociaen";       // e.g. "service_abc123"
-const EMAILJS_TEMPLATE_ID = "template_8ygqc6n";     // e.g. "template_xyz789"
-const EMAILJS_PUBLIC_KEY = "4SGG5sEddRC_kLWFM";        // e.g. "abc123XYZ"
-// ─────────────────────────────────────────────────────────────────────────────
+const EMAILJS_SERVICE_ID = "service_hociaen";
+const EMAILJS_TEMPLATE_ID = "template_8ygqc6n";
+const EMAILJS_PUBLIC_KEY = "4SGG5sEddRC_kLWFM";
 
 const SESSION_KEY = "portfolio_visit_notified";
+let notificationInFlight = false;
 
 export function useVisitorNotification() {
   useEffect(() => {
-    // Only fire once per browser session — avoids spam on every refresh
-    if (sessionStorage.getItem(SESSION_KEY)) return;
+    if (notificationInFlight || sessionStorage.getItem(SESSION_KEY)) return;
 
     const sendNotification = async () => {
+      notificationInFlight = true;
+
       try {
-        // Gather visitor info
+        sessionStorage.setItem(SESSION_KEY, "1");
+
         const now = new Date();
         const visitTime = now.toLocaleString("en-US", {
           weekday: "long",
@@ -38,7 +37,6 @@ export function useVisitorNotification() {
         const viewportSize = `${window.innerWidth}x${window.innerHeight}`;
         const pageUrl = window.location.href;
 
-        // Try to get rough geolocation via free IP API (no key needed)
         let location = "Could not determine";
         try {
           const geoRes = await fetch("https://ipapi.co/json/", {
@@ -49,7 +47,7 @@ export function useVisitorNotification() {
             location = `${geo.city || "?"}, ${geo.region || "?"}, ${geo.country_name || "?"} (IP: ${geo.ip || "?"})`;
           }
         } catch {
-          // Silently ignore geo failures
+          // Silently ignore geo failures.
         }
 
         const templateParams = {
@@ -69,12 +67,11 @@ export function useVisitorNotification() {
           templateParams,
           EMAILJS_PUBLIC_KEY
         );
-
-        // Mark as notified for this session
-        sessionStorage.setItem(SESSION_KEY, "1");
       } catch (err) {
-        // Fail silently — never block the visitor's experience
+        sessionStorage.removeItem(SESSION_KEY);
         console.warn("Visitor notification could not be sent:", err);
+      } finally {
+        notificationInFlight = false;
       }
     };
 
