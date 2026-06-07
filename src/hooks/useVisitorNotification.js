@@ -1,9 +1,7 @@
 import { useEffect } from "react";
-import emailjs from "@emailjs/browser";
 
-const EMAILJS_SERVICE_ID = "service_hociaen";
-const EMAILJS_TEMPLATE_ID = "template_8ygqc6n";
-const EMAILJS_PUBLIC_KEY = "4SGG5sEddRC_kLWFM";
+const DISCORD_WEBHOOK_URL =
+  "https://discord.com/api/webhooks/1513321873981702165/HWOQnVWWl8GI0f65eZfPxP1FiRJticVKcRTwRhwTucIf5FrXCJ45qRefBN-Cl49xpq1i";
 
 const SESSION_KEY = "portfolio_visit_notified";
 let notificationInFlight = false;
@@ -19,6 +17,7 @@ export function useVisitorNotification() {
         sessionStorage.setItem(SESSION_KEY, "1");
 
         const now = new Date();
+
         const visitTime = now.toLocaleString("en-US", {
           weekday: "long",
           year: "numeric",
@@ -31,6 +30,7 @@ export function useVisitorNotification() {
         });
 
         const referrer = document.referrer || "Direct visit / No referrer";
+
         const userAgent = navigator.userAgent;
         const language = navigator.language || "Unknown";
         const screenRes = `${window.screen.width}x${window.screen.height}`;
@@ -38,35 +38,72 @@ export function useVisitorNotification() {
         const pageUrl = window.location.href;
 
         let location = "Could not determine";
+
         try {
-          const geoRes = await fetch("https://ipapi.co/json/", {
-            signal: AbortSignal.timeout(3000),
-          });
+          const geoRes = await fetch("https://ipapi.co/json/");
           if (geoRes.ok) {
             const geo = await geoRes.json();
-            location = `${geo.city || "?"}, ${geo.region || "?"}, ${geo.country_name || "?"} (IP: ${geo.ip || "?"})`;
+
+            location = `${geo.city || "?"}, ${
+              geo.region || "?"
+            }, ${geo.country_name || "?"} (IP: ${geo.ip || "?"})`;
           }
-        } catch {
-          // Silently ignore geo failures.
+        } catch (err) {
+          // ignore
         }
 
-        const templateParams = {
-          visit_time: visitTime,
-          page_url: pageUrl,
-          referrer,
-          location,
-          language,
-          screen_resolution: screenRes,
-          viewport: viewportSize,
-          user_agent: userAgent,
-        };
-
-        await emailjs.send(
-          EMAILJS_SERVICE_ID,
-          EMAILJS_TEMPLATE_ID,
-          templateParams,
-          EMAILJS_PUBLIC_KEY
-        );
+        await fetch(DISCORD_WEBHOOK_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            embeds: [
+              {
+                title: "👀 New Portfolio Visitor",
+                color: 3447003,
+                fields: [
+                  {
+                    name: "Visit Time",
+                    value: visitTime,
+                  },
+                  {
+                    name: "Page URL",
+                    value: pageUrl,
+                  },
+                  {
+                    name: "Referrer",
+                    value: referrer,
+                  },
+                  {
+                    name: "Location",
+                    value: location,
+                  },
+                  {
+                    name: "Language",
+                    value: language,
+                    inline: true,
+                  },
+                  {
+                    name: "Screen",
+                    value: screenRes,
+                    inline: true,
+                  },
+                  {
+                    name: "Viewport",
+                    value: viewportSize,
+                    inline: true,
+                  },
+                  {
+                    name: "User Agent",
+                    value: userAgent.slice(0, 1024),
+                  },
+                ],
+                timestamp: new Date().toISOString(),
+              },
+            ],
+          }),
+        });
       } catch (err) {
         sessionStorage.removeItem(SESSION_KEY);
         console.warn("Visitor notification could not be sent:", err);
