@@ -8,17 +8,17 @@ import { textVariant } from "../../utils/motion";
 
 const experiences = [
   {
-    title: "Junior Front-End Developer",
+    title: "Front-End Developer",
     company_name: "Natlix",
     icon: "natlix.jpg",
-    date: "Oct 2024 - Present",
+    date: "Oct 2024 - Jun 2026",
     points: [
-      "Contributed to 30+ projects across e-learning platforms and production web apps, owning front-end development from component design to API integration.",
-      "Built and maintained reusable, type-safe UI components using React, Next.js 15, and TypeScript, ensuring cross-browser compatibility and accessible markup.",
-      "Integrated REST APIs and managed global state for a role-based system serving 4 distinct user types.",
-      "Reduced load times by 40% through bundle optimization and lazy loading on high-traffic platforms.",
+      "Worked on LMS and SaaS products with 2,000+ active users handled new features, bug fixes, and performance work across multiple projects.",
+      "Cut page load time by 25% using lazy loading, code splitting, and server-side pagination.",
+      "Moved legacy apps to Next.js (SSR/SSG), which improved SEO and made the codebase easier to work with going forward.",
+      "Implemented secure JWT authentication and Role-Based Access Control (RBAC) covering 4 user roles.",
     ],
-    tags: ["React", "Next.js 15", "TypeScript", "REST API", "WCAG"],
+    tags: ["React", "Next.js 15", "TypeScript", "REST API"],
   },
   {
     title: "React Frontend Web Developer",
