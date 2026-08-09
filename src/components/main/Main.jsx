@@ -7,6 +7,7 @@ import {
   FaMobileAlt,
   FaTimes,
   FaExternalLinkAlt,
+  FaGithub,
 } from "react-icons/fa";
 import { useSmoothScroller } from "../../contexts/ScrollContext";
 
@@ -343,7 +344,14 @@ const Main = () => {
               className="card"
               onClick={() => openModal(project)}
             >
-              <img src={project.imgPath} alt={project.ProjectName} />
+              <img
+                src={project.imgPath}
+                alt={project.ProjectName}
+                width={676}
+                height={324}
+                loading="lazy"
+                decoding="async"
+              />
               <div className="box">
                 {/* Natlix + Type Badges */}
                 {(project.natlix || project.type) && (
@@ -396,21 +404,27 @@ const Main = () => {
                   >
                     {project.WURL && (
                       <a
-                        className="icon-link"
+                        className="project-action-link"
                         href={project.WURL}
                         onClick={(e) => {
                           e.preventDefault();
                           openPreview(project);
                         }}
-                      ></a>
+                        aria-label={`Preview ${project.ProjectName}`}
+                      >
+                        <FaExternalLinkAlt aria-hidden="true" />
+                      </a>
                     )}
                     {project.GURL && (
                       <a
-                        className="icon-github"
+                        className="project-action-link"
                         href={project.GURL}
                         target="_blank"
                         rel="noreferrer"
-                      ></a>
+                        aria-label={`GitHub repository for ${project.ProjectName}`}
+                      >
+                        <FaGithub aria-hidden="true" />
+                      </a>
                     )}
                   </div>
                 </div>
@@ -443,14 +457,23 @@ const Main = () => {
               onClick={(e) => e.stopPropagation()}
             >
               <button
-                className="modal-close icon-clear"
+                className="modal-close"
                 onClick={closeModal}
-              ></button>
+                aria-label="Close project details"
+              >
+                <FaTimes aria-hidden="true" />
+              </button>
 
               <div className="modal-content">
                 <div className="modal-media">
                   <div className="image-preview">
-                    <img src={previewImage} alt="Preview" />
+                    <img
+                      src={previewImage}
+                      alt="Preview"
+                      width={1024}
+                      height={576}
+                      decoding="async"
+                    />
                   </div>
                   <div className="image-thumbnails scrollbar-hide">
                     {selectedProject.images?.map((img, i) => (
@@ -459,6 +482,10 @@ const Main = () => {
                         src={img}
                         alt={`Thumb ${i}`}
                         className={previewImage === img ? "active-thumb" : ""}
+                        width={120}
+                        height={68}
+                        loading="lazy"
+                        decoding="async"
                         onClick={() => setPreviewImage(img)}
                       />
                     ))}
@@ -500,7 +527,7 @@ const Main = () => {
                         rel="noreferrer"
                         className="modal-btn secondary"
                       >
-                        <span className="icon-github"></span> GitHub
+                        <FaGithub aria-hidden="true" /> GitHub
                       </a>
                     )}
                     {selectedProject.WURL && (
@@ -511,7 +538,7 @@ const Main = () => {
                         }}
                         className="modal-btn primary"
                       >
-                        <span className="icon-link"></span> Live Demo
+                        <FaExternalLinkAlt aria-hidden="true" /> Live Demo
                       </button>
                     )}
                   </div>

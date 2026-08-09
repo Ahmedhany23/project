@@ -212,6 +212,9 @@ const Hero = () => {
           className="MyImage"
           width={500}
           height={500}
+          sizes="(max-width: 860px) 200px, 26vw"
+          loading="eager"
+          decoding="sync"
           fetchPriority="high"
         />
       </div>

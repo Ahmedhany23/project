@@ -56,9 +56,10 @@ a.detail-item:hover {
   gap: var(--sp-sm);
 }
 
-section.contact-us .icon-envelope {
+section.contact-us .contact-title-icon {
   color: var(--accent);
-  font-size: 1.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 section.contact-us .sub-title {
@@ -154,6 +155,10 @@ section.contact-us .submit {
   margin-top: var(--sp-xs);
 }
 
+
+section.contact-us .submit-icon {
+  margin-left: 10px;
+}
 section.contact-us .submit:hover:not(:disabled) {
   transform: scale(1.02);
   box-shadow: 0 0 16px var(--accent-glow);

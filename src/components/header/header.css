@@ -138,7 +138,7 @@ header .model {
 }
 
 /* Close button inside drawer */
-.menu_close.icon-clear {
+.menu_close {
   font-size: 1.6rem;
   color: var(--text-secondary);
   background: var(--surface-container-high);
@@ -151,7 +151,7 @@ header .model {
   transition: var(--transition);
 }
 
-.menu_close.icon-clear:hover {
+.menu_close:hover {
   color: var(--error);
   transform: rotate(90deg);
 }

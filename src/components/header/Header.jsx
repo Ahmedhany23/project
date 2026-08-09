@@ -1,6 +1,8 @@
 import { useState } from "react";
 import "./header.css";
 import { motion, AnimatePresence } from "framer-motion";
+import { FaBars, FaTimes } from "react-icons/fa";
+
 const Header = () => {
   const [model, setModel] = useState(false);
 
@@ -11,11 +13,15 @@ const Header = () => {
       </a>
 
       <button
-        className="model icon-menu flex"
+        className="model flex"
         onClick={() => {
           setModel(true);
         }}
-      />
+        aria-label="Open menu"
+      >
+        <FaBars aria-hidden="true" />
+      </button>
+
       <ul className="menu">
         <li>
           <a href="#about">About</a>
@@ -31,7 +37,7 @@ const Header = () => {
         </li>
         <li>
           <a href="#project">Projects</a>
-        </li>{" "}
+        </li>
         <li>
           <a href="#plan">Plan</a>
         </li>
@@ -60,14 +66,16 @@ const Header = () => {
             >
               <div className="drawer-header">
                 <a href="#">
-                  {" "}
                   <span className="logo">Ahmed.dev</span>
                 </a>
 
                 <button
-                  className="menu_close icon-clear"
+                  className="menu_close"
                   onClick={() => setModel(false)}
-                />
+                  aria-label="Close menu"
+                >
+                  <FaTimes aria-hidden="true" />
+                </button>
               </div>
 
               <motion.ul

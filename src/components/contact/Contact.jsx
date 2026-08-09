@@ -2,7 +2,7 @@ import "./contact.css";
 import Lottie from "lottie-react";
 import done from "../../animation/done.json";
 import { useForm, ValidationError } from "@formspree/react";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaEnvelope, FaPaperPlane, FaWhatsapp } from "react-icons/fa";
 
 const MapPinIcon = () => (
   <svg
@@ -60,7 +60,7 @@ const Contact = () => {
       <div className="contact-left">
         <span className="section-label">-- GET IN TOUCH</span>
         <h2 className="section-title">
-          <span className="icon-envelope"> </span>
+          <FaEnvelope aria-hidden="true" className="contact-title-icon" />
           Contact Me
         </h2>
         <p className="sub-title">
@@ -134,10 +134,7 @@ const Contact = () => {
 
           <button type="submit" disabled={state.submitting} className="submit">
             {state.submitting ? "Sending..." : "Send Message"}
-            <span
-              className="icon-paper-plane"
-              style={{ marginLeft: "10px" }}
-            ></span>
+            <FaPaperPlane aria-hidden="true" className="submit-icon" />
           </button>
 
           {state.succeeded && (
