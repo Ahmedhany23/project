@@ -11,46 +11,9 @@ const Experience = lazy(() => import("./components/experience/Experience"));
 const Main = lazy(() => import("./components/main/Main"));
 const Plan = lazy(() => import("./components/plan/Plan"));
 const Skills = lazy(() => import("./components/skills/Skills"));
-const Testimonials = lazy(() => import("./components/testimonials/Testimonials"));
-
-const DeferredSection = ({ children, minHeight = 360 }) => {
-  const sectionRef = useRef(null);
-  const [shouldRender, setShouldRender] = useState(false);
-
-  useEffect(() => {
-    if (shouldRender) return undefined;
-
-    const section = sectionRef.current;
-    if (!section || !("IntersectionObserver" in window)) {
-      setShouldRender(true);
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShouldRender(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "700px 0px" },
-    );
-
-    observer.observe(section);
-
-    return () => observer.disconnect();
-  }, [shouldRender]);
-
-  return (
-    <div ref={sectionRef} style={!shouldRender ? { minHeight } : undefined}>
-      {shouldRender && (
-        <Suspense fallback={<div style={{ minHeight }} />}>
-          {children}
-        </Suspense>
-      )}
-    </div>
-  );
-};
+const Testimonials = lazy(
+  () => import("./components/testimonials/Testimonials"),
+);
 
 function App() {
   useVisitorNotification();
@@ -70,9 +33,7 @@ function App() {
 
         <section className="section-full">
           <div className="container">
-            <DeferredSection>
-              <About />
-            </DeferredSection>
+            <About />
           </div>
         </section>
 
@@ -80,27 +41,21 @@ function App() {
 
         <section className="section-full">
           <div className="container">
-            <DeferredSection>
-              <Skills />
-            </DeferredSection>
+            <Skills />
           </div>
         </section>
 
         <div className="divider container" />
 
         <section className="section-full relative">
-          <DeferredSection minHeight={760}>
-            <Experience />
-          </DeferredSection>
+          <Experience />
         </section>
 
         <div className="divider container" />
 
         <section className="section-full">
           <div className="container">
-            <DeferredSection>
-              <Testimonials />
-            </DeferredSection>
+            <Testimonials />
           </div>
         </section>
 
@@ -108,9 +63,7 @@ function App() {
 
         <section className="section-full">
           <div className="container">
-            <DeferredSection minHeight={760}>
-              <Main />
-            </DeferredSection>
+            <Main />
           </div>
         </section>
 
@@ -118,9 +71,7 @@ function App() {
 
         <section className="section-full">
           <div className="container">
-            <DeferredSection>
-              <Plan />
-            </DeferredSection>
+            <Plan />
           </div>
         </section>
 
@@ -128,9 +79,7 @@ function App() {
 
         <section className="section-full">
           <div className="container">
-            <DeferredSection minHeight={520}>
-              <Contact />
-            </DeferredSection>
+            <Contact />
           </div>
         </section>
       </main>
