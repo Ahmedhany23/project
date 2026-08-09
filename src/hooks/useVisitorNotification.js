@@ -112,13 +112,6 @@ export function useVisitorNotification() {
       }
     };
 
-    const scheduleIdleTask =
-      window.requestIdleCallback ||
-      ((callback) => window.setTimeout(callback, 4000));
-    const cancelIdleTask = window.cancelIdleCallback || window.clearTimeout;
-
-    const taskId = scheduleIdleTask(sendNotification, { timeout: 6000 });
-
-    return () => cancelIdleTask(taskId);
+    sendNotification();
   }, []);
 }
