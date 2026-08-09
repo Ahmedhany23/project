@@ -1,27 +1,65 @@
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import "./App.css";
-import About from "./components/about/about";
-import Contact from "./components/contact/Contact";
-import Experience from "./components/experience/Experience";
 import Footer from "./components/footer/Footer";
 import Header from "./components/header/Header";
 import Hero from "./components/hero/Hero";
-import Main from "./components/main/Main";
-import Plan from "./components/plan/Plan";
-import Skills from "./components/skills/Skills";
-import Testimonials from "./components/testimonials/Testimonials";
 import { useVisitorNotification } from "./hooks/useVisitorNotification";
 
+const About = lazy(() => import("./components/about/about"));
+const Contact = lazy(() => import("./components/contact/Contact"));
+const Experience = lazy(() => import("./components/experience/Experience"));
+const Main = lazy(() => import("./components/main/Main"));
+const Plan = lazy(() => import("./components/plan/Plan"));
+const Skills = lazy(() => import("./components/skills/Skills"));
+const Testimonials = lazy(() => import("./components/testimonials/Testimonials"));
+
+const DeferredSection = ({ children, minHeight = 360 }) => {
+  const sectionRef = useRef(null);
+  const [shouldRender, setShouldRender] = useState(false);
+
+  useEffect(() => {
+    if (shouldRender) return undefined;
+
+    const section = sectionRef.current;
+    if (!section || !("IntersectionObserver" in window)) {
+      setShouldRender(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldRender(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "700px 0px" },
+    );
+
+    observer.observe(section);
+
+    return () => observer.disconnect();
+  }, [shouldRender]);
+
+  return (
+    <div ref={sectionRef} style={!shouldRender ? { minHeight } : undefined}>
+      {shouldRender && (
+        <Suspense fallback={<div style={{ minHeight }} />}>
+          {children}
+        </Suspense>
+      )}
+    </div>
+  );
+};
+
 function App() {
-  // Send a visitor notification email when someone opens the portfolio
   useVisitorNotification();
 
   return (
     <div className="app overflow-x-clip">
-      {/* Header is position:fixed — lives outside the container */}
       <Header />
 
       <main className="page-content ">
-        {/* Hero: full-bleed section with container inside */}
         <section className="section-full">
           <div className="container">
             <Hero />
@@ -32,7 +70,9 @@ function App() {
 
         <section className="section-full">
           <div className="container">
-            <About />
+            <DeferredSection>
+              <About />
+            </DeferredSection>
           </div>
         </section>
 
@@ -40,21 +80,27 @@ function App() {
 
         <section className="section-full">
           <div className="container">
-            <Skills />
+            <DeferredSection>
+              <Skills />
+            </DeferredSection>
           </div>
         </section>
 
         <div className="divider container" />
 
         <section className="section-full relative">
-          <Experience />
+          <DeferredSection minHeight={760}>
+            <Experience />
+          </DeferredSection>
         </section>
 
         <div className="divider container" />
 
         <section className="section-full">
           <div className="container">
-            <Testimonials />
+            <DeferredSection>
+              <Testimonials />
+            </DeferredSection>
           </div>
         </section>
 
@@ -62,7 +108,9 @@ function App() {
 
         <section className="section-full">
           <div className="container">
-            <Main />
+            <DeferredSection minHeight={760}>
+              <Main />
+            </DeferredSection>
           </div>
         </section>
 
@@ -70,7 +118,9 @@ function App() {
 
         <section className="section-full">
           <div className="container">
-            <Plan />
+            <DeferredSection>
+              <Plan />
+            </DeferredSection>
           </div>
         </section>
 
@@ -78,7 +128,9 @@ function App() {
 
         <section className="section-full">
           <div className="container">
-            <Contact />
+            <DeferredSection minHeight={520}>
+              <Contact />
+            </DeferredSection>
           </div>
         </section>
       </main>

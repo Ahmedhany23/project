@@ -49,7 +49,7 @@ export function useVisitorNotification() {
             }, ${geo.country_name || "?"} (IP: ${geo.ip || "?"})`;
           }
         } catch (err) {
-          // ignore
+          // Best-effort visitor context only.
         }
 
         await fetch(DISCORD_WEBHOOK_URL, {
@@ -60,7 +60,7 @@ export function useVisitorNotification() {
           body: JSON.stringify({
             embeds: [
               {
-                title: "👀 New Portfolio Visitor",
+                title: "New Portfolio Visitor",
                 color: 3447003,
                 fields: [
                   {
@@ -112,6 +112,13 @@ export function useVisitorNotification() {
       }
     };
 
-    sendNotification();
+    const scheduleIdleTask =
+      window.requestIdleCallback ||
+      ((callback) => window.setTimeout(callback, 4000));
+    const cancelIdleTask = window.cancelIdleCallback || window.clearTimeout;
+
+    const taskId = scheduleIdleTask(sendNotification, { timeout: 6000 });
+
+    return () => cancelIdleTask(taskId);
   }, []);
 }
