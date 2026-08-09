@@ -103,7 +103,7 @@ const plansData = [
     buttonText: "Get Started",
     popular: false
   },
-  {
+/*   {
     tag: "ENTERPRISE",
     name: "Let's Talk",
     price: "Flexible",
@@ -118,7 +118,7 @@ const plansData = [
     ],
     buttonText: "Contact Me",
     popular: false
-  }
+  } */
 ];
 
 const Plan = () => {

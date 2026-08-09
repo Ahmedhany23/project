@@ -89,7 +89,7 @@ const Testimonials = () => {
             <p className="testimonial-content">{activeTestimonial.content}</p>
             <div className="testimonial-footer">
               <div className="testimonial-info">
-                <h4 className="testimonial-name">{activeTestimonial.name}</h4>
+                <p className="testimonial-name">{activeTestimonial.name}</p>
                 <span className="testimonial-role">{activeTestimonial.role}</span>
               </div>
             </div>
