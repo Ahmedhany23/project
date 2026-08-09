@@ -213,7 +213,6 @@ const Hero = () => {
           width={500}
           height={500}
           fetchPriority="high"
-          decoding="async"
         />
       </div>
     </section>
