@@ -45,7 +45,7 @@ const Hero = () => {
           <LettersPullUp text="Hi There, I'm Ahmed Hany" />
 
           <img
-            src="/blob.png"
+            src="/blob.webp"
             alt="wave"
             className="blob"
             width={40}
@@ -182,7 +182,7 @@ const Hero = () => {
             stiffness: 80,
             damping: 15,
           }}
-          src="/5X5.png"
+          src="/5X5.webp"
           alt="Ahmed Hany"
           className="MyImage"
         />

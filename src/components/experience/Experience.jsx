@@ -10,7 +10,7 @@ const experiences = [
   {
     title: "Front-End Developer",
     company_name: "Natlix",
-    icon: "natlix.jpg",
+    icon: "natlix.webp",
     date: "Oct 2024 - Jun 2026",
     points: [
       "Worked on LMS and SaaS products with 2,000+ active users handled new features, bug fixes, and performance work across multiple projects.",
@@ -34,7 +34,7 @@ const experiences = [
   {
     title: "Intern Front-End Developer",
     company_name: "Web Masters",
-    icon: "web-masters.png",
+    icon: "web-masters.webp",
     date: "Jul 2024 - Aug 2024",
     points: [
       "Built responsive product listing and detail pages using React, Next.js, and Tailwind CSS.",
@@ -57,7 +57,11 @@ const ExperienceCard = ({ experience, i, progress, range, targetScale }) => {
   const imageScale = useTransform(scrollYProgress, [0, 1], [1.1, 0.95]);
   const imageY = useTransform(scrollYProgress, [0, 1], [-10, 10]);
   const rotate = useTransform(scrollYProgress, [0, 1], [2, -2]);
-  const glowOpacity = useTransform(scrollYProgress, [0, 0.4, 1], [0.05, 0.15, 0.08]);
+  const glowOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.4, 1],
+    [0.05, 0.15, 0.08],
+  );
 
   const iconLabel = experience.company_name
     .split(" ")
@@ -87,10 +91,7 @@ const ExperienceCard = ({ experience, i, progress, range, targetScale }) => {
 
         <motion.div className="experience-card__inner" style={{ y: contentY }}>
           <div className="experience-card__header">
-            <motion.div
-              className="experience-card__icon"
-              style={{ rotate }}
-            >
+            <motion.div className="experience-card__icon" style={{ rotate }}>
               {hasImageIcon ? (
                 <motion.img
                   className="experience-card__icon-image"
@@ -99,7 +100,9 @@ const ExperienceCard = ({ experience, i, progress, range, targetScale }) => {
                   style={{ scale: imageScale, y: imageY }}
                 />
               ) : (
-                <span className="experience-card__icon-fallback">{iconLabel}</span>
+                <span className="experience-card__icon-fallback">
+                  {iconLabel}
+                </span>
               )}
             </motion.div>
 

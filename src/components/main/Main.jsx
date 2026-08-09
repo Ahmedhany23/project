@@ -1,7 +1,13 @@
 import { useState, useEffect, useRef } from "react";
 import "./main.css";
 import { AnimatePresence, motion } from "framer-motion";
-import { FaDesktop, FaTabletAlt, FaMobileAlt, FaTimes, FaExternalLinkAlt } from "react-icons/fa";
+import {
+  FaDesktop,
+  FaTabletAlt,
+  FaMobileAlt,
+  FaTimes,
+  FaExternalLinkAlt,
+} from "react-icons/fa";
 import { useSmoothScroller } from "../../contexts/ScrollContext";
 
 const CARD_DESCRIPTION_MAX_LENGTH = 118;
@@ -19,7 +25,7 @@ const cardDescriptionOverrides = {
   Jobstack:
     "A job platform UI with responsive layouts, animated transitions, and clear browsing flows.",
   Vivadecor:
-    "A responsive interior design showcase built with clean HTML, CSS, and vanilla JavaScript."
+    "A responsive interior design showcase built with clean HTML, CSS, and vanilla JavaScript.",
 };
 
 const myProjects = [
@@ -29,8 +35,8 @@ const myProjects = [
     natlix: true,
 
     category: ["next", "react"],
-    imgPath: "/skola.png",
-    images: ["/skola.png"],
+    imgPath: "/skola.webp",
+    images: ["/skola.webp"],
     WURL: "https://skolaeg.com/",
     text: "A full LMS with four user roles, Zoom tracking, secure auth, and fast handling for large student datasets.",
     stack: ["Next.js", "React Query", "Redux Toolkit", "Zoom Web SDK", "React"],
@@ -41,8 +47,8 @@ const myProjects = [
       "Integrated Redux Toolkit for secure role-based authorization, JWT decoding, and granular permission management across 4 account tiers.",
       "Enforced linear Blue Book progression logic to dynamically lock/unlock platform resources based on exact quiz, assignment, and video completion.",
       "Optimized rendering of heavy tabular student datasets of 3,000+ items using client-side virtualization and pagination.",
-      "Designed WCAG-compliant accessible interfaces with dynamic Dark Mode and real-time primary brand color overrides."
-    ]
+      "Designed WCAG-compliant accessible interfaces with dynamic Dark Mode and real-time primary brand color overrides.",
+    ],
   },
   // ── Priority 2: Advanced 3D + animation engineering ──
   {
@@ -50,65 +56,91 @@ const myProjects = [
     natlix: true,
 
     category: ["next", "react"],
-    imgPath: "/ahmed-marzouk.png",
-    images: ["/ahmed-marzouk.png"],
+    imgPath: "/ahmed-marzouk.webp",
+    images: ["/ahmed-marzouk.webp"],
     WURL: "https://drahmedmarzouk.com/",
     text: "An immersive biology platform with 3D science models, smooth motion, and a complete online exam system.",
-    stack: ["Next.js 15", "React Three Fiber", "Three.js", "GSAP", "Lenis", "Tailwind CSS"],
+    stack: [
+      "Next.js 15",
+      "React Three Fiber",
+      "Three.js",
+      "GSAP",
+      "Lenis",
+      "Tailwind CSS",
+    ],
     details: [
       "Integrated Three.js and React Three Fiber (R3F) to render high-performance, interactive 3D biology and science models directly in the browser.",
       "Orchestrated complex scroll-triggered animations using GSAP ScrollTrigger, syncing user viewport progress with physics-based visual feedback.",
       "Implemented Lenis Smooth Scroll to achieve standardized, fluid scrolling physics across all device types.",
       "Engineered an interactive online exam and assessment system for secondary school students.",
-      "Developed modular and fully reusable UI primitives using CVA (Class Variance Authority) and Tailwind Merge."
-    ]
+      "Developed modular and fully reusable UI primitives using CVA (Class Variance Authority) and Tailwind Merge.",
+    ],
   },
   // ── Priority 3: Framework migration + CMS-driven architecture ──
   {
     ProjectName: "Amira Shaltout",
     natlix: true,
     category: ["next", "react"],
-    imgPath: "/amira-shaltout.png",
-    images: ["/amira-shaltout.png"],
+    imgPath: "/amira-shaltout.webp",
+    images: ["/amira-shaltout.webp"],
     WURL: "https://amirashaltout.com/",
     text: "A full architectural overhaul — migrating a legacy React 18 app to Next.js 16, rebuilding it as a dynamic CMS-driven platform with the Blue Book exam system.",
-    stack: ["Next.js 16", "React 18", "CVA", "Tailwind CSS", "API Integrations"],
+    stack: [
+      "Next.js 16",
+      "React 18",
+      "CVA",
+      "Tailwind CSS",
+      "API Integrations",
+    ],
     details: [
       "Executed a complete framework migration from legacy React 18 to Next.js 16, dramatically improving page load speeds and SEO metrics.",
       "Engineered a fully dynamic, CMS-driven UI allowing courses, playlists, and resources to update live based on backend payloads.",
       "Designed and implemented immersive viewport-driven animations across all landing and dashboard views.",
       "Rebuilt the student Blue Book Exam system to optimize state transitions and ensure smooth client-side quiz execution.",
       "Architected centralized shared primitives using CVA (Class Variance Authority) and Tailwind Merge.",
-      "Redesigned the entire UI to create a modern, premium learning ecosystem for secondary school students."
-    ]
+      "Redesigned the entire UI to create a modern, premium learning ecosystem for secondary school students.",
+    ],
   },
   // ── Priority 4: Video tracking + payment flows + exam system ──
   {
     ProjectName: "Sami Mellah",
     natlix: true,
     category: ["next", "react"],
-    imgPath: "/sami-mellah.png",
-    images: ["/sami-mellah.png"],
+    imgPath: "/sami-mellah.webp",
+    images: ["/sami-mellah.webp"],
     WURL: "https://samielmallah.com/",
     text: "A specialized educational platform frontend built with Next.js featuring a comprehensive exam system, custom video-tracking logic, and multi-method payment flows.",
-    stack: ["Next.js", "React", "TypeScript", "State Management", "API Integrations"],
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "State Management",
+      "API Integrations",
+    ],
     details: [
       "Engineered a comprehensive online exam system supporting MCQ and Essay question types with real-time state handling.",
       "Developed a lecture delivery interface with custom video-tracking logic to monitor student progress and completion rates.",
       "Architected a centralized shared component library using strict TypeScript interfaces and advanced composition patterns.",
       "Implemented seamless purchase flows for lectures with support for multiple payment and access methods.",
-      "Built interactive assessment workflows including quizzes, homework, and training exercises for continuous evaluation."
-    ]
+      "Built interactive assessment workflows including quizzes, homework, and training exercises for continuous evaluation.",
+    ],
   },
   {
     ProjectName: "Excluvio",
     category: ["next", "react"],
-    imgPath: "/Landing4.png",
-    images: ["/Landing4.png"],
+    imgPath: "/Landing4.webp",
+    images: ["/Landing4.webp"],
     WURL: "https://excluvio.vercel.app/",
     GURL: "https://github.com/Ahmedhany23/excluvio",
     text: "An E-commerce platform to browse, search, and purchase products seamlessly.",
-    stack: ["Next.js", "TypeScript", "Zustand", "TanStack Query", "Stripe", "Jest"],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Zustand",
+      "TanStack Query",
+      "Stripe",
+      "Jest",
+    ],
     details: [
       "Built a high-performance shopping cart with Zustand for instant client-side state and TanStack Query for server sync, including cross-session persistence.",
       "Developed a vendor product management system with real-time UI updates for creating, editing, and deleting listings.",
@@ -119,8 +151,8 @@ const myProjects = [
   {
     ProjectName: "Moviepick",
     category: ["next", "react"],
-    imgPath: "/Landing9.jpg",
-    images: ["/Landing9.jpg"],
+    imgPath: "/Landing9.webp",
+    images: ["/Landing9.webp"],
     WURL: "https://moviepick-black.vercel.app/",
     GURL: "https://github.com/Ahmedhany23/movies",
     text: "Moviepick is a web application focused on movies, designed to help users discover and explore films.",
@@ -134,8 +166,8 @@ const myProjects = [
   {
     ProjectName: "Rebelrover",
     category: "react",
-    imgPath: "/Landing6.JPG",
-    images: ["/Landing6.JPG"],
+    imgPath: "/Landing6.webp",
+    images: ["/Landing6.webp"],
     WURL: "https://rebelrover.vercel.app/",
     GURL: "https://github.com/Ahmedhany23/rebel",
     text: "Responsive Design with Tailwind CSS and Framer Motion animations.",
@@ -149,8 +181,8 @@ const myProjects = [
   {
     ProjectName: "Jobstack",
     category: "react",
-    imgPath: "/Landing8.PNG",
-    images: ["/Landing8.PNG"],
+    imgPath: "/Landing8.webp",
+    images: ["/Landing8.webp"],
     WURL: "https://jobstack-delta.vercel.app/",
     GURL: "https://github.com/Ahmedhany23/jobstack",
     text: "Responsive Design with Tailwind CSS and Framer Motion animations.",
@@ -164,8 +196,8 @@ const myProjects = [
   {
     ProjectName: "Vivadecor",
     category: ["css", "js"],
-    imgPath: "/Landing2.png",
-    images: ["/Landing2.png"],
+    imgPath: "/Landing2.webp",
+    images: ["/Landing2.webp"],
     WURL: "https://vivadecor-three.vercel.app/",
     GURL: "https://github.com/Ahmedhany23/WebmasterTask2/tree/main/task1",
     text: "Responsive Design with Tailwind CSS and vanilla JavaScript.",
@@ -202,7 +234,7 @@ const Main = () => {
           }, 300);
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
 
     const currentTrigger = observerRef.current;
@@ -276,7 +308,7 @@ const Main = () => {
   const toggleCardDescription = (projectName) => {
     setExpandedCards((current) => ({
       ...current,
-      [projectName]: !current[projectName]
+      [projectName]: !current[projectName],
     }));
   };
 
@@ -327,7 +359,8 @@ const Main = () => {
                 <h1 className="title">{project.ProjectName}</h1>
                 <div className="card-description">
                   <p className="sub-title">{getCardDescription(project)}</p>
-                  {getProjectCardText(project).length > CARD_DESCRIPTION_MAX_LENGTH && (
+                  {getProjectCardText(project).length >
+                    CARD_DESCRIPTION_MAX_LENGTH && (
                     <button
                       type="button"
                       className="read-more-btn"
@@ -336,22 +369,31 @@ const Main = () => {
                         toggleCardDescription(project.ProjectName);
                       }}
                     >
-                      {expandedCards[project.ProjectName] ? "Show less" : "Read more"}
+                      {expandedCards[project.ProjectName]
+                        ? "Show less"
+                        : "Read more"}
                     </button>
                   )}
                 </div>
-                
+
                 {project.stack && (
                   <div className="card-stack">
                     {project.stack.slice(0, 3).map((tech) => (
-                      <span key={tech} className="stack-tag">{tech}</span>
+                      <span key={tech} className="stack-tag">
+                        {tech}
+                      </span>
                     ))}
-                    {project.stack.length > 3 && <span className="stack-tag">...</span>}
+                    {project.stack.length > 3 && (
+                      <span className="stack-tag">...</span>
+                    )}
                   </div>
                 )}
 
                 <div className="flex icons">
-                  <div className="flex icon" onClick={(e) => e.stopPropagation()}>
+                  <div
+                    className="flex icon"
+                    onClick={(e) => e.stopPropagation()}
+                  >
                     {project.WURL && (
                       <a
                         className="icon-link"
@@ -363,7 +405,12 @@ const Main = () => {
                       ></a>
                     )}
                     {project.GURL && (
-                      <a className="icon-github" href={project.GURL} target="_blank" rel="noreferrer"></a>
+                      <a
+                        className="icon-github"
+                        href={project.GURL}
+                        target="_blank"
+                        rel="noreferrer"
+                      ></a>
                     )}
                   </div>
                 </div>
@@ -395,7 +442,10 @@ const Main = () => {
               className="project-modal"
               onClick={(e) => e.stopPropagation()}
             >
-              <button className="modal-close icon-clear" onClick={closeModal}></button>
+              <button
+                className="modal-close icon-clear"
+                onClick={closeModal}
+              ></button>
 
               <div className="modal-content">
                 <div className="modal-media">
@@ -423,7 +473,9 @@ const Main = () => {
                   {selectedProject.stack && (
                     <div className="modal-stack">
                       {selectedProject.stack.map((tech) => (
-                        <span key={tech} className="stack-badge">{tech}</span>
+                        <span key={tech} className="stack-badge">
+                          {tech}
+                        </span>
                       ))}
                     </div>
                   )}
@@ -442,7 +494,12 @@ const Main = () => {
 
                   <div className="modal-actions">
                     {selectedProject.GURL && (
-                      <a href={selectedProject.GURL} target="_blank" rel="noreferrer" className="modal-btn secondary">
+                      <a
+                        href={selectedProject.GURL}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="modal-btn secondary"
+                      >
                         <span className="icon-github"></span> GitHub
                       </a>
                     )}
@@ -478,14 +535,13 @@ const Main = () => {
             {/* Top Navigation Bar */}
             <div className="previewer-topbar">
               <div className="topbar-left">
-                <button
-                  className="topbar-btn back-btn"
-                  onClick={closePreview}
-                >
+                <button className="topbar-btn back-btn" onClick={closePreview}>
                   <FaTimes /> <span>Close Preview</span>
                 </button>
                 <div className="divider-vr" />
-                <span className="topbar-project-name">{previewProject.ProjectName}</span>
+                <span className="topbar-project-name">
+                  {previewProject.ProjectName}
+                </span>
               </div>
 
               {/* Resolution Toggles */}
