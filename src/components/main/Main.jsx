@@ -220,35 +220,8 @@ const Main = () => {
   const [expandedCards, setExpandedCards] = useState({});
   const [isCompactPreview, setIsCompactPreview] = useState(false);
 
-  // Infinite Scroll Observer Setup
-  const [visibleCount, setVisibleCount] = useState(3);
-  const observerRef = useRef(null);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const first = entries[0];
-        if (first.isIntersecting) {
-          // Simulate a tiny loading window for nice premium visual pacing
-          setTimeout(() => {
-            setVisibleCount((prev) => Math.min(prev + 3, myProjects.length));
-          }, 300);
-        }
-      },
-      { threshold: 0.1 },
-    );
 
-    const currentTrigger = observerRef.current;
-    if (currentTrigger) {
-      observer.observe(currentTrigger);
-    }
-
-    return () => {
-      if (currentTrigger) {
-        observer.unobserve(currentTrigger);
-      }
-    };
-  }, [visibleCount]); // Re-bind observer when visibleCount changes to observe new trigger instances
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 1024px)");
@@ -333,7 +306,7 @@ const Main = () => {
 
       <section className="right-section flex">
         <AnimatePresence mode="popLayout">
-          {myProjects.slice(0, visibleCount).map((project) => (
+          {myProjects.map((project) => (
             <motion.article
               layout
               initial={{ transform: "scale(0.8)", opacity: 0 }}
@@ -434,16 +407,7 @@ const Main = () => {
         </AnimatePresence>
       </section>
 
-      {/* Intersection Observer Trigger */}
-      {visibleCount < myProjects.length && (
-        <div ref={observerRef} className="observer-trigger">
-          <div className="loader-dots">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-        </div>
-      )}
+  
 
       {/* Project Details Modal */}
       <AnimatePresence>

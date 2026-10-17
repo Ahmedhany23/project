@@ -9,7 +9,7 @@ const About = lazy(() => import("./components/about/about"));
 const Contact = lazy(() => import("./components/contact/Contact"));
 const Experience = lazy(() => import("./components/experience/Experience"));
 const Main = lazy(() => import("./components/main/Main"));
-const Plan = lazy(() => import("./components/plan/Plan"));
+/* const Plan = lazy(() => import("./components/plan/Plan")); */
 const Skills = lazy(() => import("./components/skills/Skills"));
 const Testimonials = lazy(
   () => import("./components/testimonials/Testimonials"),
@@ -67,14 +67,14 @@ function App() {
           </div>
         </section>
 
-        <div className="divider container" />
+      {/*   <div className="divider container" />
 
         <section className="section-full">
           <div className="container">
             <Plan />
           </div>
         </section>
-
+ */}
         <div className="divider container" />
 
         <section className="section-full">

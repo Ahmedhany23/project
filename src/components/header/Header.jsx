@@ -38,9 +38,9 @@ const Header = () => {
         <li>
           <a href="#project">Projects</a>
         </li>
-        <li>
+{/*         <li>
           <a href="#plan">Plan</a>
-        </li>
+        </li> */}
         <li>
           <a href="#contact">Contact</a>
         </li>
@@ -94,7 +94,7 @@ const Header = () => {
                   { name: "About", href: "#about" },
                   { name: "Skills", href: "#skills" },
                   { name: "Experience", href: "#experience" },
-                  { name: "Plan", href: "#plan" },
+                 /*  { name: "Plan", href: "#plan" }, */
                   { name: "Testimonials", href: "#testimonials" },
                   { name: "Projects", href: "#project" },
                   { name: "Contact", href: "#contact" },

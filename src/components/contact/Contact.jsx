@@ -88,6 +88,12 @@ const Contact = () => {
             </span>
             <span>+20 120 546 5494</span>
           </div>
+          <div className="detail-item">
+            <span className="detail-icon">
+              <PhoneIcon />
+            </span>
+            <span>+966 54 721 7418</span>
+          </div>
           <a
             href="https://wa.me/201205465494"
             target="_blank"

@@ -23,7 +23,7 @@ const experiences = [
   {
     title: "React Frontend Web Developer",
     company_name: "Digital Egypt Pioneers Initiative (DEPI)",
-    icon: "https://depi.gov.eg/assets/images/proAr.png",
+    icon: "DEBI-en.webp",
     date: "2025",
     points: [
       "Completed an intensive React Frontend track, earning a Certificate of Achievement for Best Project.",
