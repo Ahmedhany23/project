@@ -1,43 +1,37 @@
-/* ============================================
-   ABOUT — High-Contrast Tech (no image)
-   ============================================ */
-
-.AboutPage {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-lg);   /* 48px */
-
-  margin-inline: auto;
+.about { position: relative; padding: 6rem 0; overflow-x: clip; }
+.about__ghost {
+  position: absolute; top: 2rem; left: 0; white-space: nowrap; pointer-events: none;
+  font-family: var(--font-display); font-weight: 700; letter-spacing: -0.05em; line-height: 1;
+  font-size: clamp(6rem, 18vw, 17rem); color: transparent;
+  -webkit-text-stroke: 1px var(--card-border); z-index: 0; will-change: transform;
 }
-
-
-
-/* Paragraph — body-md */
-.AboutText {
-  width: 100%;
-}
-
-.AboutText p {
-  font-family: var(--font-body);
-  font-size: var(--text-bm-size);  /* 16px */
-  font-weight: 400;
-  line-height: var(--text-bm-lh);  /* 1.6 */
-  color: var(--text-secondary);
-}
-
-.AboutText p b {
+.about > *:not(.about__ghost) { position: relative; z-index: 1; }
+.about__lead {
+  max-width: 1150px; margin: 1.5rem 0 4rem;
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(1.9rem, 4.6vw, 4rem); line-height: 1.1; letter-spacing: -0.035em;
   color: var(--text-primary);
-  font-weight: 600;
 }
-
-/* Responsive — already single-column, just cap the width on small screens */
-@media (max-width: 768px) {
-  .AboutPage {
-    max-width: 100%;
-    gap: var(--sp-md);
-  }
-
-  .AboutTextHeading {
-    font-size: clamp(1.25rem, 5vw, 1.8rem);
-  }
+.about__cols { display: grid; grid-template-columns: 1.2fr 1fr 0.7fr; gap: 3rem; align-items: start; }
+.about__col p { color: var(--text-secondary); font-size: 1.1rem; line-height: 1.65; margin: 0 0 1.2rem; max-width: 46ch; }
+.about__col b { color: var(--text-primary); }
+.about__stats { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; }
+.about__stats li { border-top: 1px solid var(--card-border-hover); padding-top: 1rem; display: grid; gap: .3rem; }
+.about__stats strong {
+  font-family: var(--font-display); font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 1; letter-spacing: -0.04em;
+  background: var(--grad);
+  -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content;
+}
+.about__stats li > span { color: var(--text-muted); font-size: .95rem; }
+.about__badgewrap { position: relative; width: min(220px, 60vw); justify-self: end; aspect-ratio: 1; }
+.about__badge { width: 100%; height: 100%; }
+.about__badge text { font-family: var(--font-display); font-weight: 700; font-size: 15.5px; letter-spacing: .14em; fill: var(--text-primary); }
+.about__badgewrap i {
+  position: absolute; inset: 30%; border-radius: 50%;
+  background: var(--grad);
+}
+@media (max-width: 899px) {
+  .about { padding: 4rem 0; }
+  .about__cols { grid-template-columns: 1fr; gap: 2rem; }
+  .about__badgewrap { justify-self: start; }
 }

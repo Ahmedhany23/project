@@ -70,7 +70,10 @@
   width: 200px;
   height: 200px;
   border-radius: var(--r-full);
-  filter: blur(60px);
+  /* was filter: blur(60px), which repaints on every scroll frame */
+  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 0%, transparent 70%);
+  will-change: opacity;
   pointer-events: none;
   opacity: 0.1;
 }

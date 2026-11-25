@@ -1,0 +1,227 @@
+/* ===== Statement (pinned word reveal) ===== */
+.statement {
+  position: relative;
+  contain: paint;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  padding: 8rem 1.25rem;
+  overflow: hidden;
+  background: var(--bg);
+}
+.statement__text {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 5.2vw, 4.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: left;
+}
+.statement__big {
+  position: absolute;
+  left: 0;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(5rem, 16vw, 15rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--card-border-hover);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+}
+.statement__big--a { top: 6%; left: 8%; }
+.statement__big--b { bottom: 4%; left: -6%; }
+.statement__ring {
+  position: absolute;
+  right: 6%;
+  top: 14%;
+  width: clamp(90px, 12vw, 170px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px dashed var(--accent);
+  opacity: 0.8;
+  z-index: 1;
+}
+.statement__ring::after {
+  content: "";
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ===== Work (horizontal scroll) ===== */
+.work {
+  position: relative;
+  background: var(--bg-alt);
+}
+.work__bar {
+  display: none;
+}
+.work__track {
+  display: grid;
+  gap: 3rem;
+  padding: 5rem 1.25rem;
+}
+.work__panel { position: relative; }
+.work__intro h2 {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 12vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  margin: 1rem 0;
+  color: var(--text-primary);
+}
+.work__intro em,
+.work__end em {
+  font-style: normal;
+  color: var(--accent);
+}
+.work__hint { color: var(--text-muted); font-size: 0.95rem; display: none; }
+.work__item {
+  display: grid;
+  gap: 1.25rem;
+  color: inherit;
+  text-decoration: none;
+}
+.work__num {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+.work__media {
+  overflow: hidden;
+  border-radius: 20px;
+  aspect-ratio: 16 / 10;
+  background: var(--surface-container);
+  border: 1px solid var(--card-border);
+}
+.work__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.work__name {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 7vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin: 0;
+  color: var(--text-primary);
+}
+.work__type { color: var(--accent); margin: 0.5rem 0 0.75rem; font-size: 0.9rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.work__text { color: var(--text-secondary); margin: 0 0 1rem; line-height: 1.55; max-width: 46ch; }
+.work__stack { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0 0 1.25rem; }
+.work__stack li {
+  border: 1px solid var(--card-border-hover);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.work__visit { font-family: var(--font-display); font-weight: 600; color: var(--text-primary); border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+.work__end h3 { font-family: var(--font-display); font-size: clamp(2.4rem, 8vw, 5rem); margin: 0 0 .5rem; letter-spacing: -0.04em; color: var(--text-primary); }
+.work__end p { color: var(--text-secondary); }
+
+/* Desktop + motion allowed: one pinned horizontal track */
+@media (max-width: 899px) {
+  .statement { min-height: 70svh; padding: 5rem 1.25rem; }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .work__pin {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+  .work__bar {
+    display: block;
+    position: absolute;
+    left: 5vw; right: 5vw; bottom: 4vh;
+    height: 2px;
+    background: var(--card-border);
+    z-index: 3;
+  }
+  .work__bar i {
+    display: block; height: 100%;
+    background: var(--accent);
+    transform-origin: left; transform: scaleX(0);
+  }
+  .work__track {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 7vw;
+    padding: 0 8vw;
+    width: max-content;
+    will-change: transform;
+  }
+  .work__panel { flex: 0 0 auto; }
+  .work__intro { width: 42vw; }
+  .work__hint { display: block; }
+  .work__item {
+    width: 68vw;
+    max-width: 1060px;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 2.5rem;
+    position: relative;
+  }
+  .work__num {
+    position: absolute;
+    top: -0.35em; left: -0.1em;
+    z-index: 2;
+    font-size: clamp(5rem, 11vw, 10rem);
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent);
+  }
+  .work__media { aspect-ratio: 4 / 3.4; max-height: 62vh; }
+  .work__end { width: 34vw; padding-right: 6vw; }
+}
+
+/* ===== Section titles: bigger everywhere ===== */
+.section-title { letter-spacing: -0.04em; }
+
+/* ===== Section titles: big and tight ===== */
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 7vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+/* ===== Contact: giant "Let's talk" ===== */
+section.contact-us { flex-direction: column; gap: 4rem; padding: 4rem 0 6rem; }
+.talk { position: relative; }
+.talk__title {
+  margin: 1rem 0 0;
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(4.5rem, 17vw, 17rem); line-height: 0.88; letter-spacing: -0.06em;
+  color: var(--text-primary);
+}
+.talk__dot { color: var(--accent); }
+.talk__cta {
+  position: absolute; right: 2vw; bottom: 0.5rem;
+  width: clamp(120px, 14vw, 210px); aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-content: center; justify-items: center; gap: .4rem; text-align: center;
+  background: var(--grad);
+  color: #0c0c0d; font-family: var(--font-display); font-weight: 700; text-decoration: none;
+  transition: transform .4s cubic-bezier(.2, .8, .2, 1);
+}
+.talk__cta:hover { transform: scale(1.08) rotate(-6deg); }
+.talk__grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 4rem; align-items: start; }
+.talk__grid .contact-left { flex: none; }
+section.contact-us form { margin: 0; }
+@media (max-width: 899px) {
+  .talk__grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .talk__cta { position: relative; right: auto; margin-top: 1.5rem; width: 130px; }
+}

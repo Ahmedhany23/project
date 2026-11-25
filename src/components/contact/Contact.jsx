@@ -1,3 +1,7 @@
+import { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { SplitText } from "gsap/SplitText";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./contact.css";
 import Lottie from "lottie-react";
 import done from "../../animation/done.json";
@@ -52,17 +56,53 @@ const PhoneIcon = () => (
   </svg>
 );
 
+gsap.registerPlugin(ScrollTrigger, SplitText);
+
 const Contact = () => {
   const [state, handleSubmit] = useForm("mzbnbzng");
+  const root = useRef(null);
+
+  useLayoutEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const split = SplitText.create(".talk__title", { type: "chars", mask: "chars" });
+      gsap.from(split.chars, {
+        yPercent: 110,
+        rotate: 5,
+        stagger: 0.03,
+        duration: 0.9,
+        ease: "power3.out",
+        scrollTrigger: { trigger: ".talk__title", start: "top 85%", once: true },
+      });
+      gsap.from(".talk__cta", {
+        scale: 0.4,
+        opacity: 0,
+        duration: 0.9,
+        ease: "back.out(1.8)",
+        scrollTrigger: { trigger: ".talk__title", start: "top 80%", once: true },
+      });
+      return () => split.revert();
+    }, root);
+    return () => mm.revert();
+  }, []);
 
   return (
-    <section id="contact" className="contact-us">
-      <div className="contact-left">
-        <span className="section-label">-- GET IN TOUCH</span>
-        <h2 className="section-title">
-          <FaEnvelope aria-hidden="true" className="contact-title-icon" />
-          Contact Me
+    <section id="contact" className="contact-us" ref={root}>
+      <div className="talk">
+        <span className="section-label">(04) CONTACT</span>
+        <h2 className="talk__title">
+          Let&apos;s talk<span className="talk__dot">.</span>
         </h2>
+        <a className="talk__cta" href="mailto:ahmedhany.22@hotmail.com" aria-label="Email Ahmed">
+          <span>Say hello</span>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M8 7h9v9" />
+          </svg>
+        </a>
+      </div>
+
+      <div className="talk__grid">
+      <div className="contact-left">
         <p className="sub-title">
           Have a project in mind or want to discuss the latest in tech? Feel
           free to reach out.
@@ -88,12 +128,7 @@ const Contact = () => {
             </span>
             <span>+20 120 546 5494</span>
           </div>
-          <div className="detail-item">
-            <span className="detail-icon">
-              <PhoneIcon />
-            </span>
-            <span>+966 54 721 7418</span>
-          </div>
+     
           <a
             href="https://wa.me/201205465494"
             target="_blank"
@@ -106,6 +141,8 @@ const Contact = () => {
             <span>WhatsApp</span>
           </a>
         </div>
+
+      </div>
 
         <form onSubmit={handleSubmit}>
           <div className="flex">

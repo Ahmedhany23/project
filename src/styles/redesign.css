@@ -1,0 +1,294 @@
+/* ============================================
+   REDESIGN LAYER
+   Imported in main.jsx AFTER index.css, so it overrides the old tokens.
+   ============================================ */
+
+/* ---- 1. One font pair: Space Grotesk (headings) + Inter (text) ---- */
+:root {
+  --primary-container: #ff4d2e;
+  --surface-tint: #ff6a4d;
+  --primary-fixed-dim: #ff6a4d;
+  --font-display: "Space Grotesk Variable", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+
+  /* ---- 2. Dark base + ONE accent (vermilion) ---- */
+  --background: #0c0c0d;
+  --bg: #0c0c0d;
+  --bg-alt: #111112;
+  --surface-container-lowest: #0f0f10;
+  --surface-container-low: #141415;
+  --surface-container: #1b1b1d;
+  --surface-container-high: #262628;
+  --card-bg: #141415;
+  --card-border: rgba(241, 237, 230, 0.12);
+  --card-border-hover: rgba(241, 237, 230, 0.4);
+  --text-primary: #f1ede6;
+  --text-secondary: #b3aea5;
+  --text-muted: #7d7970;
+  --accent: #ff4d2e;
+  --accent-dim: #ff6a4d;
+  --accent-glow: rgba(255, 77, 46, 0.22);
+  --on-primary: #0c0c0d;
+
+  /* type scale */
+  --text-bm-size: 17px;
+  --text-bl-size: 18px;
+  --text-hm-size: clamp(2.1rem, 5vw, 4rem);
+  --text-hm-weight: 700;
+  --text-hm-ls: -0.03em;
+}
+
+/* Light mode keeps working (toggle in the nav) */
+.light {
+  --bg: #f1ede6;
+  --bg-alt: #e7e2d9;
+  --background: #f1ede6;
+  --card-bg: #ffffff;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #ffffff;
+  --surface-container: #ebe6dd;
+  --surface-container-high: #ddd7cc;
+  --card-border: rgba(20, 18, 14, 0.14);
+  --card-border-hover: rgba(20, 18, 14, 0.4);
+  --text-primary: #14120e;
+  --text-secondary: #4d483f;
+  --text-muted: #7a746a;
+  --accent: #e2381a;
+  --accent-dim: #c92e12;
+  --accent-glow: rgba(226, 56, 26, 0.18);
+  --on-primary: #ffffff;
+}
+
+/* ---- Base ---- */
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--accent);
+  color: var(--on-primary);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The nav floats now, so the page starts at the very top */
+.page-content {
+  padding-top: 0 !important;
+}
+
+/* Section headings: bigger, tighter, same look everywhere */
+.section-label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+.section-title,
+.projects-header h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-hm-size);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+/* Fewer hard dividers, more breathing room */
+.divider.container {
+  background: transparent;
+}
+.section-full > .container {
+  padding-block: clamp(56px, 9vw, 120px);
+}
+
+/* ---- 3. Projects as a showcase ---- */
+main#project {
+  align-items: stretch;
+}
+.right-section {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--sp-md);
+  align-items: stretch !important;
+  justify-content: stretch !important;
+}
+.right-section .card {
+  max-width: none;
+  grid-column: span 2;
+  border-radius: 20px;
+  background: var(--card-bg);
+}
+.right-section .card:hover {
+  border-color: var(--card-border-hover);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+}
+.right-section .card img {
+  height: auto;
+  aspect-ratio: 676 / 324;
+  object-fit: cover;
+  object-position: top center;
+  transform-origin: center;
+}
+.right-section .card .box {
+  padding: 22px 24px 24px;
+}
+.right-section .card .title {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+.right-section .card .sub-title {
+  font-size: 15.5px;
+  color: var(--text-secondary);
+}
+
+/* The first (best) project is a wide featured card */
+.right-section .card:first-child {
+  grid-column: 1 / -1;
+  flex-direction: row;
+}
+.right-section .card:first-child > img {
+  width: 58%;
+  height: auto;
+  min-height: 380px;
+  border-bottom: 0;
+  border-right: 1px solid var(--card-border);
+}
+.right-section .card:first-child .box {
+  justify-content: center;
+  padding: clamp(24px, 4vw, 48px);
+}
+.right-section .card:first-child .title {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  letter-spacing: -0.03em;
+}
+.right-section .card:first-child .sub-title {
+  font-size: 1.05rem;
+}
+
+.show-more {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.show-more button {
+  all: unset;
+  cursor: pointer;
+  padding: 14px 28px;
+  border: 1px solid var(--card-border-hover);
+  border-radius: var(--r-full);
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: border-color var(--transition), color var(--transition), transform var(--transition);
+}
+.show-more button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+.show-more button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1100px) {
+  .right-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .right-section .card {
+    grid-column: span 1;
+  }
+  .right-section .card:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 760px) {
+  .right-section {
+    grid-template-columns: 1fr;
+  }
+  .right-section .card:first-child {
+    flex-direction: column;
+  }
+  .right-section .card:first-child > img {
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 676 / 324;
+    border-right: 0;
+    border-bottom: 1px solid var(--card-border);
+  }
+}
+
+/* ---- Skills: no stretched empty cards ---- */
+.skills-grid {
+  align-items: start;
+}
+
+/* ---- Reduced motion: no animation anywhere ---- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   ANIMATED GRADIENT ACCENT (warm: orange, amber, rose)
+   Used for buttons, glows, highlights, gradient words.
+   --accent stays a solid fallback color.
+   ============================================================ */
+:root {
+  --grad: linear-gradient(115deg, #ff5a1f 0%, #ffb020 28%, #ff3d71 56%, #ff7a1a 80%, #ff5a1f 100%);
+  --accent: #ff6a3d;
+  --accent-glow: rgba(255, 106, 61, 0.28);
+}
+@keyframes grad-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+/* Gradient text and small gradient elements are STATIC (an animated
+   gradient repaints every frame and made scrolling heavy). Only the
+   hero photo moves, and it moves with transform (GPU), and it pauses
+   when it is off screen. */
+.grad-text,
+.work__intro em,
+.work__end em {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.scroll-progress,
+.pill__cta,
+.pill__logo > span,
+.work__bar i,
+.statement__ring::after,
+.marquee__half li i,
+.left-section button.active,
+.modal-btn.primary,
+section.contact-us .submit {
+  background: var(--grad) !important;
+  background-size: 100% 100% !important;
+  animation: none !important;
+  color: var(--on-primary);
+}
+.statement__ring { border-color: #ff9a3d; }
+.work__num { -webkit-text-stroke-color: #ff7a3d; }
+.work__visit { border-bottom: 2px solid transparent; border-image: var(--grad) 1; }
+.statement__ring::after { color: transparent; }
+.work__bar i { color: transparent; }
+@keyframes grad-slide {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; }
+}

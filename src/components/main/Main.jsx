@@ -219,6 +219,8 @@ const Main = () => {
   const [resolution, setResolution] = useState("desktop");
   const [expandedCards, setExpandedCards] = useState({});
   const [isCompactPreview, setIsCompactPreview] = useState(false);
+  // the 4 strongest projects first; the rest open with "Show more"
+  const visibleProjects = myProjects.slice(4); // the first 4 are in the horizontal "Selected work" section
 
 
 
@@ -300,13 +302,13 @@ const Main = () => {
   return (
     <main id="project" className="flex">
       <div className="projects-header">
-        <span className="section-label">-- MY WORK</span>
-        <h2 className="section-title">Featured Projects</h2>
+        <span className="section-label">(03) MORE WORK</span>
+        <h2 className="section-title">More projects</h2>
       </div>
 
       <section className="right-section flex">
         <AnimatePresence mode="popLayout">
-          {myProjects.map((project) => (
+          {visibleProjects.map((project) => (
             <motion.article
               layout
               initial={{ transform: "scale(0.8)", opacity: 0 }}
@@ -406,6 +408,7 @@ const Main = () => {
           ))}
         </AnimatePresence>
       </section>
+
 
   
 

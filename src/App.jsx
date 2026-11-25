@@ -3,6 +3,10 @@ import "./App.css";
 import Footer from "./components/footer/Footer";
 import Header from "./components/header/Header";
 import Hero from "./components/hero/Hero";
+import Marquee from "./components/marquee/Marquee";
+import Statement from "./components/creative/Statement";
+import Work from "./components/creative/Work";
+import { useScrollAnimations } from "./hooks/useScrollAnimations";
 import { useVisitorNotification } from "./hooks/useVisitorNotification";
 
 const About = lazy(() => import("./components/about/about"));
@@ -17,6 +21,7 @@ const Testimonials = lazy(
 
 function App() {
   useVisitorNotification();
+  useScrollAnimations();
 
   return (
     <div className="app overflow-x-clip">
@@ -24,12 +29,14 @@ function App() {
 
       <main className="page-content ">
         <section className="section-full">
-          <div className="container">
-            <Hero />
-          </div>
+          <Hero />
         </section>
 
-        <div className="divider container" />
+        <Marquee />
+
+        <Statement />
+
+        <Work />
 
         <section className="section-full">
           <div className="container">

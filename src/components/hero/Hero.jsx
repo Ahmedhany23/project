@@ -1,222 +1,157 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { LettersPullUp } from "../../animation/LettersPullUp";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { SplitText } from "gsap/SplitText";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./hero.css";
 
+gsap.registerPlugin(ScrollTrigger, SplitText);
+
 const Hero = () => {
-  const [theme, setTheme] = useState(() => {
-    if (typeof window === "undefined") return "light";
-    return localStorage.getItem("currentMode") || "light";
-  });
+  const root = useRef(null);
+  const titleRef = useRef(null);
+  const photoRef = useRef(null);
 
+  // Liquid shader title: loaded late and only when the device can handle it.
+  // The normal <h1> text stays as the fallback.
   useEffect(() => {
-    document.body.classList.toggle("light", theme === "light");
-    document.body.classList.toggle("dark", theme === "dark");
-  }, [theme]);
+    let cleanup = () => {};
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      try {
+        const mod = await import("./liquidTitle.js");
+        if (cancelled || !mod.canRunLiquid()) return;
+        if (document.fonts && document.fonts.ready) await document.fonts.ready;
+        if (cancelled) return;
+        cleanup = mod.mountLiquidTitle(titleRef.current);
+      } catch {
+        /* keep the static title */
+      }
+    }, 1600); // after the GSAP intro has finished
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+      cleanup();
+    };
+  }, []);
 
-  const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
+  useLayoutEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduced.matches) return undefined;
 
-    localStorage.setItem("currentMode", nextTheme);
-    setTheme(nextTheme);
-  };
+    const ctx = gsap.context(() => {
+      const roleSplit = SplitText.create(".hero__role", { type: "lines", mask: "lines" });
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      // 1) photo wipes in (mask), 2) giant name rises out of its lines
+      tl.from(".hero__photo", { clipPath: "inset(0 0 100% 0)", duration: 1.2, ease: "power4.inOut" })
+        .from(".hero__photo img", { scale: 1.4, duration: 1.6, ease: "power3.out" }, 0)
+        .from(".hero__badge", { y: 16, opacity: 0, duration: 0.6 }, 0.5)
+        .from(".hero__line > span", { yPercent: 115, duration: 1.1, stagger: 0.14 }, 0.45)
+        .from(roleSplit.lines, { yPercent: 110, duration: 0.8, stagger: 0.1 }, "-=0.5")
+        .from(".hero__actions > *", { y: 20, opacity: 0, duration: 0.6, stagger: 0.1 }, "-=0.6")
+        .from(".hero__tag", { scale: 0.6, opacity: 0, duration: 0.6, ease: "back.out(2)" }, "-=0.5");
+
+      // Scroll: the two name lines drift apart (x), photo moves up slower (y)
+      const st = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
+      if (window.matchMedia("(min-width: 900px)").matches) {
+        gsap.to(".hero__photo img", { yPercent: 10, ease: "none", scrollTrigger: st });
+        gsap.to(".hero__copy", { y: -60, ease: "none", scrollTrigger: st });
+      }
+
+      // Mouse: photo shifts a little and a soft light follows the pointer.
+      // Everything uses transforms (GPU) and only runs while the hero is visible.
+      const photo = photoRef.current;
+      const fine = window.matchMedia("(pointer: fine)").matches;
+      if (fine && photo) {
+        const img = photo.querySelector("img");
+        const light = photo.querySelector(".hero__light");
+        const ix = gsap.quickTo(img, "x", { duration: 0.8, ease: "power3.out" });
+        const iy = gsap.quickTo(img, "y", { duration: 0.8, ease: "power3.out" });
+        const lx = gsap.quickTo(light, "x", { duration: 0.5, ease: "power3.out" });
+        const ly = gsap.quickTo(light, "y", { duration: 0.5, ease: "power3.out" });
+        let on = true;
+        const io = new IntersectionObserver(([en]) => {
+          on = en.isIntersecting;
+          root.current.classList.toggle("is-off", !en.isIntersecting);
+        });
+        io.observe(root.current);
+        const onMove = (e) => {
+          if (!on) return;
+          const r = photo.getBoundingClientRect();
+          lx(e.clientX - r.left);
+          ly(e.clientY - r.top);
+          ix((e.clientX / window.innerWidth - 0.5) * -24);
+          iy((e.clientY / window.innerHeight - 0.5) * -18);
+        };
+        window.addEventListener("pointermove", onMove, { passive: true });
+        return () => {
+          io.disconnect();
+          window.removeEventListener("pointermove", onMove);
+        };
+      }
+      return undefined;
+    }, root);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <section className="hero">
-      {/* Theme Toggle */}
-      <button
-        className="mode flex"
-        onClick={toggleTheme}
-        aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-      >
-        {theme === "light" ? (
-          <span
-            className="icon-sun"
-            style={{ color: "orange" }}
-            aria-hidden="true"
-          >
-            ☀
-          </span>
-        ) : (
-          <span className="icon-moon" aria-hidden="true">
-            ☾
-          </span>
-        )}
-      </button>
+    <section className="hero" ref={root}>
+      <span className="hero__orb" aria-hidden="true" />
 
-      {/* Left Section */}
-      <div className="first_section">
-        <div className="section-label">-- AVAILABLE FOR WORK</div>
-
-        {/* LCP: Render heading immediately */}
-        <h1 className="section-title">
-          <LettersPullUp text="Hi There, I'm Ahmed Hany" />
-
-          <img
-            src="/blob.webp"
-            alt=""
-            className="blob"
-            width={40}
-            height={40}
-            decoding="async"
-          />
-        </h1>
-
-        {/* LCP candidate: no animation delay */}
-        <p className="subtitle">
-          A passionate React Front-end Developer based in Egypt, Giza. 📍
-        </p>
-
-        {/* Social Icons */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.3 }}
-          className="icons"
-        >
-          {/* GitHub */}
-          <div>
-            <a
-              href="https://github.com/Ahmedhany23"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
-              </svg>
-            </a>
-          </div>
-
-          {/* LinkedIn */}
-          <div>
-            <a
-              href="https://www.linkedin.com/in/ahmed-hany-a79740216/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
-                <path d="M8 11l0 5" />
-                <path d="M8 8l0 .01" />
-                <path d="M12 16l0 -5" />
-                <path d="M16 16v-3a2 2 0 0 0 -4 0" />
-              </svg>
-            </a>
-          </div>
-        </motion.div>
-
-        {/* Tech Stack */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.3, delay: 0.1 }}
-          className="tech flex"
-        >
-          <p className="tech-title">Tech Stack</p>
-
-          <ul className="tech-skills flex">
-            <motion.li whileHover={{ y: -8 }} transition={{ duration: 0.2 }}>
-              <img
-                src="https://skillicons.dev/icons?i=html,css"
-                alt="HTML & CSS"
-                width={80}
-                height={40}
-                loading="lazy"
-                decoding="async"
-              />
-            </motion.li>
-
-            <motion.li whileHover={{ y: -8 }} transition={{ duration: 0.2 }}>
-              <img
-                src="https://skillicons.dev/icons?i=js,ts"
-                alt="JavaScript & TypeScript"
-                width={80}
-                height={40}
-                loading="lazy"
-                decoding="async"
-              />
-            </motion.li>
-
-            <motion.li whileHover={{ y: -8 }} transition={{ duration: 0.2 }}>
-              <img
-                src="https://skillicons.dev/icons?i=react,next"
-                alt="React & Next.js"
-                width={80}
-                height={40}
-                loading="lazy"
-                decoding="async"
-              />
-            </motion.li>
-
-            <motion.li whileHover={{ y: -8 }} transition={{ duration: 0.2 }}>
-              <img
-                src="https://skillicons.dev/icons?i=tailwind,scss"
-                alt="Tailwind CSS & SCSS"
-                width={80}
-                height={40}
-                loading="lazy"
-                decoding="async"
-              />
-            </motion.li>
-          </ul>
-        </motion.div>
-
-        {/* CV */}
-        <motion.a
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.3, delay: 0.15 }}
-          className="cv-btn"
-          href="/AhmedHanyCv.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          ↓ Download My CV
-        </motion.a>
-      </div>
-
-      {/* Right Section */}
-      <div className="second_section">
-        {/* Don't animate the LCP image */}
+      <div className="hero__photo" ref={photoRef}>
+        <span className="hero__light" aria-hidden="true" />
         <img
           src="/5X5.webp"
           alt="Ahmed Hany"
-          className="MyImage"
-          width={500}
-          height={500}
-          sizes="(max-width: 860px) 200px, 26vw"
-          loading="eager"
-          decoding="sync"
-          fetchPriority="high"
+          width="760"
+          height="900"
+          fetchpriority="high"
+          decoding="async"
         />
+      </div>
+      <span className="hero__vertical" aria-hidden="true">
+        Portfolio 2026
+      </span>
+      <span className="hero__tag">
+        <i aria-hidden="true" /> Available for work
+      </span>
+
+      <div className="hero__copy">
+        <span className="hero__badge">
+          <i aria-hidden="true" /> Frontend developer
+        </span>
+
+        <h1 className="hero__title" ref={titleRef}>
+          <span className="hero__line">
+            <span>AHMED</span>
+          </span>
+          <span className="hero__line">
+            <span>HANY</span>
+          </span>
+        </h1>
+
+        <div className="hero__row">
+          <p className="hero__role">
+            <em>Frontend developer</em> building fast,
+            expressive React and Next.js websites. Based in Giza, Egypt.
+          </p>
+          <div className="hero__actions">
+            <a className="btn btn--primary" href="#work">
+              View work
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 5v14M5 12l7 7 7-7" />
+              </svg>
+            </a>
+            <a
+              className="btn btn--ghost"
+              href="/AhmedHanyCv.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Download CV
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

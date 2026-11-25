@@ -1,61 +1,16 @@
-/* ============================================
-   FOOTER — High-Contrast Tech
-   ============================================ */
-
-footer {
-  border-top: 1px solid var(--card-border);
-  background: var(--surface-container-lowest);
+footer { border-top: 1px solid var(--card-border); background: var(--bg); overflow: hidden; padding-top: 2rem; }
+.footer__top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 0 4vw; color: var(--text-muted); }
+.footer__top p { margin: 0; font-size: .95rem; }
+.footer__top ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.6rem; }
+.footer__top a, .footer__top button {
+  background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: var(--text-primary);
+  border-bottom: 1px solid var(--card-border-hover); transition: border-color .3s;
 }
-
-footer .container {
-  padding-block: var(--sp-lg);   /* 48px */
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-md);
-}
-
-footer .container p {
-  font-family: var(--font-body);
-  font-size: var(--text-bm-size);
-  color: var(--text-muted);
-}
-
-/* Social icons */
-footer ul {
-  display: flex;
-  gap: var(--sp-sm);
-  list-style: none;
-}
-
-footer ul a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--r-base);
-  border: 1px solid var(--card-border);
-  background: var(--surface-container);
-  color: var(--text-secondary);
-  transition: var(--transition);
-}
-
-footer ul a:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  box-shadow: 0 0 8px var(--accent-glow);
-}
-
-.social-icon {
-  width: 18px;
-  height: 18px;
-}
-
-@media (max-width: 640px) {
-  footer .container {
-    flex-direction: column;
-    text-align: center;
-    gap: var(--sp-md);
-  }
+.footer__top a:hover, .footer__top button:hover { border-color: var(--accent); }
+.footer__name {
+  margin-top: 2rem; padding: 0 2vw; text-align: center; white-space: nowrap; user-select: none;
+  font-family: var(--font-display); font-weight: 700; letter-spacing: -0.06em; line-height: .8;
+  font-size: 16.4vw; padding-bottom: 1.5vw;
+  background: var(--grad);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
 }

@@ -1,75 +1,65 @@
-
-
 import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import React, { useEffect, useRef, useState } from "react";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const SmoothScrollerContext = React.createContext(null);
 
-export const useSmoothScroller = () =>
-  React.useContext(SmoothScrollerContext);
+export const useSmoothScroller = () => React.useContext(SmoothScrollerContext);
 
-
+// Lenis (smooth scroll) is driven by the GSAP ticker, so GSAP ScrollTrigger
+// and Lenis always agree on the scroll position.
 const ScrollProvider = ({ children }) => {
   const lenisRef = useRef(null);
-  const rafRef = useRef(null);
+  const tickerRef = useRef(null);
   const [, forceUpdate] = useState(0);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(min-width: 1024px)");
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const startLenis = () => {
       if (lenisRef.current) return;
 
       const instance = new Lenis({
-        duration: 1.2,
-        easing: (t) =>
-          Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
-        infinite: false,
         autoResize: true,
       });
-
       lenisRef.current = instance;
 
-      const raf = (time) => {
-        if (!lenisRef.current) return;
-        lenisRef.current.raf(time);
-        rafRef.current = window.requestAnimationFrame(raf);
-      };
-
-      rafRef.current = window.requestAnimationFrame(raf);
+      instance.on("scroll", ScrollTrigger.update);
+      tickerRef.current = (time) => instance.raf(time * 1000);
+      gsap.ticker.add(tickerRef.current);
+      gsap.ticker.lagSmoothing(0);
 
       forceUpdate((v) => v + 1);
     };
 
     const stopLenis = () => {
       if (!lenisRef.current) return;
-
-      if (rafRef.current !== null) {
-        window.cancelAnimationFrame(rafRef.current);
-        rafRef.current = null;
-      }
-
+      gsap.ticker.remove(tickerRef.current);
+      tickerRef.current = null;
       lenisRef.current.destroy();
       lenisRef.current = null;
-
       forceUpdate((v) => v + 1);
     };
 
-    const handleChange = () => {
-      if (mediaQuery.matches) {
-        startLenis();
-      } else {
-        stopLenis();
-      }
+    const sync = () => {
+      if (desktop.matches && !reduced.matches) startLenis();
+      else stopLenis();
     };
 
-    handleChange();
-
-    mediaQuery.addEventListener("change", handleChange);
+    sync();
+    desktop.addEventListener("change", sync);
+    reduced.addEventListener("change", sync);
 
     return () => {
-      mediaQuery.removeEventListener("change", handleChange);
+      desktop.removeEventListener("change", sync);
+      reduced.removeEventListener("change", sync);
       stopLenis();
     };
   }, []);

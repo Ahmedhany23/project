@@ -1,164 +1,202 @@
 /* ============================================
-   HEADER — High-Contrast Tech
+   FLOATING PILL NAV
    ============================================ */
-
-header {
+.scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.pill-wrap {
+  position: fixed;
+  top: 16px;
+  left: 0;
+  right: 0;
   z-index: 100;
-  height: 64px;
+  display: flex;
+  justify-content: center;
+  padding-inline: 12px;
+  pointer-events: none;
+}
+
+.pill {
+  pointer-events: auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding-inline: var(--sp-margin);   /* 32px */
-  background: var(--surface-container-lowest); /* #0e0e0e */
-  border-bottom: 1px solid var(--card-border);
-  transition: background var(--transition), border-color var(--transition);
+  gap: 8px;
+  padding: 6px 6px 6px 8px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--surface-container-lowest) 78%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  max-width: 100%;
 }
 
-/* Logo */
-header .logo {
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--accent);
-  transition: transform var(--transition);
-}
-
-header .logo:hover {
-  transform: scale(1.05);
-}
-
-
-/* Desktop nav */
-header ul.menu {
+.pill__logo {
   display: flex;
-  gap: var(--sp-lg);   /* 48px */
-  list-style: none;
-}
-
-header ul.menu li a {
+  align-items: center;
+  gap: 10px;
+  padding-right: 10px;
   font-family: var(--font-display);
-  font-size: var(--text-ll-size);    /* 14px */
-  font-weight: var(--text-ll-weight);
-  letter-spacing: var(--text-ll-ls); /* 0.05em */
-  text-transform: uppercase;
-  color: var(--text-secondary);
-  transition: color var(--transition);
-  position: relative;
-  padding-bottom: 4px;
 }
-
-header ul.menu li a::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 1px;
+.pill__logo > span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
   background: var(--accent);
-  transition: width var(--transition-md);
+  color: var(--on-primary);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
-
-header ul.menu li a:hover {
+.pill__logo > b {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
 }
-header ul.menu li a:hover::after {
-  width: 100%;
+
+.pill__links {
+  display: flex;
+  gap: 2px;
+}
+.pill__links a {
+  display: block;
+  padding: 9px 14px;
+  border-radius: var(--r-full);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color var(--transition), background var(--transition);
+}
+.pill__links a:hover {
+  color: var(--text-primary);
+}
+.pill__links a.is-active {
+  color: var(--text-primary);
+  background: var(--surface-container-high);
 }
 
-/* Hamburger */
-header .model {
+.pill__tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+}
+.pill__icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 16px;
+  color: var(--text-secondary);
+  transition: color var(--transition), background var(--transition);
+}
+.pill__icon:hover {
+  color: var(--accent);
+  background: var(--surface-container-high);
+}
+.pill__cta {
+  padding: 9px 18px;
+  border-radius: var(--r-full);
+  background: var(--accent);
+  color: var(--on-primary);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.pill__cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px var(--accent-glow);
+}
+.pill__burger {
   display: none;
-  color: var(--text-primary);
-  font-size: 1.4rem;
+}
+.pill a:focus-visible,
+.pill button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-/* ── Mobile Drawer ── */
-.menu-overlay {
+/* ---- Mobile drawer ---- */
+.drawer {
   position: fixed;
   inset: 0;
-  z-index: 200;
-  display: flex;
-  justify-content: flex-end;
+  z-index: 300;
 }
-
-.menu-backdrop {
+.drawer__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.6);
 }
-
-.menu-drawer {
-  position: relative;
-  width: min(85%, 360px);
-  height: 100%;
-  background: var(--surface-container-lowest);
-  border-left: 1px solid var(--card-border);
-  padding: var(--sp-md);
+.drawer__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(86vw, 360px);
+  padding: 20px;
   display: flex;
   flex-direction: column;
   gap: var(--sp-lg);
-  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+  background: var(--surface-container-lowest);
+  border-left: 1px solid var(--card-border);
 }
-
-.drawer-header {
+.drawer__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: var(--sp-sm);
-  border-bottom: 1px solid var(--card-border);
 }
-
-.menu-drawer ul {
-  list-style: none;
+.drawer__panel ul {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-md);
 }
-
-.menu-drawer ul li a {
-  font-family: var(--font-display);
-  font-size: var(--text-hs-size); /* 24px */
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-secondary);
-  transition: var(--transition);
+.drawer__panel li a {
   display: block;
-}
-
-.menu-drawer ul li a:hover {
-  color: var(--accent);
-  padding-left: 8px;
-}
-
-/* Close button inside drawer */
-.menu_close {
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--card-border);
+  font-family: var(--font-display);
   font-size: 1.6rem;
-  color: var(--text-secondary);
-  background: var(--surface-container-high);
-  width: 40px;
-  height: 40px;
-  border-radius: var(--r-base);
-  display: flex;
-  align-items: center;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+.drawer__panel li a:hover {
+  color: var(--accent);
+}
+.drawer__cv {
+  margin-top: auto;
   justify-content: center;
-  transition: var(--transition);
 }
 
-.menu_close:hover {
-  color: var(--error);
-  transform: rotate(90deg);
-}
-
-
-@media (max-width: 768px) {
-  header ul.menu { display: none; }
-  header .model  { display: flex; align-items: center; }
-  header { padding-inline: var(--sp-md); }
+@media (max-width: 900px) {
+  .pill {
+    width: 100%;
+    max-width: 480px;
+    justify-content: space-between;
+  }
+  .pill__links,
+  .pill__social,
+  .pill__cta {
+    display: none;
+  }
+  .pill__burger {
+    display: grid;
+  }
+  .pill__tools {
+    margin-left: 0;
+  }
 }
