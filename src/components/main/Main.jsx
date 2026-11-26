@@ -18,7 +18,9 @@ const cardDescriptionOverrides = {
   "Sami Mellah":
     "A Next.js education platform with exam workflows, custom video tracking, and flexible payment flows.",
   Excluvio:
-    "An e-commerce experience built for smooth browsing, search, cart flow, and secure checkout.",
+    "An e-commerce platform with Next.js 15, persistent cart, NextAuth.js, Stripe, and Cypress end-to-end testing.",
+  "Drag & Drop":
+    "A full-stack project management app with draggable task lists, custom Express JWT auth, and email OTP recovery.",
   Moviepick:
     "A movie discovery app that helps users explore films through search, filtering, and live data.",
   Rebelrover:
@@ -133,20 +135,44 @@ const myProjects = [
     images: ["/Landing4.webp"],
     WURL: "https://excluvio.vercel.app/",
     GURL: "https://github.com/Ahmedhany23/excluvio",
-    text: "An E-commerce platform to browse, search, and purchase products seamlessly.",
+    text: "An E-Commerce Platform built with Next.js 15, React, TanStack Query, NextAuth.js, Zustand, Prisma, and Stripe.",
     stack: [
-      "Next.js",
-      "TypeScript",
-      "Zustand",
+      "Next.js 15",
+      "React",
       "TanStack Query",
+      "NextAuth.js",
+      "Zustand",
+      "Prisma",
       "Stripe",
+      "Jest",
+      "Cypress",
+    ],
+    details: [
+      "Built a product catalog and shopping cart that lets users browse, filter, and make purchases.",
+      "Persisted cart contents across page refreshes using Zustand and backend sync.",
+      "Wrote Cypress end-to-end tests for product filtering, search, and checkout, including the guest redirect to login and the sign-in to payment flow.",
+      "Fixed layout bugs uncovered by the tests, including an unusable price filter and an obscured Clear button.",
+    ],
+  },
+  {
+    ProjectName: "Drag & Drop",
+    category: ["ts", "node"],
+    imgPath: "/drag-drop.svg",
+    images: ["/drag-drop.svg"],
+    GURL: "https://github.com/Ahmedhany23/drag-drop",
+    text: "A full-stack project management app where signed-in users create lists and projects, edit and delete tasks, and drag projects between lists.",
+    stack: [
+      "Vanilla TypeScript",
+      "Node.js",
+      "Express.js",
+      "Supabase",
+      "JWT",
       "Jest",
     ],
     details: [
-      "Built a high-performance shopping cart with Zustand for instant client-side state and TanStack Query for server sync, including cross-session persistence.",
-      "Developed a vendor product management system with real-time UI updates for creating, editing, and deleting listings.",
-      "Integrated Stripe for secure, end-to-end checkout and payment processing.",
-      "Wrote automated tests with Jest and React Testing Library covering authentication flows.",
+      "Built a full-stack workspace where signed-in users create lists and projects, edit and delete tasks, and drag projects between lists.",
+      "Implemented JWT authentication in a custom Express API: credentials are verified by the backend and never stored in the frontend, with session confirmation via a /me endpoint.",
+      "Added password recovery with email OTP verification.",
     ],
   },
   {

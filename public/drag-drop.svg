@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 492" fill="none">
+  <rect width="1024" height="492" fill="#0f0f10"/>
+  <rect x="24" y="24" width="976" height="444" rx="16" fill="#141415" stroke="#2a2a2d"/>
+  <rect x="24" y="24" width="976" height="52" rx="16" fill="#1b1b1d"/>
+  <rect x="24" y="60" width="976" height="16" fill="#1b1b1d"/>
+  <circle cx="52" cy="50" r="6" fill="#ff4d2e"/>
+  <circle cx="72" cy="50" r="6" fill="#ffb020"/>
+  <circle cx="92" cy="50" r="6" fill="#46c97a"/>
+  <text x="122" y="55" fill="#f1ede6" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">Drag &amp; Drop — Project Management</text>
+  <rect x="740" y="36" width="112" height="28" rx="14" fill="#262628" stroke="#3a3a3d"/>
+  <text x="796" y="54" text-anchor="middle" fill="#b3aea5" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600">JWT /me Auth</text>
+  <rect x="864" y="36" width="112" height="28" rx="14" fill="#ff4d2e"/>
+  <text x="920" y="54" text-anchor="middle" fill="#0c0c0d" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700">Email OTP</text>
+
+  <!-- Column 1: Backlog -->
+  <rect x="48" y="96" width="296" height="348" rx="12" fill="#1b1b1d" stroke="#2b2b2e"/>
+  <text x="68" y="128" fill="#f1ede6" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700">Backlog</text>
+  <rect x="292" y="112" width="32" height="22" rx="11" fill="#262628"/>
+  <text x="308" y="127" text-anchor="middle" fill="#b3aea5" font-family="Segoe UI, system-ui, sans-serif" font-size="12">2</text>
+
+  <rect x="64" y="148" width="264" height="112" rx="10" fill="#141415" stroke="#2f2f33"/>
+  <text x="80" y="176" fill="#f1ede6" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600">Express Auth API</text>
+  <text x="80" y="198" fill="#9c978e" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Verify credentials &amp; issue JWT</text>
+  <rect x="80" y="218" width="68" height="24" rx="6" fill="#262628"/>
+  <text x="114" y="234" text-anchor="middle" fill="#ff6a4d" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">Express.js</text>
+  <rect x="156" y="218" width="52" height="24" rx="6" fill="#262628"/>
+  <text x="182" y="234" text-anchor="middle" fill="#b3aea5" font-family="Segoe UI, system-ui, sans-serif" font-size="11">JWT</text>
+
+  <rect x="64" y="274" width="264" height="100" rx="10" fill="#141415" stroke="#2f2f33"/>
+  <text x="80" y="302" fill="#f1ede6" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600">Password Recovery</text>
+  <text x="80" y="324" fill="#9c978e" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Reset flow with email OTP</text>
+  <rect x="80" y="340" width="76" height="22" rx="6" fill="#262628"/>
+  <text x="118" y="355" text-anchor="middle" fill="#b3aea5" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Supabase</text>
+
+  <!-- Column 2: In Progress (active dragged card) -->
+  <rect x="364" y="96" width="296" height="348" rx="12" fill="#1b1b1d" stroke="#2b2b2e"/>
+  <text x="384" y="128" fill="#f1ede6" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700">In Progress</text>
+  <rect x="608" y="112" width="32" height="22" rx="11" fill="#262628"/>
+  <text x="624" y="127" text-anchor="middle" fill="#ff6a4d" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700">2</text>
+
+  <rect x="380" y="148" width="264" height="122" rx="10" fill="#201817" stroke="#ff4d2e" stroke-width="1.5"/>
+  <text x="396" y="176" fill="#f1ede6" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700">Drag Lists &amp; Projects</text>
+  <text x="396" y="198" fill="#b3aea5" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Reorder &amp; move tasks across lists</text>
+  <rect x="396" y="220" width="84" height="24" rx="6" fill="#ff4d2e"/>
+  <text x="438" y="236" text-anchor="middle" fill="#0c0c0d" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="700">TypeScript</text>
+  <rect x="488" y="220" width="66" height="24" rx="6" fill="#262628"/>
+  <text x="521" y="236" text-anchor="middle" fill="#b3aea5" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Node.js</text>
+
+  <rect x="380" y="284" width="264" height="96" rx="10" fill="#141415" stroke="#2f2f33"/>
+  <text x="396" y="312" fill="#f1ede6" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600">Edit &amp; Delete Tasks</text>
+  <text x="396" y="334" fill="#9c978e" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Task CRUD synced to backend</text>
+
+  <!-- Column 3: Done -->
+  <rect x="680" y="96" width="296" height="348" rx="12" fill="#1b1b1d" stroke="#2b2b2e"/>
+  <text x="700" y="128" fill="#f1ede6" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700">Done</text>
+  <rect x="924" y="112" width="32" height="22" rx="11" fill="#262628"/>
+  <text x="940" y="127" text-anchor="middle" fill="#b3aea5" font-family="Segoe UI, system-ui, sans-serif" font-size="12">2</text>
+
+  <rect x="696" y="148" width="264" height="106" rx="10" fill="#141415" stroke="#2f2f33"/>
+  <text x="712" y="176" fill="#f1ede6" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600">Session Verification</text>
+  <text x="712" y="198" fill="#9c978e" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Confirm signed-in user via /me</text>
+  <rect x="712" y="214" width="52" height="22" rx="6" fill="#262628"/>
+  <text x="738" y="229" text-anchor="middle" fill="#b3aea5" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Jest</text>
+
+  <rect x="696" y="268" width="264" height="100" rx="10" fill="#141415" stroke="#2f2f33"/>
+  <text x="712" y="296" fill="#f1ede6" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600">Create Lists &amp; Boards</text>
+  <text x="712" y="318" fill="#9c978e" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Workspace organization per user</text>
+</svg>

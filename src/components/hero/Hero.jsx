@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useSmoothScroller } from "../../contexts/ScrollContext";
+import { handleAnchorClick } from "../../utils/scrollToTarget";
 import "./hero.css";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -10,6 +12,7 @@ const Hero = () => {
   const root = useRef(null);
   const titleRef = useRef(null);
   const photoRef = useRef(null);
+  const scroller = useSmoothScroller();
 
   // Liquid shader title: loaded late and only when the device can handle it.
   // The normal <h1> text stays as the fallback.
@@ -100,14 +103,17 @@ const Hero = () => {
 
       <div className="hero__photo" ref={photoRef}>
         <span className="hero__light" aria-hidden="true" />
-        <img
-          src="/5X5.webp"
-          alt="Ahmed Hany"
-          width="760"
-          height="900"
-          fetchpriority="high"
-          decoding="async"
-        />
+        <picture>
+          <source srcSet="/5X5-hq.jpg" type="image/jpeg" />
+          <img
+            src="/5X5-hq.jpg"
+            alt="Ahmed Hany"
+            width="760"
+            height="900"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
       </div>
       <span className="hero__vertical" aria-hidden="true">
         Portfolio 2026
@@ -118,7 +124,7 @@ const Hero = () => {
 
       <div className="hero__copy">
         <span className="hero__badge">
-          <i aria-hidden="true" /> Frontend developer
+          <i aria-hidden="true" /> Frontend Engineer
         </span>
 
         <h1 className="hero__title" ref={titleRef}>
@@ -132,11 +138,15 @@ const Hero = () => {
 
         <div className="hero__row">
           <p className="hero__role">
-            <em>Frontend developer</em> building fast,
-            expressive React and Next.js websites. Based in Giza, Egypt.
+            <em>Frontend Engineer</em> building React, Next.js, and TypeScript
+            web apps. Based in Giza, Egypt.
           </p>
           <div className="hero__actions">
-            <a className="btn btn--primary" href="#work">
+            <a
+              className="btn btn--primary"
+              href="#work"
+              onClick={(e) => handleAnchorClick(e, "#work", scroller)}
+            >
               View work
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M12 5v14M5 12l7 7 7-7" />
@@ -144,7 +154,7 @@ const Hero = () => {
             </a>
             <a
               className="btn btn--ghost"
-              href="/AhmedHanyCv.pdf"
+              href="/Ahmed_Hany_Eldesouky_CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
             >

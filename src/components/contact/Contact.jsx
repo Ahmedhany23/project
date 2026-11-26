@@ -114,7 +114,7 @@ const Contact = () => {
             <span className="detail-icon">
               <MapPinIcon />
             </span>
-            <span>Giza, Egypt</span>
+            <span>Giza, Egypt (GMT+2, open to remote)</span>
           </div>
           <a href="mailto:ahmedhany.22@hotmail.com" className="detail-item">
             <span className="detail-icon">

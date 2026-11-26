@@ -40,16 +40,49 @@ const Work = () => {
         },
       });
 
-      // Each panel: image slides inside its frame (x parallax), title letters rise (y)
+      // Each panel: layered depth parallax across media frame, index number,
+      // and details while keeping the contained screenshot crisp and uncropped.
       gsap.utils.toArray(".work__item").forEach((panel) => {
-        const img = panel.querySelector("img");
+        const media = panel.querySelector(".work__media");
+        const num = panel.querySelector(".work__num");
+        const meta = panel.querySelector(".work__meta");
         const title = panel.querySelector(".work__name");
         gsap.fromTo(
-          img,
-          { xPercent: -14, scale: 1.25 },
+          media,
+          { y: 28 },
           {
-            xPercent: 14,
-            scale: 1.25,
+            y: -28,
+            ease: "none",
+            scrollTrigger: {
+              trigger: panel,
+              containerAnimation: tween,
+              start: "left right",
+              end: "right left",
+              scrub: true,
+            },
+          },
+        );
+        gsap.fromTo(
+          num,
+          { x: -45, y: -18 },
+          {
+            x: 45,
+            y: 18,
+            ease: "none",
+            scrollTrigger: {
+              trigger: panel,
+              containerAnimation: tween,
+              start: "left right",
+              end: "right left",
+              scrub: true,
+            },
+          },
+        );
+        gsap.fromTo(
+          meta,
+          { x: 24 },
+          {
+            x: -24,
             ease: "none",
             scrollTrigger: {
               trigger: panel,
@@ -75,7 +108,7 @@ const Work = () => {
             toggleActions: "play none none reverse",
           },
         });
-        gsap.from(panel.querySelector(".work__meta"), {
+        gsap.from(meta, {
           y: 40,
           opacity: 0,
           duration: 0.8,

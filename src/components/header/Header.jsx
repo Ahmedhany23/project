@@ -3,6 +3,8 @@ import "./header.css";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaBars, FaTimes, FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { useTheme } from "../../hooks/useTheme";
+import { useSmoothScroller } from "../../contexts/ScrollContext";
+import { handleAnchorClick } from "../../utils/scrollToTarget";
 
 const LINKS = [
   { name: "About", href: "#about" },
@@ -13,12 +15,13 @@ const LINKS = [
 ];
 
 const GITHUB = "https://github.com/Ahmedhany23";
-const LINKEDIN = "https://www.linkedin.com/in/ahmed-hany-a79740216/";
+const LINKEDIN = "https://www.linkedin.com/in/ahmed-hany23/";
 
 const Header = () => {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
   const [theme, toggleTheme] = useTheme();
+  const scroller = useSmoothScroller();
 
   // Highlight the link of the section that is on screen
   useEffect(() => {
@@ -69,7 +72,12 @@ const Header = () => {
 
       <header className="pill-wrap">
         <nav className="pill" aria-label="Main">
-          <a href="#" className="pill__logo" aria-label="Back to top">
+          <a
+            href="#"
+            className="pill__logo"
+            aria-label="Back to top"
+            onClick={(e) => handleAnchorClick(e, "#", scroller)}
+          >
             <span>AH</span>
             <b>Ahmed.dev</b>
           </a>
@@ -80,6 +88,7 @@ const Header = () => {
                 <a
                   href={l.href}
                   className={active === l.href.slice(1) ? "is-active" : ""}
+                  onClick={(e) => handleAnchorClick(e, l.href, scroller)}
                 >
                   {l.name}
                 </a>
@@ -97,7 +106,7 @@ const Header = () => {
             {themeButton}
             <a
               className="pill__cta"
-              href="/AhmedHanyCv.pdf"
+              href="/Ahmed_Hany_Eldesouky_CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -157,7 +166,13 @@ const Header = () => {
                     key={l.name}
                     variants={{ open: { opacity: 1, x: 0 }, closed: { opacity: 0, x: 24 } }}
                   >
-                    <a href={l.href} onClick={() => setOpen(false)}>
+                    <a
+                      href={l.href}
+                      onClick={(e) => {
+                        handleAnchorClick(e, l.href, scroller);
+                        setOpen(false);
+                      }}
+                    >
                       {l.name}
                     </a>
                   </motion.li>
@@ -166,7 +181,7 @@ const Header = () => {
 
               <a
                 className="btn btn--primary drawer__cv"
-                href="/AhmedHanyCv.pdf"
+                href="/Ahmed_Hany_Eldesouky_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
               >

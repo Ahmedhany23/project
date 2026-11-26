@@ -119,6 +119,7 @@ export function mountLiquidTitle(h1) {
   let dead = false;
   let visible = true;
   let resizeTimer = 0;
+  let themeObserver = { disconnect: () => {} }; // replaced after setup
 
   function destroy() {
     if (dead) return;
@@ -130,6 +131,7 @@ export function mountLiquidTitle(h1) {
     document.removeEventListener("visibilitychange", onVis);
     io.disconnect();
     ro.disconnect();
+    themeObserver.disconnect();
     h1.classList.remove("is-liquid");
     canvas.remove();
   }
@@ -233,6 +235,13 @@ export function mountLiquidTitle(h1) {
     io.observe(h1);
     const ro = new ResizeObserver(onResize);
     ro.observe(h1);
+
+    // Re-paint the texture whenever the theme class on <body> changes so the
+    // text color updates immediately without requiring a page reload.
+    const themeObserver = new MutationObserver(() => {
+      if (!dead) paintText();
+    });
+    themeObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
     canvas.addEventListener("webglcontextlost", (e) => {
       e.preventDefault();

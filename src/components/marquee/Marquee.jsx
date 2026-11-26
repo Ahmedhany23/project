@@ -10,10 +10,10 @@ const WORDS = [
   "Next.js",
   "TypeScript",
   "Tailwind CSS",
-  "GSAP",
-  "Framer Motion",
-  "Three.js",
-  "REST APIs",
+  "Redux",
+  "TanStack Query",
+  "Node.js",
+  "Cypress",
 ];
 
 // Endless band. It speeds up while you scroll and flips direction when you

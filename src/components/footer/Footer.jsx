@@ -43,7 +43,7 @@ const Footer = () => {
             <a href="https://github.com/Ahmedhany23" target="_blank" rel="noopener noreferrer">GitHub</a>
           </li>
           <li>
-            <a href="https://www.linkedin.com/in/ahmed-hany-a79740216/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://www.linkedin.com/in/ahmed-hany23/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </li>
           <li>
             <button type="button" onClick={toTop}>Back to top &uarr;</button>

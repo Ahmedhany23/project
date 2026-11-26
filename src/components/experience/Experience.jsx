@@ -8,39 +8,28 @@ import { textVariant } from "../../utils/motion";
 
 const experiences = [
   {
-    title: "Front-End Developer",
+    title: "Frontend Engineer",
     company_name: "Natlix",
     icon: "natlix.webp",
     date: "Oct 2024 - Jun 2026",
     points: [
-      "Worked on LMS and SaaS products with 2,000+ active users handled new features, bug fixes, and performance work across multiple projects.",
-      "Cut page load time by 25% using lazy loading, code splitting, and server-side pagination.",
-      "Moved legacy apps to Next.js (SSR/SSG), which improved SEO and made the codebase easier to work with going forward.",
-      "Implemented secure JWT authentication and Role-Based Access Control (RBAC) covering 4 user roles.",
+      "Built and maintained React and Next.js features for an eLearning platform used by 2,000+ users, integrating them with backend REST APIs.",
+      "Fixed a quiz page that froze with 200 questions using TanStack Virtual, and added pagination and virtualization to a 2,000+ record data table.",
+      "Contributed to role-based access control and interfaces for Admin, Teacher, Assistant, and Student accounts alongside Redux-based auth state.",
+      "Developed live video class monitoring (camera, microphone, and connection status), migrated legacy pages to Next.js, and optimized loads with lazy loading and code splitting.",
     ],
-    tags: ["React", "Next.js 15", "TypeScript", "REST API"],
+    tags: ["React", "Next.js", "TypeScript", "TanStack Virtual", "Redux", "REST APIs"],
   },
   {
     title: "React Frontend Web Developer",
     company_name: "Digital Egypt Pioneers Initiative (DEPI)",
     icon: "DEBI-en.webp",
-    date: "2025",
+    date: "Jul 2025 - Aug 2025",
     points: [
-      "Completed an intensive React Frontend track, earning a Certificate of Achievement for Best Project.",
-      "Developed and maintained web applications using React.js and related modern technologies.",
+      "Completed the React Frontend Web Developer track (Aug 2025), building production-ready web applications with React and modern frontend tooling.",
+      "Awarded Best Project in the React Frontend Track (Jul 2025).",
     ],
-    tags: ["React.js", "State Management", "Performance"],
-  },
-  {
-    title: "Intern Front-End Developer",
-    company_name: "Web Masters",
-    icon: "web-masters.webp",
-    date: "Jul 2024 - Aug 2024",
-    points: [
-      "Built responsive product listing and detail pages using React, Next.js, and Tailwind CSS.",
-      "Integrated REST APIs to dynamically render vendor product data across listing and detail views.",
-    ],
-    tags: ["Next.js", "Tailwind CSS", "API Integration"],
+    tags: ["React", "Best Project Award", "Frontend Track"],
   },
 ];
 

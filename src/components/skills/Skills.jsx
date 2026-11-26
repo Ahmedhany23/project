@@ -7,29 +7,24 @@ gsap.registerPlugin(ScrollTrigger);
 
 const skillsData = [
   {
-    category: "Frontend Core",
-    skills: ["JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3", "SCSS", "Tailwind CSS"],
+    category: "Frontend",
+    skills: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "TanStack Virtual"],
   },
   {
-    category: "Frameworks & Libraries",
-    skills: [
-      "React",
-      "Next.js (App Router)",
-      "Redux",
-      "Zustand",
-      "TanStack Query",
-      "React Hook Form",
-      "Zod",
-      "Three.js",
-      "React Three Fiber",
-      "Ant Design",
-    ],
+    category: "State & Data",
+    skills: ["Redux", "TanStack Query", "Zustand"],
   },
-  { category: "Testing", skills: ["Jest", "React Testing Library"] },
-  { category: "Tools & Backend", skills: ["Git", "GitHub", "REST APIs"] },
   {
-    category: "Soft Skills",
-    skills: ["Problem-Solving", "Team Collaboration", "Communication", "Continuous Learning"],
+    category: "UI Libraries",
+    skills: ["Tailwind CSS", "Material UI", "Bootstrap", "Radix UI"],
+  },
+  {
+    category: "Backend",
+    skills: ["Node.js", "Express.js", "MongoDB", "Prisma", "Supabase", "JWT", "REST APIs", "JSON"],
+  },
+  {
+    category: "Testing & Tools",
+    skills: ["Jest", "Cypress", "Git", "GitHub", "Figma", "Chrome DevTools", "React DevTools", "ClickUp"],
   },
 ];
 

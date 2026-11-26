@@ -7,9 +7,9 @@ import "./about.css";
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const STATS = [
-  { n: 2, suffix: "+", label: "years of experience" },
-  { n: 2000, suffix: "+", label: "active users on platforms I worked on" },
-  { n: 4, suffix: "", label: "live client websites" },
+  { n: 2, suffix: "", label: "years of experience" },
+  { n: 2000, suffix: "+", label: "active users on eLearning platforms" },
+  { n: 4, suffix: "", label: "live client platforms" },
 ];
 
 const About = () => {
@@ -78,22 +78,23 @@ const About = () => {
       <span className="section-label">(01) ABOUT</span>
 
       <p className="about__lead">
-        I am Ahmed Hany, a frontend developer from Giza, Egypt. I build
-        scalable, fast and good-looking web apps with React, Next.js and
-        TypeScript, for platforms used by thousands of people.
+        I am Ahmed Hany Eldesouky, a Frontend Engineer from Giza, Egypt. I
+        build fast, scalable web apps with React, Next.js and TypeScript for
+        eLearning platforms used by 2,000+ users.
       </p>
 
       <div className="about__cols">
         <div className="about__col">
           <p>
-            I graduated in <b>Management Information Systems</b> and work as a{" "}
-            <b>Junior Frontend Developer</b> at Natlix. I care about{" "}
-            <b>SEO</b>, <b>performance</b> and clean, intuitive design.
+            I hold a B.Com in <b>Management Information Systems</b> from Helwan
+            University and worked as a <b>Frontend Engineer</b> at Natlix,
+            shipping role-based interfaces, live video class features, and
+            virtualized 200-question quizzes.
           </p>
           <p>
-            I am <b>open</b> to new collaborations and roles where I can
-            contribute, learn and grow. Some of my work is in the projects
-            section.
+            I also build full-stack personal projects with <b>Node.js</b>,{" "}
+            <b>Express.js</b>, and <b>JWT authentication</b>, and I am{" "}
+            <b>open to remote work</b> and new roles.
           </p>
         </div>
 
@@ -117,7 +118,7 @@ const About = () => {
               <path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
             </defs>
             <text>
-              <textPath href="#circ">OPEN TO WORK / REACT / NEXT.JS / </textPath>
+              <textPath href="#circ">OPEN TO REMOTE / REACT / NEXT.JS / </textPath>
             </text>
           </svg>
           <i />
