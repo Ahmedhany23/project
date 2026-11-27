@@ -1,103 +1,109 @@
 /* ============================================
-   EXPERIENCE - Technical Stacked Cards
+   EXPERIENCE - Editorial timeline
    ============================================ */
-
-#experience {
-  text-align: center;
-  margin-bottom: var(--sp-lg);
-}
-
-.subtitle-experience {
-  font-family: var(--font-display);
-  font-size: var(--text-ll-size); /* label-lg */
-  font-weight: var(--text-ll-weight);
-  letter-spacing: var(--text-ll-ls);
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: var(--sp-sm);
-}
-
-.title-experience {
-  font-family: var(--font-display);
-  font-size: var(--text-hm-size);
-  font-weight: var(--text-hm-weight);
-  line-height: var(--text-hm-lh);
-  letter-spacing: var(--text-hm-ls);
-  color: var(--text-primary);
-}
 
 .experience-section {
   position: relative;
+  background: var(--bg);
 }
 
-.experience-stack {
+.experience__head {
+  margin-bottom: 1rem;
+}
+
+.experience__head em {
+  font-style: normal;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.experience__roles {
   position: relative;
+  max-width: 1200px;
 }
 
-.experience-card-shell {
-  height: 90vh; /* Reduced from 100vh */
-  display: flex;
-  align-items: flex-start; /* Align to top instead of center */
-  justify-content: center;
-  position: sticky;
-  top: 64px;
-  padding: var(--sp-lg) var(--sp-gutter) 0; /* Added top padding */
-}
-
-@media (max-width: 768px) {
-  .experience-card-shell {
-    position: relative;
-    height: auto;
-      top: 0px;
-  }
-}
-
-.experience-card {
-  position: relative;
-  width: min(100%, 1100px);
-  min-height: 480px;
-  border-radius: var(--r-base); /* 4px as per DESIGN.md */
-  border: 1px solid var(--card-border);
-  background: var(--card-bg);
-  overflow: hidden;
-  transform-origin: top center;
-}
-
-/* Subtle glow for focused/interactive state as mentioned in DESIGN.md */
-.experience-card__glow {
+/* Left rail: thin line that fills with the accent color while scrolling */
+.experience__rail {
   position: absolute;
-  inset: auto auto -40px -40px;
-  width: 200px;
-  height: 200px;
-  border-radius: var(--r-full);
-  /* was filter: blur(60px), which repaints on every scroll frame */
-  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 70%);
-  mask-image: radial-gradient(circle, #000 0%, transparent 70%);
-  will-change: opacity;
-  pointer-events: none;
-  opacity: 0.1;
+  left: 0;
+  top: 2rem;
+  bottom: 2rem;
+  width: 2px;
+  background: var(--card-border);
+}
+.experience__rail i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
 }
 
-.experience-card__inner {
+.experience-role {
+  position: relative;
+  padding: 4.5rem 0 4.5rem 3.5rem;
+}
+
+.experience-role__marker {
+  position: absolute;
+  left: -5px; /* centered on the 2px rail */
+  top: 5.4rem;
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  border-radius: 2px;
+  z-index: 2;
+}
+
+.experience-role__index {
+  position: absolute;
+  right: 0;
+  top: auto;
+  bottom: 3rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--card-border-hover);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.experience-role__ghost {
+  position: absolute;
+  left: 12%;
+  bottom: -0.15em;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(4.5rem, 13vw, 12rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--card-border-hover);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.experience-role__top {
   position: relative;
   z-index: 1;
   display: flex;
-  flex-direction: column;
-  gap: var(--sp-md); /* 24px */
-  padding: var(--sp-md); /* 24px internal padding as per DESIGN.md */
+  align-items: flex-start;
+  gap: 1.5rem;
 }
 
-.experience-card__header {
-  display: grid;
-  grid-template-columns: 80px 1fr;
-  gap: var(--sp-md);
-  align-items: start;
-}
-
-.experience-card__icon {
-  width: 80px;
-  height: 80px;
-  border-radius: var(--r-base);
+.experience-role__icon {
+  flex: 0 0 auto;
+  width: 76px;
+  height: 76px;
+  border-radius: 18px;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -105,137 +111,132 @@
   background: var(--surface-container);
   border: 1px solid var(--card-border);
 }
-
-.experience-card__icon-image {
-  width: 70%;
-  height: 70%;
+.experience-role__icon img {
+  width: 68%;
+  height: 68%;
   object-fit: contain;
+  display: block;
 }
 
-.experience-card__icon-fallback {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.experience-card__title-block {
+.experience-role__heading {
   min-width: 0;
 }
 
-.experience-card__eyebrow {
+.experience-role__company {
   font-family: var(--font-display);
-  font-size: var(--text-ll-size);
-  font-weight: var(--text-ll-weight);
-  text-transform: uppercase;
-  letter-spacing: var(--text-ll-ls);
-  margin-bottom: var(--sp-xs);
-}
-
-.experience-card__title {
-  font-family: var(--font-display);
-  font-size: var(--text-hs-size); /* headline-sm: 24px */
-  font-weight: var(--text-hs-weight);
-  line-height: var(--text-hs-lh);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 4.6vw, 3.8rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
   color: var(--text-primary);
-  margin-bottom: var(--sp-xs);
+  margin: 0;
 }
 
-.experience-card__date {
-  font-family: var(--font-body);
-  font-size: var(--text-ll-size);
-  color: var(--text-muted);
+.experience-role__title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0.6rem 0 0;
 }
 
-.experience-card__divider {
+.experience-role__date {
+  flex: 0 0 auto;
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  border: 1px solid var(--card-border-hover);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  white-space: nowrap;
+}
+
+.experience-role__divider {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 1px;
   background: var(--card-border);
+  margin: 2.2rem 0;
+  transform-origin: left;
 }
 
-.experience-card__points {
+.experience-role__points {
+  position: relative;
+  z-index: 1;
   list-style: none;
   display: grid;
-  gap: var(--sp-sm);
+  gap: 0.9rem;
   margin: 0;
   padding: 0;
+  max-width: 62ch;
 }
 
-.experience-card__point {
+.experience-role__point {
   position: relative;
   padding-left: 1.5rem;
-  color: var(--text-primary);
+  color: var(--text-secondary);
   font-family: var(--font-body);
   font-size: var(--text-bl-size);
   line-height: 1.6;
 }
-
-.experience-card__point::before {
+.experience-role__point::before {
   content: "";
   position: absolute;
   left: 0;
   top: 0.6rem;
   width: 8px;
   height: 8px;
-  border-radius: var(--r-sm); /* Small square radius */
+  border-radius: 2px;
   background: var(--accent);
 }
 
-.experience-card__tags {
+.experience-role__tags {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-xs);
-  margin-top: auto;
+  gap: 0.5rem;
+  margin-top: 2rem;
 }
-
-.experience-card__tag {
-  border: 1px solid var(--card-border);
-  border-radius: var(--r-sm);
-  padding: 4px 10px;
+.experience-role__tag {
+  border: 1px solid var(--card-border-hover);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8rem;
   font-family: var(--font-display);
-  font-size: var(--text-ll-size);
   letter-spacing: 0.02em;
-  text-transform: uppercase;
-  background: var(--surface-container-low);
   color: var(--text-secondary);
 }
 
-@media (max-width: 900px) {
-  .experience-stack {
-    margin-top: 10vh;
+@media (max-width: 899px) {
+  .experience-role {
+    padding: 3rem 0 3rem 2rem;
   }
-
-  .experience-card-shell {
-    padding: 0 var(--sp-sm);
+  .experience-role__marker {
+    top: 3.6rem;
   }
-
-  .experience-card {
-    min-height: auto;
+  .experience-role__ghost,
+  .experience-role__index {
+    display: none;
   }
-
-  .experience-card__header {
-    grid-template-columns: 1fr;
+  .experience-role__top {
+    flex-wrap: wrap;
+    gap: 1rem;
   }
-}
-
-@media (max-width: 640px) {
-  .experience-card-shell {
-    height: auto;
-    min-height: 100vh;
-    align-items: flex-start;
-    padding-top: 4rem;
-    padding-bottom: 2rem;
+  .experience-role__icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
   }
-
-  .experience-card {
-    top: 0 !important;
+  .experience-role__date {
+    margin-left: 0;
+    order: 3;
   }
-
-  .experience-card__inner {
-    padding: var(--sp-sm);
-  }
-
-  .experience-card__point {
-    font-size: var(--text-bm-size);
+  .experience-role__heading {
+    flex: 1 1 calc(100% - 76px);
   }
 }

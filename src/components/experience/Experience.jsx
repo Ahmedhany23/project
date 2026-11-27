@@ -1,10 +1,12 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
 
-import { styles } from "../../styles";
 import "./experience.css";
 import SectionWrapper from "../../hoc/SectionWrapper";
-import { textVariant } from "../../utils/motion";
+
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const experiences = [
   {
@@ -18,7 +20,14 @@ const experiences = [
       "Contributed to role-based access control and interfaces for Admin, Teacher, Assistant, and Student accounts alongside Redux-based auth state.",
       "Developed live video class monitoring (camera, microphone, and connection status), migrated legacy pages to Next.js, and optimized loads with lazy loading and code splitting.",
     ],
-    tags: ["React", "Next.js", "TypeScript", "TanStack Virtual", "Redux", "REST APIs"],
+    tags: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "TanStack Virtual",
+      "Redux",
+      "REST APIs",
+    ],
   },
   {
     title: "React Frontend Web Developer",
@@ -33,131 +42,233 @@ const experiences = [
   },
 ];
 
-const ExperienceCard = ({ experience, i, progress, range, targetScale }) => {
-  const container = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: container,
-    offset: ["start end", "end start"],
-  });
+// Editorial timeline: a rail on the left fills with the accent color as you
+// scroll, and each role opens with a rising company name, a drawing divider,
+// staggered points and a giant ghost word drifting behind. All motion is
+// scroll-driven transforms/opacity, desktop only; phones get a clean static
+// layout (see experience.css).
+const Experience = () => {
+  const root = useRef(null);
+  const railFill = useRef(null);
 
-  const scale = useTransform(progress, range, [1, targetScale]);
-  const cardY = useTransform(scrollYProgress, [0, 1], [80, -80]);
-  const contentY = useTransform(scrollYProgress, [0, 1], [30, -30]);
-  const imageScale = useTransform(scrollYProgress, [0, 1], [1.1, 0.95]);
-  const imageY = useTransform(scrollYProgress, [0, 1], [-10, 10]);
-  const rotate = useTransform(scrollYProgress, [0, 1], [2, -2]);
-  const glowOpacity = useTransform(
-    scrollYProgress,
-    [0, 0.4, 1],
-    [0.05, 0.15, 0.08],
-  );
+  useLayoutEffect(() => {
+    const mm = gsap.matchMedia();
 
-  const iconLabel = experience.company_name
-    .split(" ")
-    .map((word) => word[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
+    mm.add(
+      "(min-width: 900px) and (prefers-reduced-motion: no-preference)",
+      () => {
+        const splits = [];
 
-  const hasImageIcon =
-    typeof experience.icon === "string" &&
-    (experience.icon.startsWith("http") || experience.icon.includes("."));
+        // The rail fills while the roles scroll through the viewport.
+        gsap.fromTo(
+          railFill.current,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".experience__roles",
+              start: "top 75%",
+              end: "bottom 55%",
+              scrub: true,
+            },
+          },
+        );
+
+        gsap.utils.toArray(".experience-role").forEach((role) => {
+          const company = role.querySelector(".experience-role__company");
+          const ghost = role.querySelector(".experience-role__ghost");
+          const marker = role.querySelector(".experience-role__marker");
+          const icon = role.querySelector(".experience-role__icon");
+          const meta = role.querySelectorAll(
+            ".experience-role__title, .experience-role__date",
+          );
+          const divider = role.querySelector(".experience-role__divider");
+          const points = role.querySelectorAll(".experience-role__point");
+          const tags = role.querySelectorAll(".experience-role__tag");
+
+          // Giant outlined company word drifts behind the block.
+          gsap.fromTo(
+            ghost,
+            { yPercent: 22 },
+            {
+              yPercent: -22,
+              ease: "none",
+              scrollTrigger: {
+                trigger: role,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true,
+              },
+            },
+          );
+
+          gsap.from(marker, {
+            scale: 0,
+            duration: 0.5,
+            ease: "back.out(2.5)",
+            scrollTrigger: {
+              trigger: role,
+              start: "top 75%",
+              toggleActions: "play none none reverse",
+            },
+          });
+          gsap.from(icon, {
+            scale: 0.6,
+            rotation: -8,
+            opacity: 0,
+            duration: 0.6,
+            ease: "back.out(1.8)",
+            scrollTrigger: {
+              trigger: role,
+              start: "top 75%",
+              toggleActions: "play none none reverse",
+            },
+          });
+
+          const split = SplitText.create(company, {
+            type: "chars",
+            mask: "chars",
+          });
+          splits.push(split);
+          gsap.from(split.chars, {
+            yPercent: 115,
+            rotate: 5,
+            stagger: 0.03,
+            duration: 0.9,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: role,
+              start: "top 75%",
+              toggleActions: "play none none reverse",
+            },
+          });
+
+          gsap.from(meta, {
+            y: 24,
+            opacity: 0,
+            stagger: 0.08,
+            duration: 0.7,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: role,
+              start: "top 72%",
+              toggleActions: "play none none reverse",
+            },
+          });
+          gsap.fromTo(
+            divider,
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              duration: 0.9,
+              ease: "power3.inOut",
+              scrollTrigger: {
+                trigger: role,
+                start: "top 70%",
+                toggleActions: "play none none reverse",
+              },
+            },
+          );
+          gsap.from(points, {
+            y: 26,
+            opacity: 0,
+            stagger: 0.09,
+            duration: 0.6,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: role,
+              start: "top 62%",
+              toggleActions: "play none none reverse",
+            },
+          });
+          gsap.from(tags, {
+            y: 16,
+            opacity: 0,
+            stagger: 0.05,
+            duration: 0.5,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: role,
+              start: "top 55%",
+              toggleActions: "play none none reverse",
+            },
+          });
+        });
+
+        return () => splits.forEach((s) => s.revert());
+      },
+    );
+
+    return () => mm.revert();
+  }, []);
 
   return (
-    <div ref={container} className="experience-card-shell">
-      <motion.article
-        className="experience-card"
-        style={{
-          scale,
-          y: cardY,
-          top: `calc(10vh + ${i * 32}px)`,
-        }}
-      >
-        <motion.div
-          className="experience-card__glow"
-          style={{ opacity: glowOpacity, background: "var(--accent)" }}
-        />
+    <section ref={root} className="experience-section">
+      <div id="experience" className="experience__head">
+        <span className="section-label">-- WHAT I HAVE DONE SO FAR</span>
+        <h2 className="section-title">
+          Work <em>Experience</em>
+        </h2>
+      </div>
 
-        <motion.div className="experience-card__inner" style={{ y: contentY }}>
-          <div className="experience-card__header">
-            <motion.div className="experience-card__icon" style={{ rotate }}>
-              {hasImageIcon ? (
-                <motion.img
-                  className="experience-card__icon-image"
+      <div className="experience__roles">
+        <span className="experience__rail" aria-hidden="true">
+          <i ref={railFill} />
+        </span>
+
+        {experiences.map((experience, i) => (
+          <article
+            className="experience-role"
+            key={`${experience.company_name}-${i}`}
+          >
+            <span className="experience-role__ghost" aria-hidden="true">
+              {experience.company_name.split(" ")[0]}
+            </span>
+            <span className="experience-role__marker" aria-hidden="true" />
+            <span className="experience-role__index" aria-hidden="true">
+              0{i + 1}
+            </span>
+
+            <div className="experience-role__top">
+              <span className="experience-role__icon">
+                <img
                   src={experience.icon}
                   alt={experience.company_name}
-                  style={{ scale: imageScale, y: imageY }}
+                  loading="lazy"
+                  decoding="async"
                 />
-              ) : (
-                <span className="experience-card__icon-fallback">
-                  {iconLabel}
-                </span>
-              )}
-            </motion.div>
-
-            <div className="experience-card__title-block">
-              <p className="experience-card__eyebrow">
-                {experience.company_name}
-              </p>
-              <h3 className="experience-card__title">{experience.title}</h3>
-              <p className="experience-card__date">{experience.date}</p>
+              </span>
+              <div className="experience-role__heading">
+                <h3 className="experience-role__company">
+                  {experience.company_name}
+                </h3>
+                <p className="experience-role__title">{experience.title}</p>
+              </div>
+              <span className="experience-role__date">{experience.date}</span>
             </div>
-          </div>
 
-          <div className="experience-card__divider" />
+            <div className="experience-role__divider" />
 
-          <ul className="experience-card__points">
-            {experience.points.map((point, index) => (
-              <li key={index} className="experience-card__point">
-                {point}
-              </li>
-            ))}
-          </ul>
-
-          {experience.tags && (
-            <div className="experience-card__tags">
-              {experience.tags.map((tag) => (
-                <span key={tag} className="experience-card__tag">
-                  {tag}
-                </span>
+            <ul className="experience-role__points">
+              {experience.points.map((point, index) => (
+                <li key={index} className="experience-role__point">
+                  {point}
+                </li>
               ))}
-            </div>
-          )}
-        </motion.div>
-      </motion.article>
-    </div>
-  );
-};
+            </ul>
 
-const Experience = () => {
-  const container = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: container,
-    offset: ["start start", "end end"],
-  });
-
-  return (
-    <section ref={container} className="experience-section">
-      <motion.div id="experience" variants={textVariant()}>
-        <span className="section-label">-- WHAT I HAVE DONE SO FAR</span>
-        <h2 className="section-title">Work Experience</h2>
-      </motion.div>
-
-      <div className="experience-stack">
-        {experiences.map((experience, i) => {
-          const targetScale = 1 - (experiences.length - i) * 0.05;
-
-          return (
-            <ExperienceCard
-              key={`${experience.company_name}-${i}`}
-              i={i}
-              experience={experience}
-              progress={scrollYProgress}
-              range={[i * 0.25, 1]}
-              targetScale={targetScale}
-            />
-          );
-        })}
+            {experience.tags && (
+              <div className="experience-role__tags">
+                {experience.tags.map((tag) => (
+                  <span key={tag} className="experience-role__tag">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+          </article>
+        ))}
       </div>
     </section>
   );
