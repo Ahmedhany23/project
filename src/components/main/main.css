@@ -63,6 +63,7 @@ main#project {
 }
 
 .card {
+  position: relative;
   max-width: 600px;
   width: 100%;
   background: var(--surface-container-low);
@@ -81,11 +82,69 @@ main#project {
   box-shadow: 0 4px 20px var(--accent-glow);
 }
 
+@keyframes card-shimmer {
+  0% { transform: translateY(-35%); }
+  50% { transform: translateY(35%); }
+  100% { transform: translateY(-35%); }
+}
+
+.card__skeleton {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 676 / 324;
+  overflow: hidden;
+  background: var(--surface-container-low);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 240ms ease-out;
+}
+
+.card__skeleton::after {
+  content: "";
+  position: absolute;
+  inset: -40% 0;
+  background: linear-gradient(
+    180deg,
+    var(--surface-container-low) 0%,
+    var(--surface-container-high) 50%,
+    var(--surface-container-low) 100%
+  );
+  animation: card-shimmer 1.4s ease-in-out infinite;
+}
+
+.card.is-loaded .card__skeleton {
+  opacity: 0;
+}
+
+.card.is-loaded .card__skeleton::after {
+  animation: none;
+}
+
 .card img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 300px;
   object-fit: contain;
   border-bottom: 1px solid var(--card-border);
+  opacity: 0;
+  transition: opacity 240ms ease-out;
+}
+
+.card img[data-loaded="1"] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card__skeleton::after {
+    animation: none;
+  }
+  .card img {
+    opacity: 1;
+    transition: none;
+  }
 }
 
 .card .box {

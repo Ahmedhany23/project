@@ -4,6 +4,7 @@ import { SplitText } from "gsap/SplitText";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useSmoothScroller } from "../../contexts/ScrollContext";
 import { handleAnchorClick } from "../../utils/scrollToTarget";
+import { useMagnetic } from "../../utils/useMagnetic";
 import "./hero.css";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -12,7 +13,14 @@ const Hero = () => {
   const root = useRef(null);
   const titleRef = useRef(null);
   const photoRef = useRef(null);
+  const primaryBtnRef = useRef(null);
+  const primaryLabelRef = useRef(null);
+  const ghostBtnRef = useRef(null);
+  const ghostLabelRef = useRef(null);
   const scroller = useSmoothScroller();
+
+  useMagnetic(primaryBtnRef, primaryLabelRef, 8);
+  useMagnetic(ghostBtnRef, ghostLabelRef, 8);
 
   // Liquid shader title: loaded late and only when the device can handle it.
   // The normal <h1> text stays as the fallback.
@@ -143,22 +151,28 @@ const Hero = () => {
           </p>
           <div className="hero__actions">
             <a
+              ref={primaryBtnRef}
               className="btn btn--primary"
               href="#work"
               onClick={(e) => handleAnchorClick(e, "#work", scroller)}
             >
-              View work
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 5v14M5 12l7 7 7-7" />
-              </svg>
+              <span className="btn__label" ref={primaryLabelRef}>
+                View work
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M5 12l7 7 7-7" />
+                </svg>
+              </span>
             </a>
             <a
+              ref={ghostBtnRef}
               className="btn btn--ghost"
               href="/Ahmed_Hany_Eldesouky_CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Download CV
+              <span className="btn__label" ref={ghostLabelRef}>
+                Download CV
+              </span>
             </a>
           </div>
         </div>

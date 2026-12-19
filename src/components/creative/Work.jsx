@@ -172,7 +172,26 @@ const Work = () => {
                 0{i + 1}
               </span>
               <div className="work__media">
-                <img src={p.img} alt={`${p.name} website`} loading="lazy" decoding="async" />
+                <img
+                  src={p.img}
+                  alt={`${p.name} website`}
+                  loading="lazy"
+                  decoding="async"
+                  ref={(el) => {
+                    if (el && el.complete && el.naturalWidth > 0) {
+                      el.dataset.loaded = "1";
+                      el.parentElement?.classList.add("is-loaded");
+                    }
+                  }}
+                  onLoad={(e) => {
+                    e.currentTarget.dataset.loaded = "1";
+                    e.currentTarget.parentElement?.classList.add("is-loaded");
+                  }}
+                  onError={(e) => {
+                    e.currentTarget.dataset.loaded = "1";
+                    e.currentTarget.parentElement?.classList.add("is-loaded");
+                  }}
+                />
               </div>
               <div className="work__meta">
                 <h3 className="work__name">{p.name}</h3>

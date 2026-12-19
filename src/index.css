@@ -202,9 +202,6 @@ body {
   line-height: var(--text-bm-lh);
   background-color: var(--bg);
   color: var(--text-primary);
-  transition:
-    background-color var(--transition-md),
-    color var(--transition-md);
   overflow-x: clip;
 }
 

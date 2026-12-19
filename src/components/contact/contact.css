@@ -137,11 +137,15 @@ section.contact-us #message {
 
 /* Submit — primary solid button */
 section.contact-us .submit {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: 172px;
+  height: 48px;
   padding: 12px var(--sp-md);
-  border-radius: var(--r-base);
+  border-radius: 999px;
   background: var(--accent);
   color: var(--on-primary);
   font-family: var(--font-display);
@@ -149,10 +153,94 @@ section.contact-us .submit {
   font-weight: 700;
   letter-spacing: var(--text-ll-ls);
   text-transform: uppercase;
-  transition: var(--transition);
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
   border: 1px solid var(--accent-dim);
   align-self: flex-start;
   margin-top: var(--sp-xs);
+}
+
+section.contact-us .submit-label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 180ms ease-out, transform 180ms ease-out;
+}
+
+section.contact-us .submit.is-submitting .submit-label {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+section.contact-us .submit-sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes submit-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+section.contact-us .submit.is-submitting .submit-sweep {
+  opacity: 1;
+  animation: submit-sweep 1s ease-in-out infinite;
+}
+
+@keyframes submit-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@keyframes submit-check-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+section.contact-us .submit.is-succeeded {
+  min-width: 48px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 999px;
+  animation: submit-pulse 220ms ease-out 420ms 1;
+}
+
+section.contact-us .submit-check {
+  width: 22px;
+  height: 22px;
+  position: relative;
+  z-index: 1;
+}
+
+section.contact-us .submit-check path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: submit-check-draw 420ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section.contact-us .submit.is-submitting .submit-sweep {
+    animation: none;
+    transform: translateX(0);
+    opacity: 0.25;
+  }
+  section.contact-us .submit.is-succeeded {
+    animation: none;
+  }
+  section.contact-us .submit-check path {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
 }
 
 

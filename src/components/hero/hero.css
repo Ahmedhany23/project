@@ -183,6 +183,11 @@
   transition: transform var(--transition), box-shadow var(--transition),
     border-color var(--transition);
 }
+.btn__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
 .btn--primary {
   background: var(--grad);
   background-size: 220% 100%;

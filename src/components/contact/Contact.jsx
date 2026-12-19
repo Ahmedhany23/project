@@ -6,7 +6,8 @@ import "./contact.css";
 import Lottie from "lottie-react";
 import done from "../../animation/done.json";
 import { useForm, ValidationError } from "@formspree/react";
-import { FaEnvelope, FaPaperPlane, FaWhatsapp } from "react-icons/fa";
+import { FaPaperPlane, FaWhatsapp } from "react-icons/fa";
+import { useMagnetic } from "../../utils/useMagnetic";
 
 const MapPinIcon = () => (
   <svg
@@ -61,6 +62,23 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 const Contact = () => {
   const [state, handleSubmit] = useForm("mzbnbzng");
   const root = useRef(null);
+  const ctaRef = useRef(null);
+  const ctaLabelRef = useRef(null);
+
+  useMagnetic(ctaRef, ctaLabelRef, 8);
+
+  const emailErrors = state.errors?.getFieldErrors?.("email") || [];
+  const messageErrors = state.errors?.getFieldErrors?.("message") || [];
+  const hasEmailError = emailErrors.length > 0;
+  const hasMessageError = messageErrors.length > 0;
+
+  const liveMessage = state.submitting
+    ? "Sending message."
+    : state.succeeded
+      ? "Your message has been sent successfully."
+      : state.errors
+        ? "Please check the form fields for errors."
+        : "";
 
   useLayoutEffect(() => {
     const mm = gsap.matchMedia();
@@ -93,11 +111,18 @@ const Contact = () => {
         <h2 className="talk__title">
           Let&apos;s talk<span className="talk__dot">.</span>
         </h2>
-        <a className="talk__cta" href="mailto:ahmedhany.22@hotmail.com" aria-label="Email Ahmed">
-          <span>Say hello</span>
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M7 17L17 7M8 7h9v9" />
-          </svg>
+        <a
+          ref={ctaRef}
+          className="talk__cta"
+          href="mailto:ahmedhany.22@hotmail.com"
+          aria-label="Email Ahmed"
+        >
+          <span className="talk__cta-label" ref={ctaLabelRef}>
+            <span>Say hello</span>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M8 7h9v9" />
+            </svg>
+          </span>
         </a>
       </div>
 
@@ -153,8 +178,11 @@ const Contact = () => {
               name="email"
               id="email"
               placeholder="hello@example.com"
+              aria-invalid={hasEmailError}
+              aria-describedby={hasEmailError ? "email-error" : undefined}
             />
             <ValidationError
+              id="email-error"
               prefix="Email"
               field="email"
               errors={state.errors}
@@ -167,18 +195,54 @@ const Contact = () => {
               name="message"
               id="message"
               placeholder="Tell me about your project..."
+              aria-invalid={hasMessageError}
+              aria-describedby={hasMessageError ? "message-error" : undefined}
             ></textarea>
             <ValidationError
+              id="message-error"
               prefix="Message"
               field="message"
               errors={state.errors}
             />
           </div>
 
-          <button type="submit" disabled={state.submitting} className="submit">
-            {state.submitting ? "Sending..." : "Send Message"}
-            <FaPaperPlane aria-hidden="true" className="submit-icon" />
+          <button
+            type="submit"
+            disabled={state.submitting}
+            className={`submit${state.submitting ? " is-submitting" : ""}${state.succeeded ? " is-succeeded" : ""}`}
+            aria-label={
+              state.submitting
+                ? "Sending message"
+                : state.succeeded
+                  ? "Message sent"
+                  : undefined
+            }
+          >
+            <span className="submit-sweep" aria-hidden="true" />
+            {state.succeeded ? (
+              <svg
+                className="submit-check"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
+            ) : (
+              <span className="submit-label">
+                Send Message
+                <FaPaperPlane aria-hidden="true" className="submit-icon" />
+              </span>
+            )}
           </button>
+
+          <span className="sr-only" aria-live="polite">
+            {liveMessage}
+          </span>
 
           {state.succeeded && (
             <p

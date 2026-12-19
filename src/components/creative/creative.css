@@ -99,21 +99,62 @@
   font-size: 1.1rem;
   color: var(--accent);
 }
+@keyframes skeleton-shimmer {
+  0% { transform: translateY(-35%); }
+  50% { transform: translateY(35%); }
+  100% { transform: translateY(-35%); }
+}
+
 .work__media {
+  position: relative;
   overflow: hidden;
   border-radius: 20px;
   aspect-ratio: 16 / 9;
-  background: var(--surface-container-lowest);
+  background: var(--surface-container-low);
   border: 1px solid var(--card-border);
   transition: border-color var(--transition), box-shadow var(--transition-md);
 }
+.work__media::before {
+  content: "";
+  position: absolute;
+  inset: -40% 0;
+  background: linear-gradient(
+    180deg,
+    var(--surface-container-low) 0%,
+    var(--surface-container-high) 50%,
+    var(--surface-container-low) 100%
+  );
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 240ms ease-out;
+}
+.work__media.is-loaded::before {
+  opacity: 0;
+  animation: none;
+}
 .work__media img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: center;
   display: block;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  transition: opacity 240ms ease-out, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.work__media img[data-loaded="1"] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .work__media::before {
+    animation: none;
+  }
+  .work__media img {
+    opacity: 1;
+    transition: none;
+  }
 }
 .work__item:hover .work__media {
   border-color: var(--card-border-hover);
@@ -233,10 +274,16 @@ section.contact-us { flex-direction: column; gap: 4rem; padding: 4rem 0 6rem; }
 .talk__cta {
   position: absolute; right: 2vw; bottom: 0.5rem;
   width: clamp(120px, 14vw, 210px); aspect-ratio: 1; border-radius: 50%;
-  display: grid; place-content: center; justify-items: center; gap: .4rem; text-align: center;
+  display: grid; place-content: center; justify-items: center; text-align: center;
   background: var(--grad);
   color: #0c0c0d; font-family: var(--font-display); font-weight: 700; text-decoration: none;
   transition: transform .4s cubic-bezier(.2, .8, .2, 1);
+}
+.talk__cta-label {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .4rem;
 }
 .talk__cta:hover { transform: scale(1.08) rotate(-6deg); }
 .talk__grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 4rem; align-items: start; }

@@ -41,6 +41,11 @@
   max-width: 100%;
 }
 
+html.theme-transition .pill {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 .pill__logo {
   display: flex;
   align-items: center;
@@ -68,24 +73,37 @@
 }
 
 .pill__links {
+  position: relative;
   display: flex;
   gap: 2px;
 }
+.pill__indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 999px;
+  background: var(--surface-container-high);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+}
 .pill__links a {
+  position: relative;
+  z-index: 1;
   display: block;
   padding: 9px 14px;
   border-radius: var(--r-full);
   font-size: 14px;
   font-weight: 500;
   color: var(--text-secondary);
-  transition: color var(--transition), background var(--transition);
+  transition: color var(--transition);
 }
 .pill__links a:hover {
   color: var(--text-primary);
 }
 .pill__links a.is-active {
   color: var(--text-primary);
-  background: var(--surface-container-high);
 }
 
 .pill__tools {

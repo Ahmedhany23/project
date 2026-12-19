@@ -1,6 +1,6 @@
 import "./testimonials.css";
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 const testimonialsData = [
   {
@@ -30,19 +30,98 @@ const testimonialsData = [
 ];
 
 const Testimonials = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const activeTestimonial = testimonialsData[activeIndex];
+  const [displayedIndex, setDisplayedIndex] = useState(0);
+  const [activeDotIndex, setActiveDotIndex] = useState(0);
+  const isAnimatingRef = useRef(false);
+  const quoteRef = useRef(null);
+  const activeAnimRef = useRef(null);
+  const aliveRef = useRef(true);
+
+  useEffect(() => {
+    aliveRef.current = true;
+    return () => {
+      aliveRef.current = false;
+      activeAnimRef.current?.cancel();
+      activeAnimRef.current = null;
+      isAnimatingRef.current = false;
+    };
+  }, []);
+
+  const transitionTo = (nextIndex) => {
+    if (isAnimatingRef.current || nextIndex === displayedIndex) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const quoteEl = quoteRef.current;
+
+    if (reduced || !quoteEl) {
+      setDisplayedIndex(nextIndex);
+      setActiveDotIndex(nextIndex);
+      return;
+    }
+
+    isAnimatingRef.current = true;
+
+    const outAnim = quoteEl.animate(
+      [
+        { opacity: 1, transform: "translateY(0px)" },
+        { opacity: 0, transform: "translateY(-8px)" },
+      ],
+      { duration: 200, easing: "ease-out", fill: "forwards" },
+    );
+    activeAnimRef.current = outAnim;
+
+    outAnim.finished
+      .then(() => {
+        if (!aliveRef.current) return null;
+
+        // Swap the quote and update the active dot at the start of the in-animation
+        flushSync(() => {
+          setDisplayedIndex(nextIndex);
+          setActiveDotIndex(nextIndex);
+        });
+
+        outAnim.cancel();
+        const nextQuoteEl = quoteRef.current;
+        const inAnim = nextQuoteEl.animate(
+          [
+            { opacity: 0, transform: "translateY(8px)" },
+            { opacity: 1, transform: "translateY(0px)" },
+          ],
+          { duration: 260, easing: "ease-out", fill: "forwards" },
+        );
+        activeAnimRef.current = inAnim;
+        return inAnim.finished;
+      })
+      .then((finished) => {
+        if (!aliveRef.current || !finished) return;
+        activeAnimRef.current?.cancel();
+        activeAnimRef.current = null;
+        quoteRef.current?.style.removeProperty("opacity");
+        quoteRef.current?.style.removeProperty("transform");
+        isAnimatingRef.current = false;
+      })
+      .catch(() => {
+        if (aliveRef.current) {
+          activeAnimRef.current = null;
+          quoteEl.style.removeProperty("opacity");
+          quoteEl.style.removeProperty("transform");
+          quoteRef.current?.style.removeProperty("opacity");
+          quoteRef.current?.style.removeProperty("transform");
+          isAnimatingRef.current = false;
+        }
+      });
+  };
 
   const handlePrevious = () => {
-    setActiveIndex((current) =>
-      current === 0 ? testimonialsData.length - 1 : current - 1
-    );
+    const nextIndex =
+      displayedIndex === 0 ? testimonialsData.length - 1 : displayedIndex - 1;
+    transitionTo(nextIndex);
   };
 
   const handleNext = () => {
-    setActiveIndex((current) =>
-      current === testimonialsData.length - 1 ? 0 : current + 1
-    );
+    const nextIndex =
+      displayedIndex === testimonialsData.length - 1 ? 0 : displayedIndex + 1;
+    transitionTo(nextIndex);
   };
 
   return (
@@ -76,25 +155,30 @@ const Testimonials = () => {
           </button>
         </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTestimonial.name}
-            className="testimonial-card"
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -40 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
-          >
-            <div className="quote-icon">"</div>
-            <p className="testimonial-content">{activeTestimonial.content}</p>
-            <div className="testimonial-footer">
-              <div className="testimonial-info">
-                <p className="testimonial-name">{activeTestimonial.name}</p>
-                <span className="testimonial-role">{activeTestimonial.role}</span>
-              </div>
-            </div>
-          </motion.div>
-        </AnimatePresence>
+        <div className="testimonial-card">
+          <div className="quote-icon">{'"'}</div>
+          <div className="testimonial-quote-wrap">
+            {testimonialsData.map((testimonial, index) => {
+              const isActive = index === displayedIndex;
+              return (
+                <div
+                  key={testimonial.name}
+                  className={`testimonial-quote${isActive ? " is-active" : ""}`}
+                  ref={isActive ? quoteRef : null}
+                  aria-hidden={!isActive}
+                >
+                  <p className="testimonial-content">{testimonial.content}</p>
+                  <div className="testimonial-footer">
+                    <div className="testimonial-info">
+                      <p className="testimonial-name">{testimonial.name}</p>
+                      <span className="testimonial-role">{testimonial.role}</span>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
 
         <div className="testimonial-dots" aria-label="Testimonial navigation">
           {testimonialsData.map((item, index) => (
@@ -102,9 +186,9 @@ const Testimonials = () => {
               key={item.name}
               type="button"
               className={`testimonial-dot ${
-                index === activeIndex ? "is-active" : ""
+                index === activeDotIndex ? "is-active" : ""
               }`}
-              onClick={() => setActiveIndex(index)}
+              onClick={() => transitionTo(index)}
               aria-label={`Show testimonial ${index + 1}`}
             />
           ))}

@@ -352,7 +352,22 @@ const Main = () => {
                 height={324}
                 loading="lazy"
                 decoding="async"
+                ref={(el) => {
+                  if (el && el.complete && el.naturalWidth > 0) {
+                    el.dataset.loaded = "1";
+                    el.parentElement?.classList.add("is-loaded");
+                  }
+                }}
+                onLoad={(e) => {
+                  e.currentTarget.dataset.loaded = "1";
+                  e.currentTarget.parentElement?.classList.add("is-loaded");
+                }}
+                onError={(e) => {
+                  e.currentTarget.dataset.loaded = "1";
+                  e.currentTarget.parentElement?.classList.add("is-loaded");
+                }}
               />
+              <span className="card__skeleton" aria-hidden="true" />
               <div className="box">
                 {/* Natlix + Type Badges */}
                 {(project.natlix || project.type) && (
