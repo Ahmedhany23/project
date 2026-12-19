@@ -55,14 +55,14 @@ const myProjects = [
   },
   // ── Priority 2: Advanced 3D + animation engineering ──
   {
-    ProjectName: "Dr. Ahmed Marzouk",
+    ProjectName: "Ahmed Marzouk",
     natlix: true,
 
     category: ["next", "react"],
     imgPath: "/ahmed-marzouk.webp",
     images: ["/ahmed-marzouk.webp"],
     WURL: "https://drahmedmarzouk.com/",
-    text: "An immersive biology platform with 3D science models, smooth motion, and a complete online exam system.",
+    text: "A biology eLearning platform for teacher Ahmed Marzouk, with interactive 3D models, smooth motion, and online exams.",
     stack: [
       "Next.js 15",
       "React Three Fiber",

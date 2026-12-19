@@ -1,6 +1,22 @@
-// The 4 strongest projects, shown in the horizontal "Selected work" section.
+// The 6 strongest projects, shown in the horizontal "Selected work" section.
 // Edit text here. Images are in /public.
 export const featuredProjects = [
+  {
+    name: "Our Matrix",
+    type: "eLearning platform for Mohamed Salama",
+    img: "/our-matrix.webp",
+    url: "https://our-matrix.com/",
+    text: "Improved the legacy React 18 platform with custom hooks for course access and student payment eligibility, sequential video and assignment progress, a redesigned landing page, and performance and scalability work for large datasets.",
+    stack: ["React 18", "Custom Hooks", "eLearning", "Performance"],
+  },
+  {
+    name: "Ahmed Bayoumy",
+    type: "Mathematics eLearning platform",
+    img: "/bayoumy.webp",
+    url: "https://bayoumymath.com/",
+    text: "A math learning platform that brings course content and Blue Book exams together, giving students a focused route from lessons to structured assessment.",
+    stack: ["eLearning", "Blue Book Exams", "Mathematics"],
+  },
   {
     name: "Skola",
     type: "eLearning platform",
@@ -11,12 +27,12 @@ export const featuredProjects = [
     stack: ["Next.js", "React Query", "Redux Toolkit", "Zoom Web SDK"],
   },
   {
-    name: "Dr. Ahmed Marzouk",
-    type: "Personal brand website",
+    name: "Ahmed Marzouk",
+    type: "Biology eLearning platform",
     year: "2025",
     img: "/ahmed-marzouk.webp",
     url: "https://drahmedmarzouk.com/",
-    text: "A bold website for a doctor, built with Next.js, 3D touches and smooth animation.",
+    text: "A biology eLearning platform for teacher Ahmed Marzouk, with interactive 3D models, smooth motion, and online exams.",
     stack: ["Next.js", "Three.js", "GSAP"],
   },
   {

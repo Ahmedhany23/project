@@ -58,15 +58,15 @@ function App() {
           <Experience />
         </section>
 
-        <div className="divider container" />
+        <div className="divider container" hidden />
 
-        <section className="section-full">
+        <section className="section-full" hidden>
           <div className="container">
             <Testimonials />
           </div>
         </section>
 
-        <div className="divider container" />
+        <div className="divider container" hidden />
 
         <section className="section-full">
           <div className="container">

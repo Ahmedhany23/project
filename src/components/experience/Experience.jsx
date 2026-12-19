@@ -15,7 +15,7 @@ const experiences = [
     icon: "natlix.webp",
     date: "Oct 2024 - Jun 2026",
     points: [
-      "Built and maintained React and Next.js features for an eLearning platform used by 2,000+ users, integrating them with backend REST APIs.",
+      "Built and maintained React and Next.js features for a large eLearning platform, integrating them with backend REST APIs.",
       "Fixed a quiz page that froze with 200 questions using TanStack Virtual, and added pagination and virtualization to a 2,000+ record data table.",
       "Contributed to role-based access control and interfaces for Admin, Teacher, Assistant, and Student accounts alongside Redux-based auth state.",
       "Developed live video class monitoring (camera, microphone, and connection status), migrated legacy pages to Next.js, and optimized loads with lazy loading and code splitting.",

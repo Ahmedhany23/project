@@ -10,7 +10,7 @@ const testimonialsData = [
       "Ahmed built our LMS with real care. the system feels stable scalable and easy to grow."
   },
   {
-    name: "Dr. Ahmed Marzouk",
+    name: "Ahmed Marzouk",
     role: "Biology Instructor & Platform Owner via Natlix",
     content:
       "Ahmed understood the vision fast and turned it into a modern platform students actually enjoy using."
@@ -132,31 +132,7 @@ const Testimonials = () => {
       </div>
 
       <div className="testimonials-slider">
-        <div className="testimonials-controls">
-          <button
-            type="button"
-            className="testimonial-nav"
-            onClick={handlePrevious}
-            aria-label="Previous testimonial"
-          >
-            <span className="testimonial-nav-icon" aria-hidden="true">
-              &#8592;
-            </span>
-          </button>
-          <button
-            type="button"
-            className="testimonial-nav"
-            onClick={handleNext}
-            aria-label="Next testimonial"
-          >
-            <span className="testimonial-nav-icon" aria-hidden="true">
-              &#8594;
-            </span>
-          </button>
-        </div>
-
         <div className="testimonial-card">
-          <div className="quote-icon">{'"'}</div>
           <div className="testimonial-quote-wrap">
             {testimonialsData.map((testimonial, index) => {
               const isActive = index === displayedIndex;
@@ -167,6 +143,7 @@ const Testimonials = () => {
                   ref={isActive ? quoteRef : null}
                   aria-hidden={!isActive}
                 >
+                  <div className="quote-icon" aria-hidden="true">{'“'}</div>
                   <p className="testimonial-content">{testimonial.content}</p>
                   <div className="testimonial-footer">
                     <div className="testimonial-info">
@@ -180,17 +157,26 @@ const Testimonials = () => {
           </div>
         </div>
 
+        <div className="testimonial-controls-row">
+          <span className="testimonial-index" aria-live="polite">
+            {String(displayedIndex + 1).padStart(2, "0")} / {String(testimonialsData.length).padStart(2, "0")}
+          </span>
+          <div className="testimonial-progress" aria-hidden="true">
+            <span style={{ width: `${((displayedIndex + 1) / testimonialsData.length) * 100}%` }} />
+          </div>
+          <div className="testimonials-controls">
+            <button type="button" className="testimonial-nav" onClick={handlePrevious} aria-label="Previous testimonial">
+              <span className="testimonial-nav-icon" aria-hidden="true">&#8592;</span>
+            </button>
+            <button type="button" className="testimonial-nav" onClick={handleNext} aria-label="Next testimonial">
+              <span className="testimonial-nav-icon" aria-hidden="true">&#8594;</span>
+            </button>
+          </div>
+        </div>
+
         <div className="testimonial-dots" aria-label="Testimonial navigation">
           {testimonialsData.map((item, index) => (
-            <button
-              key={item.name}
-              type="button"
-              className={`testimonial-dot ${
-                index === activeDotIndex ? "is-active" : ""
-              }`}
-              onClick={() => transitionTo(index)}
-              aria-label={`Show testimonial ${index + 1}`}
-            />
+            <button key={item.name} type="button" className={`testimonial-dot ${index === activeDotIndex ? "is-active" : ""}`} onClick={() => transitionTo(index)} aria-label={`Show testimonial ${index + 1}`} />
           ))}
         </div>
       </div>

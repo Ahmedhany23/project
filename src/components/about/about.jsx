@@ -8,8 +8,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const STATS = [
   { n: 2, suffix: "", label: "years of experience" },
-  { n: 2000, suffix: "+", label: "active users on eLearning platforms" },
-  { n: 4, suffix: "", label: "live client platforms" },
+  { n: 15, suffix: "+", label: "clients served" },
 ];
 
 const About = () => {
@@ -80,7 +79,7 @@ const About = () => {
       <p className="about__lead">
         I am Ahmed Hany Eldesouky, a Frontend Engineer from Giza, Egypt. I
         build fast, scalable web apps with React, Next.js and TypeScript for
-        eLearning platforms used by 2,000+ users.
+        eLearning platforms.
       </p>
 
       <div className="about__cols">

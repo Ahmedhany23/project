@@ -1,156 +1,252 @@
-.testimonials-controls {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--sp-sm);
+.testimonials-section {
+  width: 100%;
 }
 
-.testimonial-nav {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
-
-  border-radius: 999px;
-  border: 1px solid var(--card-border);
-  background: var(--surface-container-low);
-  color: var(--text-primary);
-
-  cursor: pointer;
-  transition: var(--transition);
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 0;
-  flex-shrink: 0;
+.testimonials-header {
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
 }
 
-.testimonial-nav-icon {
-  font-size: 1.1rem;
-  line-height: 1;
+.testimonials-header .section-label {
+  color: var(--text-muted);
+  font-size: 13px;
   font-weight: 600;
+  letter-spacing: 0.14em;
+  margin-bottom: var(--sp-sm, 0.75rem);
 }
 
-.testimonial-nav:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: translateY(-2px);
+.testimonials-header .section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-align: left;
+}
+
+.testimonials-slider {
+  width: 100%;
+}
+
+.testimonial-card {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .testimonial-quote-wrap {
   display: grid;
+  position: relative;
 }
 
 .testimonial-quote {
   grid-area: 1 / 1;
-  will-change: auto;
   visibility: hidden;
+  min-width: 0;
 }
 
 .testimonial-quote.is-active {
   visibility: visible;
 }
 
-.testimonial-nav:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+.quote-icon {
+  height: 1.25rem;
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  line-height: 0;
 }
 
-/* =========================
-   Testimonial dots
-   ========================= */
+.testimonial-content {
+  max-width: 26ch;
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
 
-.testimonial-dots {
+.testimonial-footer {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.testimonial-info p,
+.testimonial-info span {
+  display: block;
+}
+
+.testimonial-name {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.testimonial-role {
+  margin-top: 0.35rem;
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.testimonial-controls-row {
   display: flex;
-  justify-content: center;
   align-items: center;
-  gap: 4px;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
 }
 
-.testimonial-dot {
-  /* Actual clickable area */
+.testimonial-index {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.testimonial-progress {
+  flex: 1;
+  height: 2px;
+  overflow: hidden;
+  background: var(--card-border);
+}
+
+.testimonial-progress span {
+  display: block;
+  height: 100%;
+  background: var(--grad);
+  transition: width 320ms ease;
+}
+
+.testimonials-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.testimonial-nav {
+  display: inline-flex;
   width: 44px;
   height: 44px;
   min-width: 44px;
   min-height: 44px;
-
-  border: 0;
-  background: transparent;
-
-  cursor: pointer;
-
-  display: inline-flex;
   align-items: center;
   justify-content: center;
-
   padding: 0;
-
-  position: relative;
+  border: 1px solid var(--card-border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease;
 }
 
-/* Actual visible dot */
+.testimonial-nav:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.testimonial-nav:focus-visible,
+.testimonial-dot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.testimonial-nav-icon {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.testimonial-dots {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0;
+  margin-top: 0.5rem;
+}
+
+.testimonial-dot {
+  position: relative;
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
 .testimonial-dot::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
   content: "";
-
-  width: 10px;
-  height: 10px;
-
-  border-radius: 999px;
-
-  background: color-mix(
-    in srgb,
-    var(--text-muted) 45%,
-    transparent
-  );
-
-  transition: var(--transition);
+  opacity: 0.55;
+  transition: width 180ms ease, background-color 180ms ease, opacity 180ms ease;
 }
 
 .testimonial-dot.is-active::before {
-  width: 28px;
-  background: var(--accent);
-}
-
-.testimonial-dot:hover::before {
-  background: var(--accent);
-}
-
-.testimonial-dot:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
+  width: 24px;
   border-radius: 999px;
+  background: var(--accent);
+  opacity: 1;
 }
-
-/* =========================
-   Mobile
-   ========================= */
 
 @media (max-width: 640px) {
+  .testimonials-section {
+    width: 100%;
+  }
+
+  .testimonial-content {
+    font-size: 1.6rem;
+  }
+
+  .testimonial-controls-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem 1rem;
+    margin-top: 2rem;
+  }
+
+  .testimonial-index {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .testimonial-progress {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+  }
+
   .testimonials-controls {
+    grid-column: 1 / -1;
+    grid-row: 3;
     justify-content: center;
   }
 
-  /*
-   * Keep 44px on mobile.
-   * Don't reduce touch targets to 40px.
-   */
-  .testimonial-nav {
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-    min-height: 44px;
-  }
-
-  .testimonial-nav-icon {
-    font-size: 1rem;
-  }
-
-  .testimonial-card {
-    padding: var(--sp-md);
-  }
-
   .testimonial-dots {
-    gap: 2px;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-progress span,
+  .testimonial-nav,
+  .testimonial-dot::before {
+    transition: none;
   }
 }

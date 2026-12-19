@@ -196,7 +196,7 @@ const Work = () => {
               <div className="work__meta">
                 <h3 className="work__name">{p.name}</h3>
                 <p className="work__type">
-                  {p.type} / {p.year}
+                  {p.type}{p.year ? ` / ${p.year}` : ""}
                 </p>
                 <p className="work__text">{p.text}</p>
                 <ul className="work__stack">

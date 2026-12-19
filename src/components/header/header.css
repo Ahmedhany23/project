@@ -53,17 +53,23 @@ html.theme-transition .pill {
   padding-right: 10px;
   font-family: var(--font-display);
 }
-.pill__logo > span {
+.pill__logo .pill__logo-mark {
   display: grid;
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--on-primary);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  flex: 0 0 36px;
+  color: var(--text-primary);
+}
+.pill__logo-mark svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  transition: color 180ms ease;
+}
+.pill__logo:hover .pill__logo-mark,
+.pill__logo:focus-visible .pill__logo-mark {
+  color: var(--accent);
 }
 .pill__logo > b {
   font-size: 15px;

@@ -3,6 +3,7 @@ import gsap from "gsap";
 import "./header.css";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaBars, FaTimes, FaGithub, FaLinkedinIn } from "react-icons/fa";
+import AHMark from "./AHMark";
 import { useTheme } from "../../hooks/useTheme";
 import { useSmoothScroller } from "../../contexts/ScrollContext";
 import { handleAnchorClick } from "../../utils/scrollToTarget";
@@ -255,8 +256,7 @@ const Header = () => {
             aria-label="Back to top"
             onClick={(e) => handleAnchorClick(e, "#", scroller)}
           >
-            <span>AH</span>
-            <b>Ahmed.dev</b>
+            <span className="pill__logo-mark"><AHMark /></span>
           </a>
 
           <ul className="pill__links" ref={linksRef}>
@@ -324,7 +324,10 @@ const Header = () => {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="drawer__top">
-                <span className="pill__logo"><span>AH</span><b>Ahmed.dev</b></span>
+                <span className="pill__logo">
+                  <span className="pill__logo-mark"><AHMark /></span>
+                  <b>Ahmed.dev</b>
+                </span>
                 <button
                   type="button"
                   className="pill__icon"
