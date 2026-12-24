@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { featuredProjects } from "../../data/featuredProjects";
+import { getDeviceTier } from "../../perf/deviceProfile";
 import "./creative.css";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -18,6 +19,22 @@ const Work = () => {
 
   useLayoutEffect(() => {
     const mm = gsap.matchMedia();
+    const lowTier = getDeviceTier() === "low";
+
+    if (lowTier) {
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.utils.toArray(".work__panel").forEach((panel) => {
+          gsap.from(panel, {
+            opacity: 0,
+            y: 28,
+            duration: 0.65,
+            ease: "power2.out",
+            scrollTrigger: { trigger: panel, start: "top 88%", once: true },
+          });
+        });
+      });
+      return () => mm.revert();
+    }
 
     mm.add("(min-width: 900px) and (prefers-reduced-motion: no-preference)", () => {
       const splits = [];
@@ -40,11 +57,9 @@ const Work = () => {
         },
       });
 
-      // Each panel: layered depth parallax across media frame, index number,
-      // and details while keeping the contained screenshot crisp and uncropped.
+      // Each panel: one parallax tween on media plus title/meta reveals.
       gsap.utils.toArray(".work__item").forEach((panel) => {
         const media = panel.querySelector(".work__media");
-        const num = panel.querySelector(".work__num");
         const meta = panel.querySelector(".work__meta");
         const title = panel.querySelector(".work__name");
         gsap.fromTo(
@@ -52,37 +67,6 @@ const Work = () => {
           { y: 28 },
           {
             y: -28,
-            ease: "none",
-            scrollTrigger: {
-              trigger: panel,
-              containerAnimation: tween,
-              start: "left right",
-              end: "right left",
-              scrub: true,
-            },
-          },
-        );
-        gsap.fromTo(
-          num,
-          { x: -45, y: -18 },
-          {
-            x: 45,
-            y: 18,
-            ease: "none",
-            scrollTrigger: {
-              trigger: panel,
-              containerAnimation: tween,
-              start: "left right",
-              end: "right left",
-              scrub: true,
-            },
-          },
-        );
-        gsap.fromTo(
-          meta,
-          { x: 24 },
-          {
-            x: -24,
             ease: "none",
             scrollTrigger: {
               trigger: panel,

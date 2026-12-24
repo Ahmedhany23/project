@@ -179,6 +179,7 @@ const myProjects = [
     ProjectName: "Moviepick",
     category: ["next", "react"],
     imgPath: "/Landing9.webp",
+    imgSrcSet: "/Landing9-480.webp 480w, /Landing9.webp 900w",
     images: ["/Landing9.webp"],
     WURL: "https://moviepick-black.vercel.app/",
     GURL: "https://github.com/Ahmedhany23/movies",
@@ -194,6 +195,7 @@ const myProjects = [
     ProjectName: "Rebelrover",
     category: "react",
     imgPath: "/Landing6.webp",
+    imgSrcSet: "/Landing6-480.webp 480w, /Landing6.webp 900w",
     images: ["/Landing6.webp"],
     WURL: "https://rebelrover.vercel.app/",
     GURL: "https://github.com/Ahmedhany23/rebel",
@@ -333,20 +335,25 @@ const Main = () => {
       </div>
 
       <section className="right-section flex">
-        <AnimatePresence mode="popLayout">
+        <AnimatePresence>
           {visibleProjects.map((project) => (
             <motion.article
-              layout
-              initial={{ transform: "scale(0.8)", opacity: 0 }}
-              animate={{ transform: "scale(1)", opacity: 1 }}
-              exit={{ transform: "scale(0.8)", opacity: 0 }}
-              transition={{ type: "spring", damping: 20, stiffness: 100 }}
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
               key={project.ProjectName}
               className="card"
               onClick={() => openModal(project)}
             >
               <img
                 src={project.imgPath}
+                srcSet={project.imgSrcSet}
+                sizes={
+                  project.imgSrcSet
+                    ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 676px"
+                    : undefined
+                }
                 alt={project.ProjectName}
                 width={676}
                 height={324}

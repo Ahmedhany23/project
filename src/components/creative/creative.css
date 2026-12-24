@@ -2,6 +2,8 @@
 .statement {
   position: relative;
   contain: paint;
+  content-visibility: auto;
+  contain-intrinsic-size: 100svh;
   min-height: 100vh;
   min-height: 100svh;
   display: grid;
@@ -64,6 +66,8 @@
 .work {
   position: relative;
   background: var(--bg-alt);
+  content-visibility: auto;
+  contain-intrinsic-size: 100svh;
 }
 .work__bar {
   display: none;
@@ -190,14 +194,14 @@
   .statement { min-height: 70svh; padding: 5rem 1.25rem; }
 }
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  .work__pin {
+  html:not([data-perf="low"]) .work__pin {
     height: 100vh;
     overflow: hidden;
     display: flex;
     align-items: center;
     position: relative;
   }
-  .work__bar {
+  html:not([data-perf="low"]) .work__bar {
     display: block;
     position: absolute;
     left: 5vw; right: 5vw; bottom: 4vh;
@@ -205,12 +209,12 @@
     background: var(--card-border);
     z-index: 3;
   }
-  .work__bar i {
+  html:not([data-perf="low"]) .work__bar i {
     display: block; height: 100%;
     background: var(--accent);
     transform-origin: left; transform: scaleX(0);
   }
-  .work__track {
+  html:not([data-perf="low"]) .work__track {
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
@@ -219,10 +223,10 @@
     width: max-content;
     will-change: transform;
   }
-  .work__panel { flex: 0 0 auto; }
-  .work__intro { width: 42vw; }
-  .work__hint { display: block; }
-  .work__item {
+  html:not([data-perf="low"]) .work__panel { flex: 0 0 auto; }
+  html:not([data-perf="low"]) .work__intro { width: 42vw; }
+  html:not([data-perf="low"]) .work__hint { display: block; }
+  html:not([data-perf="low"]) .work__item {
     width: 72vw;
     max-width: 1120px;
     grid-template-columns: 1.45fr 1fr;
@@ -230,7 +234,7 @@
     gap: 3rem;
     position: relative;
   }
-  .work__num {
+  html:not([data-perf="low"]) .work__num {
     position: absolute;
     top: -0.45em; left: -0.15em;
     z-index: 2;
@@ -242,12 +246,12 @@
     pointer-events: none;
     will-change: transform;
   }
-  .work__media {
+  html:not([data-perf="low"]) .work__media {
     aspect-ratio: 2 / 1;
     max-height: 58vh;
     will-change: transform;
   }
-  .work__end { width: 34vw; padding-right: 6vw; }
+  html:not([data-perf="low"]) .work__end { width: 34vw; padding-right: 6vw; }
 }
 
 /* ===== Section titles: bigger everywhere ===== */

@@ -1,5 +1,4 @@
-import "@fontsource-variable/space-grotesk";
-import "@fontsource-variable/inter";
+import "../styles/fonts-latin.css";
 import "../index.css";
 import "../styles/redesign.css";
 
@@ -17,13 +16,30 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  const perfBootScript = `(function(){try{var s=new URLSearchParams(location.search).get('perf');var t;if(s==='low'||s==='high'){t=s;}else if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){t='low';}else{var n=navigator;if(n.connection&&n.connection.saveData){t='low';}else if(typeof n.deviceMemory==='number'&&n.deviceMemory<=4){t='low';}else if(typeof n.hardwareConcurrency==='number'&&n.hardwareConcurrency<=4){t='low';}else if(window.matchMedia('(pointer: coarse)').matches){t='low';}else if((window.devicePixelRatio||1)>=2&&screen.width<1600){t='mid';}else if((typeof n.hardwareConcurrency!=='number'||n.hardwareConcurrency>=8)&&(typeof n.deviceMemory!=='number'||n.deviceMemory>=8)){t='high';}else{t='mid';}}document.documentElement.dataset.perf=t;}catch(e){document.documentElement.dataset.perf='mid';}})();`;
+
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: perfBootScript }} />
+        <link
+          rel="preload"
+          as="font"
+          href="/fonts/space-grotesk-latin-wght-normal.woff2"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          as="font"
+          href="/fonts/inter-latin-wght-normal.woff2"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <link
           rel="preload"
           as="image"
-          href="/5X5-hq.webp"
+          href="/5X5-duotone.webp"
           type="image/webp"
           fetchPriority="high"
         />

@@ -8,6 +8,11 @@
   width: 100%;
 }
 
+.section-full:not(:first-child) {
+  content-visibility: auto;
+  contain-intrinsic-size: 100svh;
+}
+
 /* Hero manages its own height — don't add extra block padding */
 .section-full:first-child > .container {
   padding-block: 0;

@@ -1,3 +1,5 @@
+import { getDeviceTier } from "../../perf/deviceProfile";
+
 // Liquid / shader title effect (plain WebGL, no extra packages).
 //
 // How it works: the real <h1> stays in the page (SEO, screen readers, text
@@ -33,7 +35,7 @@ float noise(vec2 p){
 }
 float fbm(vec2 p){
   float v = 0.0, a = 0.5;
-  for(int i = 0; i < 3; i++){ v += a * noise(p); p *= 2.02; a *= 0.5; }
+  for(int i = 0; i < 2; i++){ v += a * noise(p); p *= 2.02; a *= 0.5; }
   return v;
 }
 
@@ -52,7 +54,6 @@ void main(){
   float inf = exp(-dist * dist * 9.0) * uPower;
   disp += normalize(d + 1e-4) * sin(dist * 26.0 - uTime * 4.0) * 0.016 * inf;
   disp += uVel * 0.06 * inf;
-  disp += (vec2(fbm(q * 2.0 + uTime * 0.4), fbm(q * 2.0 - uTime * 0.35)) - 0.5) * 0.03 * inf;
 
   // 3) RGB split that grows with the distortion
   float ca = 0.0015 + inf * 0.012;
@@ -80,18 +81,34 @@ function compile(gl, type, src) {
   return s;
 }
 
+const BAD_RENDERER_RE =
+  /SwiftShader|llvmpipe|Intel.*(HD|UHD) Graphics [2-6]|Mali-[GT][0-9]|Adreno [3-5]/i;
+
 export function canRunLiquid() {
   if (typeof window === "undefined") return false;
-  if (new URLSearchParams(window.location.search).get("liquid") === "1") return true;
+  if (window.__perfDowngrade) return false;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-  if (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 900) return false;
   const nav = navigator;
   if (nav.connection && nav.connection.saveData) return false;
-  if ((nav.hardwareConcurrency || 4) < 4) return false;
-  if ((nav.deviceMemory || 4) < 4) return false;
+  if (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 900) return false;
+  if (getDeviceTier() === "low") return false;
+  if (typeof nav.deviceMemory === "number" && nav.deviceMemory <= 4) return false;
+  if (typeof nav.hardwareConcurrency === "number" && nav.hardwareConcurrency <= 4) return false;
+  if ((window.devicePixelRatio || 1) >= 2 && window.screen.width < 1600) return false;
   try {
     const c = document.createElement("canvas");
-    return !!(c.getContext("webgl") || c.getContext("experimental-webgl"));
+    const gl = c.getContext("webgl") || c.getContext("experimental-webgl");
+    if (!gl) return false;
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    if (ext) {
+      const renderer = String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || "");
+      if (BAD_RENDERER_RE.test(renderer)) {
+        gl.getExtension("WEBGL_lose_context")?.loseContext();
+        return false;
+      }
+    }
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return true;
   } catch {
     return false;
   }
@@ -100,8 +117,8 @@ export function canRunLiquid() {
 // Returns a cleanup function.
 export function mountLiquidTitle(h1) {
   const forced = new URLSearchParams(window.location.search).get("liquid") === "1";
-  const coarse = window.matchMedia("(pointer: coarse)").matches;
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.25); // capped: big letters do not need more
+  const dpr = Math.min(window.devicePixelRatio || 1, 0.75); // capped for low pixel count
+  const MAX_CANVAS_W = 1100;
   const PAD = 28; // px of extra room around the text so ripples are not cut
 
   const canvas = document.createElement("canvas");
@@ -173,14 +190,18 @@ export function mountLiquidTitle(h1) {
     function paintText() {
       h1.classList.remove("is-liquid"); // read the real colors
       const box = h1.getBoundingClientRect();
-      const w = Math.max(1, Math.round((box.width + PAD * 2) * dpr));
-      const h = Math.max(1, Math.round((box.height + PAD * 2) * dpr));
+      const rawW = (box.width + PAD * 2) * dpr;
+      const rawH = (box.height + PAD * 2) * dpr;
+      const scale = rawW > MAX_CANVAS_W ? MAX_CANVAS_W / rawW : 1;
+      const effDpr = dpr * scale;
+      const w = Math.max(1, Math.round(rawW * scale));
+      const h = Math.max(1, Math.round(rawH * scale));
       text.width = w;
       text.height = h;
       canvas.width = w;
       canvas.height = h;
       canvas.style.cssText = `left:${-PAD}px;top:${-PAD}px;width:${box.width + PAD * 2}px;height:${box.height + PAD * 2}px`;
-      tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      tctx.setTransform(effDpr, 0, 0, effDpr, 0, 0);
       tctx.clearRect(0, 0, w, h);
 
       const walker = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
@@ -269,9 +290,15 @@ export function mountLiquidTitle(h1) {
       if (!forced && frames > 20) {
         slow += dt > 36 ? 1 : -1;
         slow = Math.max(0, slow);
-        if (slow > 45) return destroy();
+        if (slow > 12) {
+          window.__perfDowngrade = true;
+          document.documentElement.dataset.perf = "low";
+          document.dispatchEvent(new CustomEvent("perf:downgrade"));
+          return destroy();
+        }
       }
 
+      if (now - lastDraw < 33) return; // cap at 30 fps
       const t = (now - t0) / 1000;
       const idle = now - mouse.lastMove > 1800;
       // Resting: draw at about 12 fps (the slow wave does not need more)

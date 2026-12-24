@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { getDeviceTier } from "../perf/deviceProfile";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -68,29 +69,31 @@ export function useScrollAnimations() {
             });
           });
 
-        // 3) Project screenshots: slow zoom-out + drift while scrolling
-        const heavyOk = window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
-        gsap.utils
-          .toArray(heavyOk ? ".card > img" : [])
-          .filter((el) => !el.dataset.gsap)
-          .forEach((img) => {
+        // 3) Project screenshots: single batched reveal (skipped on low tier)
+        const heavyOk =
+          getDeviceTier() !== "low" &&
+          window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
+        const cardImgs = heavyOk
+          ? gsap.utils.toArray(".card > img").filter((el) => !el.dataset.gsap)
+          : [];
+        if (cardImgs.length) {
+          cardImgs.forEach((img) => {
             img.dataset.gsap = "1";
-            gsap.fromTo(
-              img,
-              { scale: 1.12, yPercent: -4 },
-              {
-                scale: 1,
-                yPercent: 4,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: img.parentElement,
-                  start: "top bottom",
-                  end: "bottom top",
-                  scrub: true,
-                },
-              },
-            );
           });
+          gsap.set(cardImgs, { scale: 1.08 });
+          ScrollTrigger.batch(cardImgs, {
+            start: "top bottom",
+            once: true,
+            onEnter: (batch) =>
+              gsap.to(batch, {
+                scale: 1,
+                duration: 0.9,
+                ease: "power3.out",
+                stagger: 0.06,
+                overwrite: true,
+              }),
+          });
+        }
       };
 
       setup();
@@ -102,13 +105,13 @@ export function useScrollAnimations() {
       const page = document.querySelector(".page-content") || document.body;
       const ro = new ResizeObserver(([entry]) => {
         const h = entry.contentRect.height;
-        if (Math.abs(h - lastH) < 2) return;
+        if (Math.abs(h - lastH) < 64) return;
         lastH = h;
         clearTimeout(timer);
         timer = setTimeout(() => {
           setup();
           ScrollTrigger.refresh();
-        }, 250);
+        }, 600);
       });
       ro.observe(page);
 

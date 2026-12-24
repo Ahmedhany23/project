@@ -2,6 +2,7 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import React, { useEffect, useRef, useState } from "react";
+import { getDeviceTier } from "../perf/deviceProfile";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -24,9 +25,9 @@ const ScrollProvider = ({ children }) => {
       if (lenisRef.current) return;
 
       const instance = new Lenis({
-        duration: 1.15,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        lerp: 0.1,
         smoothWheel: true,
+        syncTouch: false,
         autoResize: true,
       });
       lenisRef.current = instance;
@@ -34,7 +35,6 @@ const ScrollProvider = ({ children }) => {
       instance.on("scroll", ScrollTrigger.update);
       tickerRef.current = (time) => instance.raf(time * 1000);
       gsap.ticker.add(tickerRef.current);
-      gsap.ticker.lagSmoothing(0);
 
       forceUpdate((v) => v + 1);
     };
@@ -49,17 +49,22 @@ const ScrollProvider = ({ children }) => {
     };
 
     const sync = () => {
-      if (desktop.matches && !reduced.matches) startLenis();
-      else stopLenis();
+      if (desktop.matches && !reduced.matches && getDeviceTier() !== "low") {
+        startLenis();
+      } else {
+        stopLenis();
+      }
     };
 
     sync();
     desktop.addEventListener("change", sync);
     reduced.addEventListener("change", sync);
+    document.addEventListener("perf:downgrade", stopLenis);
 
     return () => {
       desktop.removeEventListener("change", sync);
       reduced.removeEventListener("change", sync);
+      document.removeEventListener("perf:downgrade", stopLenis);
       stopLenis();
     };
   }, []);
