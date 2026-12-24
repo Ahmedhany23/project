@@ -118,7 +118,7 @@ const Hero = () => {
             alt="Ahmed Hany"
             width="760"
             height="900"
-            fetchpriority="high"
+            fetchPriority="high"
             decoding="async"
           />
         </picture>
