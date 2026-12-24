@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { getDeviceTier } from "../perf/deviceProfile";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -69,28 +70,15 @@ export function useScrollAnimations() {
           });
 
         // 3) Project screenshots: slow zoom-out + drift while scrolling
-        const heavyOk = window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
-        gsap.utils
-          .toArray(heavyOk ? ".card > img" : [])
-          .filter((el) => !el.dataset.gsap)
-          .forEach((img) => {
-            img.dataset.gsap = "1";
-            gsap.fromTo(
-              img,
-              { scale: 1.12, yPercent: -4 },
-              {
-                scale: 1,
-                yPercent: 4,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: img.parentElement,
-                  start: "top bottom",
-                  end: "bottom top",
-                  scrub: true,
-                },
-              },
-            );
+        const heavyOk = getDeviceTier() !== "low" && window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
+        if (heavyOk && !document.querySelector(".card > img[data-gsap]")) {
+          gsap.utils.toArray(".card > img").forEach((img) => { img.dataset.gsap = "1"; });
+          ScrollTrigger.batch(".card > img", {
+            start: "top bottom",
+            end: "bottom top",
+            onEnter: (images) => gsap.fromTo(images, { scale: 1.12, yPercent: -4 }, { scale: 1, yPercent: 4, ease: "none" }),
           });
+        }
       };
 
       setup();
@@ -102,13 +90,13 @@ export function useScrollAnimations() {
       const page = document.querySelector(".page-content") || document.body;
       const ro = new ResizeObserver(([entry]) => {
         const h = entry.contentRect.height;
-        if (Math.abs(h - lastH) < 2) return;
+        if (Math.abs(h - lastH) < 64) return;
         lastH = h;
         clearTimeout(timer);
         timer = setTimeout(() => {
           setup();
           ScrollTrigger.refresh();
-        }, 250);
+        }, 600);
       });
       ro.observe(page);
 

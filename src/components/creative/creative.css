@@ -10,6 +10,11 @@
   overflow: hidden;
   background: var(--bg);
 }
+.work,
+.statement {
+  content-visibility: auto;
+  contain-intrinsic-size: 100svh;
+}
 .statement__text {
   position: relative;
   z-index: 2;
@@ -248,6 +253,28 @@
     will-change: transform;
   }
   .work__end { width: 34vw; padding-right: 6vw; }
+}
+
+html[data-perf="low"] .work__pin {
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+html[data-perf="low"] .work__bar {
+  display: none;
+}
+html[data-perf="low"] .work__track {
+  display: grid;
+  width: auto;
+  transform: none;
+  will-change: auto;
+}
+html[data-perf="low"] .work__panel,
+html[data-perf="low"] .work__intro,
+html[data-perf="low"] .work__item,
+html[data-perf="low"] .work__end {
+  width: auto;
+  max-width: none;
 }
 
 /* ===== Section titles: bigger everywhere ===== */

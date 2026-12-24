@@ -6,6 +6,8 @@
 /* section wrapper — full width, content constrained inside .container */
 .section-full {
   width: 100%;
+  content-visibility: auto;
+  contain-intrinsic-size: 100svh;
 }
 
 /* Hero manages its own height — don't add extra block padding */

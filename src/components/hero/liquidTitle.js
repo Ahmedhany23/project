@@ -5,6 +5,7 @@
 // texture, and a fragment shader bends it like liquid: slow noise flow, ripples
 // that follow the pointer, and a small RGB split. If anything fails or the
 // device is slow, everything is removed and the normal text shows again.
+import { getDeviceTier } from "../../perf/deviceProfile";
 
 const VERT = `
 attribute vec2 aPos;
@@ -33,7 +34,7 @@ float noise(vec2 p){
 }
 float fbm(vec2 p){
   float v = 0.0, a = 0.5;
-  for(int i = 0; i < 3; i++){ v += a * noise(p); p *= 2.02; a *= 0.5; }
+  for(int i = 0; i < 2; i++){ v += a * noise(p); p *= 2.02; a *= 0.5; }
   return v;
 }
 
@@ -52,7 +53,6 @@ void main(){
   float inf = exp(-dist * dist * 9.0) * uPower;
   disp += normalize(d + 1e-4) * sin(dist * 26.0 - uTime * 4.0) * 0.016 * inf;
   disp += uVel * 0.06 * inf;
-  disp += (vec2(fbm(q * 2.0 + uTime * 0.4), fbm(q * 2.0 - uTime * 0.35)) - 0.5) * 0.03 * inf;
 
   // 3) RGB split that grows with the distortion
   float ca = 0.0015 + inf * 0.012;
@@ -82,16 +82,21 @@ function compile(gl, type, src) {
 
 export function canRunLiquid() {
   if (typeof window === "undefined") return false;
-  if (new URLSearchParams(window.location.search).get("liquid") === "1") return true;
+  if (getDeviceTier() === "low") return false;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   if (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 900) return false;
   const nav = navigator;
   if (nav.connection && nav.connection.saveData) return false;
-  if ((nav.hardwareConcurrency || 4) < 4) return false;
-  if ((nav.deviceMemory || 4) < 4) return false;
+  if (nav.hardwareConcurrency != null && nav.hardwareConcurrency <= 4) return false;
+  if (nav.deviceMemory != null && nav.deviceMemory <= 4) return false;
+  if (window.devicePixelRatio >= 2 && screen.width < 1600) return false;
   try {
     const c = document.createElement("canvas");
-    return !!(c.getContext("webgl") || c.getContext("experimental-webgl"));
+    const gl = c.getContext("webgl") || c.getContext("experimental-webgl");
+    if (!gl) return false;
+    const debug = gl.getExtension("WEBGL_debug_renderer_info");
+    const renderer = debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : "";
+    return !/SwiftShader|llvmpipe|Intel.*(HD|UHD) Graphics [2-6]|Mali-[GT][0-9]|Adreno [3-5]/i.test(renderer);
   } catch {
     return false;
   }
@@ -99,9 +104,7 @@ export function canRunLiquid() {
 
 // Returns a cleanup function.
 export function mountLiquidTitle(h1) {
-  const forced = new URLSearchParams(window.location.search).get("liquid") === "1";
-  const coarse = window.matchMedia("(pointer: coarse)").matches;
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.25); // capped: big letters do not need more
+  const dpr = 0.75;
   const PAD = 28; // px of extra room around the text so ripples are not cut
 
   const canvas = document.createElement("canvas");
@@ -119,6 +122,13 @@ export function mountLiquidTitle(h1) {
   let dead = false;
   let visible = true;
   let resizeTimer = 0;
+  let onMove = () => {};
+  let onResize = () => {};
+  let onVis = () => {};
+  let io = { disconnect: () => {} };
+  let ro = { disconnect: () => {} };
+  let paintText = () => {};
+  let frame = () => {};
   let themeObserver = { disconnect: () => {} }; // replaced after setup
 
   function destroy() {
@@ -170,17 +180,18 @@ export function mountLiquidTitle(h1) {
     const tctx = text.getContext("2d");
 
     // Paint the h1's text, character by character, where the browser put it
-    function paintText() {
+    paintText = () => {
       h1.classList.remove("is-liquid"); // read the real colors
       const box = h1.getBoundingClientRect();
-      const w = Math.max(1, Math.round((box.width + PAD * 2) * dpr));
-      const h = Math.max(1, Math.round((box.height + PAD * 2) * dpr));
+      const scale = Math.min(dpr, 1100 / (box.width + PAD * 2));
+      const w = Math.max(1, Math.round((box.width + PAD * 2) * scale));
+      const h = Math.max(1, Math.round((box.height + PAD * 2) * scale));
       text.width = w;
       text.height = h;
       canvas.width = w;
       canvas.height = h;
       canvas.style.cssText = `left:${-PAD}px;top:${-PAD}px;width:${box.width + PAD * 2}px;height:${box.height + PAD * 2}px`;
-      tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      tctx.setTransform(scale, 0, 0, scale, 0, 0);
       tctx.clearRect(0, 0, w, h);
 
       const walker = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
@@ -211,34 +222,34 @@ export function mountLiquidTitle(h1) {
       gl.viewport(0, 0, w, h);
       gl.uniform2f(U.uRes, w, h);
       h1.classList.add("is-liquid"); // hide DOM text, show canvas
-    }
+    };
 
     // Pointer (smoothed). Without a pointer a "ghost" path keeps it alive.
     const mouse = { x: 0.3, y: 0.5, tx: 0.3, ty: 0.5, vx: 0, vy: 0, power: 0, lastMove: 0 };
-    function onMove(e) {
+    onMove = (e) => {
       const r = canvas.getBoundingClientRect();
       mouse.tx = (e.clientX - r.left) / r.width;
       mouse.ty = 1 - (e.clientY - r.top) / r.height;
       mouse.lastMove = performance.now();
-    }
-    function onResize() {
+    };
+    onResize = () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => !dead && paintText(), 180);
-    }
-    function onVis() {
+    };
+    onVis = () => {
       visible = !document.hidden;
-    }
+    };
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("resize", onResize);
     document.addEventListener("visibilitychange", onVis);
-    const io = new IntersectionObserver(([en]) => (visible = en.isIntersecting && !document.hidden), { threshold: 0 });
+    io = new IntersectionObserver(([en]) => (visible = en.isIntersecting && !document.hidden), { threshold: 0 });
     io.observe(h1);
-    const ro = new ResizeObserver(onResize);
+    ro = new ResizeObserver(onResize);
     ro.observe(h1);
 
     // Re-paint the texture whenever the theme class on <body> changes so the
     // text color updates immediately without requiring a page reload.
-    const themeObserver = new MutationObserver(() => {
+    themeObserver = new MutationObserver(() => {
       if (!dead) paintText();
     });
     themeObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
@@ -256,7 +267,7 @@ export function mountLiquidTitle(h1) {
     let frames = 0;
     let lastDraw = 0;
     const t0 = last;
-    function frame(now) {
+    frame = (now) => {
       if (dead) return;
       raf = requestAnimationFrame(frame);
       if (!visible) {
@@ -266,15 +277,21 @@ export function mountLiquidTitle(h1) {
       const dt = Math.min(now - last, 100);
       last = now;
       frames++;
-      if (!forced && frames > 20) {
+      if (frames > 20) {
         slow += dt > 36 ? 1 : -1;
         slow = Math.max(0, slow);
-        if (slow > 45) return destroy();
+        if (slow > 12) {
+          window.__perfDowngrade = true;
+          document.documentElement.dataset.perf = "low";
+          document.dispatchEvent(new CustomEvent("perf:downgrade"));
+          return destroy();
+        }
       }
 
       const t = (now - t0) / 1000;
       const idle = now - mouse.lastMove > 1800;
       // Resting: draw at about 12 fps (the slow wave does not need more)
+      if (now - lastDraw < 33) return;
       if (idle && mouse.power < 0.05 && now - lastDraw < 80) return;
       lastDraw = now;
       if (idle) {
@@ -297,7 +314,7 @@ export function mountLiquidTitle(h1) {
       gl.uniform2f(U.uVel, mouse.vx, mouse.vy);
       gl.uniform1f(U.uPower, mouse.power);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    }
+    };
     raf = requestAnimationFrame(frame);
   } catch (err) {
     destroy();

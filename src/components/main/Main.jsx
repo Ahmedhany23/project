@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import "./main.css";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -336,17 +336,20 @@ const Main = () => {
         <AnimatePresence mode="popLayout">
           {visibleProjects.map((project) => (
             <motion.article
-              layout
-              initial={{ transform: "scale(0.8)", opacity: 0 }}
-              animate={{ transform: "scale(1)", opacity: 1 }}
-              exit={{ transform: "scale(0.8)", opacity: 0 }}
-              transition={{ type: "spring", damping: 20, stiffness: 100 }}
+              initial={{ scale: 0.96, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
               key={project.ProjectName}
               className="card"
               onClick={() => openModal(project)}
             >
               <img
                 src={project.imgPath}
+                srcSet={project.imgPath === "/Landing6.webp" || project.imgPath === "/Landing9.webp"
+                  ? `${project.imgPath.replace(".webp", "-480.webp")} 480w, ${project.imgPath} 900w`
+                  : undefined}
+                sizes="(max-width: 768px) 100vw, 676px"
                 alt={project.ProjectName}
                 width={676}
                 height={324}

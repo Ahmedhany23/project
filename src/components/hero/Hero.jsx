@@ -27,7 +27,7 @@ const Hero = () => {
   useEffect(() => {
     let cleanup = () => {};
     let cancelled = false;
-    const timer = setTimeout(async () => {
+    const frame = requestAnimationFrame(async () => {
       try {
         const mod = await import("./liquidTitle.js");
         if (cancelled || !mod.canRunLiquid()) return;
@@ -37,10 +37,10 @@ const Hero = () => {
       } catch {
         /* keep the static title */
       }
-    }, 1600); // after the GSAP intro has finished
+    });
     return () => {
       cancelled = true;
-      clearTimeout(timer);
+      cancelAnimationFrame(frame);
       cleanup();
     };
   }, []);
@@ -118,6 +118,7 @@ const Hero = () => {
             alt="Ahmed Hany"
             width="1024"
             height="1024"
+            // eslint-disable-next-line react/no-unknown-property
             fetchPriority="high"
             decoding="async"
           />
