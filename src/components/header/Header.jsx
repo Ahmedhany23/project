@@ -17,7 +17,7 @@ const LINKS = [
 ];
 
 const GITHUB = "https://github.com/Ahmedhany23";
-const LINKEDIN = "https://www.linkedin.com/in/ahmed-hany23/";
+const LINKEDIN = "https://www.linkedin.com/in/ahmed-hany-eldesouky/";
 
 function createCubicBezier(x1, y1, x2, y2) {
   const cx = 3 * x1;
