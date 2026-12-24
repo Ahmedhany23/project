@@ -25,6 +25,13 @@ const LightningIcon = () => (
   </svg>
 );
 
+const GearsIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12.22 2h-.44a2 2 0 0 0-2 2 2 2 0 0 1-2 2 2 2 0 0 0-2 2 2 2 0 0 1-2 2 2 2 0 0 0-2 2v.44a2 2 0 0 0 2 2 2 2 0 0 1 2 2 2 2 0 0 0 2 2 2 2 0 0 1 2 2 2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2 2 2 0 0 1 2-2 2 2 0 0 0 2-2 2 2 0 0 1 2-2 2 2 0 0 0 2-2v-.44a2 2 0 0 0-2-2 2 2 0 0 1-2-2 2 2 0 0 0-2-2 2 2 0 0 1-2-2 2 2 0 0 0-2-2Z"/>
+    <circle cx="12" cy="12" r="3"/>
+  </svg>
+);
+
 const CheckIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
     <polyline points="20 6 9 17 4 12"/>
@@ -184,7 +191,7 @@ const Plan = () => {
         <div className="footer-card">
           <h3 className="footer-title">Not Sure Which <i>Plan</i> Fits?</h3>
           <p className="footer-desc">
-            Reach out and we&apos;ll figure out the best scope and budget
+            Reach out and we'll figure out the best scope and budget 
             together. No commitment needed.
           </p>
           <div className="footer-actions">

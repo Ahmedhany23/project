@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-/* eslint-disable react/prop-types */
+import * as React from "react";
 
 export function LettersPullUp({ text }) {
   const splittedText = text?.split("") || [];

@@ -3,7 +3,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { featuredProjects } from "../../data/featuredProjects";
-import { getDeviceTier } from "../../perf/deviceProfile";
 import "./creative.css";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -21,19 +20,6 @@ const Work = () => {
     const mm = gsap.matchMedia();
 
     mm.add("(min-width: 900px) and (prefers-reduced-motion: no-preference)", () => {
-      if (getDeviceTier() === "low") {
-        gsap.utils.toArray(".work__panel").forEach((panel) => {
-          gsap.from(panel, {
-            y: 24,
-            opacity: 0,
-            duration: 0.6,
-            ease: "power2.out",
-            scrollTrigger: { trigger: panel, start: "top 88%", once: true },
-          });
-        });
-        return undefined;
-      }
-
       const splits = [];
       const getDistance = () => track.current.scrollWidth - window.innerWidth;
 
@@ -58,13 +44,45 @@ const Work = () => {
       // and details while keeping the contained screenshot crisp and uncropped.
       gsap.utils.toArray(".work__item").forEach((panel) => {
         const media = panel.querySelector(".work__media");
+        const num = panel.querySelector(".work__num");
         const meta = panel.querySelector(".work__meta");
         const title = panel.querySelector(".work__name");
         gsap.fromTo(
-          [media, panel.querySelector(".work__num"), meta],
-          { y: 24 },
+          media,
+          { y: 28 },
           {
-            y: -24,
+            y: -28,
+            ease: "none",
+            scrollTrigger: {
+              trigger: panel,
+              containerAnimation: tween,
+              start: "left right",
+              end: "right left",
+              scrub: true,
+            },
+          },
+        );
+        gsap.fromTo(
+          num,
+          { x: -45, y: -18 },
+          {
+            x: 45,
+            y: 18,
+            ease: "none",
+            scrollTrigger: {
+              trigger: panel,
+              containerAnimation: tween,
+              start: "left right",
+              end: "right left",
+              scrub: true,
+            },
+          },
+        );
+        gsap.fromTo(
+          meta,
+          { x: 24 },
+          {
+            x: -24,
             ease: "none",
             scrollTrigger: {
               trigger: panel,

@@ -1,9 +1,7 @@
-/* eslint-disable react/prop-types, react-refresh/only-export-components */
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import React, { useEffect, useRef, useState } from "react";
-import { getDeviceTier } from "../perf/deviceProfile";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,15 +17,16 @@ const ScrollProvider = ({ children }) => {
   const [, forceUpdate] = useState(0);
 
   useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const startLenis = () => {
       if (lenisRef.current) return;
 
       const instance = new Lenis({
-        lerp: 0.1,
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
-        syncTouch: false,
         autoResize: true,
       });
       lenisRef.current = instance;
@@ -35,6 +34,8 @@ const ScrollProvider = ({ children }) => {
       instance.on("scroll", ScrollTrigger.update);
       tickerRef.current = (time) => instance.raf(time * 1000);
       gsap.ticker.add(tickerRef.current);
+      gsap.ticker.lagSmoothing(0);
+
       forceUpdate((v) => v + 1);
     };
 
@@ -48,19 +49,17 @@ const ScrollProvider = ({ children }) => {
     };
 
     const sync = () => {
-      if (window.innerWidth >= 1024 && getDeviceTier() !== "low" && !reduced.matches) startLenis();
+      if (desktop.matches && !reduced.matches) startLenis();
       else stopLenis();
     };
 
     sync();
+    desktop.addEventListener("change", sync);
     reduced.addEventListener("change", sync);
-    window.addEventListener("resize", sync);
-    document.addEventListener("perf:downgrade", sync);
 
     return () => {
+      desktop.removeEventListener("change", sync);
       reduced.removeEventListener("change", sync);
-      window.removeEventListener("resize", sync);
-      document.removeEventListener("perf:downgrade", sync);
       stopLenis();
     };
   }, []);

@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { getDeviceTier } from "../../perf/deviceProfile";
 import "./creative.css";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -16,7 +15,6 @@ const Statement = () => {
   const root = useRef(null);
 
   useLayoutEffect(() => {
-    if (getDeviceTier() === "low") return undefined;
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const split = SplitText.create(".statement__text", { type: "words" });
