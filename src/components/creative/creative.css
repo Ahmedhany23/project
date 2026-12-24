@@ -66,8 +66,6 @@
 .work {
   position: relative;
   background: var(--bg-alt);
-  content-visibility: auto;
-  contain-intrinsic-size: 100svh;
 }
 .work__bar {
   display: none;

@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import gsap from "gsap";
 import "./header.css";
 import { motion, AnimatePresence } from "framer-motion";
@@ -62,12 +68,8 @@ const INDICATOR_EASE = createCubicBezier(0.22, 1, 0.36, 1);
 
 const Header = () => {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(() => {
-    if (typeof window === "undefined") return "";
-    const hash = window.location.hash.slice(1);
-    if (!hash) return LINKS[0].href.slice(1);
-    return LINKS.some((l) => l.href.slice(1) === hash) ? hash : "";
-  });
+  const [active, setActive] = useState("");
+
   const [theme, toggleTheme] = useTheme();
   const scroller = useSmoothScroller();
   const linksRef = useRef(null);
@@ -99,7 +101,9 @@ const Header = () => {
 
     const x = linkRect.left - containerRect.left;
     const width = linkRect.width;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     if (immediate || !hasPlacedIndicatorRef.current || reduced) {
       gsap.killTweensOf(indicatorEl);
@@ -139,6 +143,14 @@ const Header = () => {
     positionIndicator(true);
   }, [positionIndicator]);
 
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    setActive(
+      hash && LINKS.some((l) => l.href.slice(1) === hash)
+        ? hash
+        : LINKS[0].href.slice(1),
+    );
+  }, []);
   useEffect(() => {
     let alive = true;
     const onResize = () => positionIndicator(true);
@@ -184,8 +196,14 @@ const Header = () => {
       userScrolled = true;
       pendingHashScroll = "";
     };
-    window.addEventListener("wheel", markUserScrolled, { passive: true, once: true });
-    window.addEventListener("touchstart", markUserScrolled, { passive: true, once: true });
+    window.addEventListener("wheel", markUserScrolled, {
+      passive: true,
+      once: true,
+    });
+    window.addEventListener("touchstart", markUserScrolled, {
+      passive: true,
+      once: true,
+    });
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -238,7 +256,9 @@ const Header = () => {
       type="button"
       className="pill__icon"
       onClick={toggleTheme}
-      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+      }
     >
       {theme === "dark" ? "☀" : "☾"}
     </button>
@@ -256,11 +276,17 @@ const Header = () => {
             aria-label="Back to top"
             onClick={(e) => handleAnchorClick(e, "#", scroller)}
           >
-            <span className="pill__logo-mark"><AHMark /></span>
+            <span className="pill__logo-mark">
+              <AHMark />
+            </span>
           </a>
 
           <ul className="pill__links" ref={linksRef}>
-            <span className="pill__indicator" ref={indicatorRef} aria-hidden="true" />
+            <span
+              className="pill__indicator"
+              ref={indicatorRef}
+              aria-hidden="true"
+            />
             {LINKS.map((l) => (
               <li key={l.name}>
                 <a
@@ -279,10 +305,22 @@ const Header = () => {
           </ul>
 
           <div className="pill__tools">
-            <a className="pill__icon pill__social" href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <a
+              className="pill__icon pill__social"
+              href={GITHUB}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+            >
               <FaGithub aria-hidden="true" />
             </a>
-            <a className="pill__icon pill__social" href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <a
+              className="pill__icon pill__social"
+              href={LINKEDIN}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+            >
               <FaLinkedinIn aria-hidden="true" />
             </a>
             {themeButton}
@@ -325,7 +363,9 @@ const Header = () => {
             >
               <div className="drawer__top">
                 <span className="pill__logo">
-                  <span className="pill__logo-mark"><AHMark /></span>
+                  <span className="pill__logo-mark">
+                    <AHMark />
+                  </span>
                   <b>Ahmed.dev</b>
                 </span>
                 <button
@@ -342,14 +382,23 @@ const Header = () => {
                 initial="closed"
                 animate="open"
                 variants={{
-                  open: { transition: { staggerChildren: 0.07, delayChildren: 0.15 } },
+                  open: {
+                    transition: { staggerChildren: 0.07, delayChildren: 0.15 },
+                  },
                   closed: {},
                 }}
               >
-                {[...LINKS.slice(0, 4), { name: "Testimonials", href: "#testimonials" }, LINKS[4]].map((l) => (
+                {[
+                  ...LINKS.slice(0, 4),
+                  { name: "Testimonials", href: "#testimonials" },
+                  LINKS[4],
+                ].map((l) => (
                   <motion.li
                     key={l.name}
-                    variants={{ open: { opacity: 1, x: 0 }, closed: { opacity: 0, x: 24 } }}
+                    variants={{
+                      open: { opacity: 1, x: 0 },
+                      closed: { opacity: 0, x: 24 },
+                    }}
                   >
                     <a
                       href={l.href}
