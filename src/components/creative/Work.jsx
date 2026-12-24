@@ -175,6 +175,8 @@ const Work = () => {
                 <img
                   src={p.img}
                   alt={`${p.name} website`}
+                  width={p.width}
+                  height={p.height}
                   loading="lazy"
                   decoding="async"
                   ref={(el) => {

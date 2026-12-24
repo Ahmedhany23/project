@@ -41,8 +41,8 @@ const Statement = () => {
       });
       tl.fromTo(
         split.words,
-        { opacity: 0.12, yPercent: 40 },
-        { opacity: 1, yPercent: 0, stagger: 0.08, ease: "none" },
+        { yPercent: 40 },
+        { yPercent: 0, stagger: 0.08, ease: "none" },
         0,
       )
         .to(".statement__ring", { rotate: 220, scale: 1.25, ease: "none" }, 0)

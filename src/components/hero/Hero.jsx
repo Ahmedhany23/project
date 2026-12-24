@@ -112,12 +112,12 @@ const Hero = () => {
       <div className="hero__photo" ref={photoRef}>
         <span className="hero__light" aria-hidden="true" />
         <picture>
-          <source srcSet="/5X5-hq.jpg" type="image/jpeg" />
+          <source srcSet="/5X5-hq.webp" type="image/webp" />
           <img
             src="/5X5-hq.jpg"
             alt="Ahmed Hany"
-            width="760"
-            height="900"
+            width="1024"
+            height="1024"
             fetchPriority="high"
             decoding="async"
           />

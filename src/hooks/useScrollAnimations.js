@@ -45,7 +45,6 @@ export function useScrollAnimations() {
             el.dataset.gsap = "1";
             gsap.from(el, {
               y: 36,
-              opacity: 0,
               duration: 0.8,
               ease: "power3.out",
               scrollTrigger: { trigger: el, start: "top 88%", once: true },
@@ -63,7 +62,6 @@ export function useScrollAnimations() {
             gsap.from(el, {
               y: dir === "left" || dir === "right" ? 0 : 40,
               x: dir === "left" ? -40 : dir === "right" ? 40 : 0,
-              opacity: 0,
               duration: 0.9,
               ease: "power3.out",
               scrollTrigger: { trigger: el, start: "top 88%", once: true },
@@ -102,8 +100,8 @@ export function useScrollAnimations() {
       let timer;
       let lastH = 0;
       const page = document.querySelector(".page-content") || document.body;
-      const ro = new ResizeObserver(() => {
-        const h = page.offsetHeight;
+      const ro = new ResizeObserver(([entry]) => {
+        const h = entry.contentRect.height;
         if (Math.abs(h - lastH) < 2) return;
         lastH = h;
         clearTimeout(timer);

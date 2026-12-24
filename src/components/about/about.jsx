@@ -18,19 +18,14 @@ const About = () => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const split = SplitText.create(".about__lead", { type: "words" });
-      gsap.fromTo(
-        split.words,
-        { opacity: 0.15 },
-        {
-          opacity: 1,
+      gsap.from(split.words, {
+          yPercent: 40,
           stagger: 0.06,
           ease: "none",
           scrollTrigger: { trigger: ".about__lead", start: "top 80%", end: "bottom 45%", scrub: true },
-        },
-      );
+      });
       gsap.from(".about__col > *", {
         y: 50,
-        opacity: 0,
         stagger: 0.12,
         duration: 0.9,
         ease: "power3.out",

@@ -23,9 +23,9 @@ export default function RootLayout({ children }) {
         <link
           rel="preload"
           as="image"
-          href="/5X5.webp"
+          href="/5X5-hq.webp"
+          type="image/webp"
           fetchPriority="high"
-          imageSizes="(max-width: 860px) 200px, 26vw"
         />
         <meta name="theme-color" content="#0c0c0d" />
       </head>

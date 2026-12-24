@@ -1,13 +1,15 @@
 import { useLayoutEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./contact.css";
-import Lottie from "lottie-react";
 import done from "../../animation/done.json";
 import { useForm, ValidationError } from "@formspree/react";
 import { FaPaperPlane, FaWhatsapp } from "react-icons/fa";
 import { useMagnetic } from "../../utils/useMagnetic";
+
+const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 
 const MapPinIcon = () => (
   <svg
